@@ -120,11 +120,13 @@ export function ExerciseDetail({ db = appDb, exercise, onClose }: { db?: Repwise
           </button>
         </div>
 
-        <figure className={styles.media}>
+        <div className={styles.detailGrid}>
+          <figure className={styles.media}>
             <CatalogImage relativePath={exercise.media[0]} alt={exercise.name} fallbackClassName={styles.mediaFallback} />
             <figcaption className={styles.imageNotice}><ImageDevelopmentNotice /></figcaption>
           </figure>
 
+          <div className={styles.detailBody}>
         <div className={styles.addSection}>
           {active.status === 'loading' && <p role="status" className={styles.addStatus}>{t('exerciseDetail.addChecking')}</p>}
           {active.status === 'error' && <p role="alert" className={styles.addStatus}>{t('exerciseDetail.addError')}</p>}
@@ -197,6 +199,8 @@ export function ExerciseDetail({ db = appDb, exercise, onClose }: { db?: Repwise
             </ol>
           </>
         )}
+          </div>
+        </div>
 
         {duplicateConfirmOpen && (
           <ConfirmDialog

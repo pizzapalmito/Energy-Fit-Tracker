@@ -1,4 +1,5 @@
 import { CatalogImage } from '../../catalog/CatalogImage'
+import { ImageDevelopmentNotice } from '../../catalog/ImageDevelopmentNotice'
 import { useId, useMemo, useState } from 'react'
 import type { Exercise } from '../../domain/models'
 import type { Muscle } from '../../data/types'
@@ -40,7 +41,6 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
 
   return (
     <section className={styles.page}>
-      <p className={styles.eyebrow}>{t('exercises.eyebrow')}</p>
       <ScreenTitle index={3}>{t('exercises.title')}</ScreenTitle>
 
       {catalog.status === 'loading' && (
@@ -64,8 +64,10 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
           )}
 
           <div className={styles.controls}>
-            <div className={styles.field}>
+            <div className={`${styles.field} ${styles.searchField}`}>
               <label htmlFor={searchId}>{t('exercises.searchLabel')}</label>
+              <div className={styles.searchBox}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
               <input
                 id={searchId}
                 type="search"
@@ -73,6 +75,7 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
                 value={filters.query}
                 onChange={(e) => update('query', e.target.value)}
               />
+              </div>
             </div>
 
             <div className={styles.field}>
@@ -100,6 +103,7 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
             </div>
 
             <button type="button" className={styles.moreToggle} aria-expanded={moreFiltersOpen} aria-controls={moreFiltersId} onClick={() => setMoreFiltersOpen((open) => !open)}>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
               <span>{t('exercises.moreFilters')}</span>{' '}
               {secondaryFilterCount > 0 && <span className={styles.moreCount}>{secondaryFilterCount}</span>}
             </button>
@@ -135,6 +139,7 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
             )}
           </div>
 
+          <div className={styles.artNotice}><ImageDevelopmentNotice /></div>
           <div className={styles.resultsBar}>
           <p role="status" aria-live="polite" className={styles.resultCount}>
             {t('exercises.resultCount', { shown: results.length, total: exercises.length })}
@@ -149,10 +154,12 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
               {results.map((exercise) => (
                 <li key={exercise.id}>
                   <button type="button" className={styles.card} onClick={() => setSelectedExerciseId(exercise.id)}>
-                    <CatalogImage loading="lazy" relativePath={exercise.media[0]} alt="" fallbackClassName={styles.cardImageFallback} />
-                    <span className={styles.cardContent}><span className={styles.cardName}>{exercise.name}</span>
+                    <span aria-hidden="true" className={styles.media}><CatalogImage loading="lazy" relativePath={exercise.media[0]} alt="" fallbackClassName={styles.cardImageFallback} /></span>
+                    <span className={styles.cardContent}>
+                    <span className={styles.cardName}>{exercise.name}</span>
+                    <span className={styles.cardMuscle}>{primaryMuscleNames(t, exercise)}</span>
                     <span className={styles.cardMeta}>
-                      {primaryMuscleNames(t, exercise)} · {equipmentLabel(t, exercise.equipment[0] ?? 'bodyweight')} · {difficultyLabel(t, exercise.difficulty)}
+                      {equipmentLabel(t, exercise.equipment[0] ?? 'bodyweight')} · {difficultyLabel(t, exercise.difficulty)}
                     </span></span>
                   </button>
                 </li>

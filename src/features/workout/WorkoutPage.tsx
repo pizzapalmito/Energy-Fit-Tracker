@@ -14,11 +14,12 @@ import { WorkoutExerciseCard } from './WorkoutExerciseCard'
 import { RestTimerBar } from './RestTimerBar'
 import { ExercisePicker } from './ExercisePicker'
 import { ConfirmDialog } from './ConfirmDialog'
+import { LogbookArt } from './LogbookArt'
 import styles from './WorkoutPage.module.css'
 
 export function WorkoutPage({ db = appDb }: { db?: RepwiseDatabase }) {
   const navigate = useNavigate()
-  const { t, tn } = useI18n()
+  const { t, formatNumber } = useI18n()
   const data = useActiveWorkoutData(db)
   const timer = useRestTimer(db)
   const unit = useUnit(db)
@@ -104,7 +105,6 @@ export function WorkoutPage({ db = appDb }: { db?: RepwiseDatabase }) {
 
   return (
     <section className={styles.page}>
-      <p className={styles.eyebrow}>{t('workout.eyebrow')}</p>
       <ScreenTitle index={2}>{t('workout.title')}</ScreenTitle>
 
       {data.status === 'loading' && (
@@ -121,57 +121,58 @@ export function WorkoutPage({ db = appDb }: { db?: RepwiseDatabase }) {
 
       {data.status === 'ready' && !workout && (
         <div className={styles.empty}>
-          <p className={styles.status}>{t('workout.noActiveWorkout')}</p>
-          <Link className={styles.primaryLink} to="/today">
-            {t('workout.startFromToday')}
-          </Link>
+          <div>
+            <h2>{t('workout.noActiveWorkout')}</h2>
+            <Link className={styles.primaryLink} to="/today">{t('workout.startFromToday')} <span aria-hidden="true">↗</span></Link>
+          </div>
+          <LogbookArt />
         </div>
       )}
 
       {data.status === 'ready' && workout && (
         <>
-          <div className={styles.header}>
-            <div className={styles.nameRow}>
-              <input aria-label={t('workout.workoutNameAriaLabel')} className={styles.nameInput} value={nameText} onChange={(e) => setNameText(e.target.value)} onBlur={commitName} />
-              <span className={styles.workoutStats}>
-                <span className={styles.elapsed}>{formatDuration(elapsedSeconds)}</span>
-                <span>{tn('workout.setsCount', completedSetCount)}</span>
-              </span>
-            </div>
-
-          </div>
-
           {lifecycleError && <p role="alert" className={styles.statusError}>{lifecycleError}</p>}
+          <div className={styles.workspace}>
+            <aside className={styles.session}>
+              <p className={styles.liveLabel}>{t('today.workoutInProgress')}</p>
+              <label className={styles.nameLabel} htmlFor="session-name">{t('workout.workoutNameAriaLabel')}</label>
+              <input id="session-name" className={styles.nameInput} value={nameText} onChange={(e) => setNameText(e.target.value)} onBlur={commitName} />
+              <dl className={styles.numbers}>
+                <div><dt>{t('workoutSummary.durationLabel')}</dt><dd>{formatDuration(elapsedSeconds)}</dd></div>
+                <div><dt>{t('workoutSummary.setsLabel')}</dt><dd>{formatNumber(completedSetCount)}</dd></div>
+              </dl>
+            </aside>
+            <div className={styles.log}>
+              <div className={styles.logHeading}>
+                <h2>{t('today.exerciseCountLabel')} <span>{formatNumber(exercises.length)}</span></h2>
+                <button type="button" className={styles.addExerciseButton} onClick={() => setPickerOpen(true)}>{t('workout.addExercise')}</button>
+              </div>
+              <RestTimerBar timer={timer} />
 
-          <RestTimerBar timer={timer} />
+              {exercises.length === 0 ? (
+                <p className={styles.noEntries}>{t('workout.noExercisesYet')}</p>
+              ) : (
+                <ul className={styles.exerciseList}>
+                  {exercises.map(({ workoutExercise, sets }, index) => (
+                    <li key={workoutExercise.id}>
+                      <WorkoutExerciseCard
+                        db={db}
+                        workoutExercise={workoutExercise}
+                        sets={sets}
+                        unit={unit}
+                        position={index + 1}
+                        total={exercises.length}
+                        defaultExpanded={index === 0 || !initialExerciseIds.current?.ids.has(workoutExercise.id)}
+                        onSetCompleted={(restSeconds, workoutExerciseId) => {
+                          if (restSeconds > 0) timer.start(workoutExerciseId, restSeconds)
+                        }}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              )}
 
-          {exercises.length === 0 ? (
-            <p className={styles.status}>{t('workout.noExercisesYet')}</p>
-          ) : (
-            <ul className={styles.exerciseList}>
-              {exercises.map(({ workoutExercise, sets }, index) => (
-                <li key={workoutExercise.id}>
-                  <WorkoutExerciseCard
-                    db={db}
-                    workoutExercise={workoutExercise}
-                    sets={sets}
-                    unit={unit}
-                    position={index + 1}
-                    total={exercises.length}
-                    defaultExpanded={index === 0 || !initialExerciseIds.current?.ids.has(workoutExercise.id)}
-                    onSetCompleted={(restSeconds, workoutExerciseId) => {
-                      if (restSeconds > 0) timer.start(workoutExerciseId, restSeconds)
-                    }}
-                  />
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <button type="button" className={styles.addExerciseButton} onClick={() => setPickerOpen(true)}>
-            {t('workout.addExercise')}
-          </button>
-
+            </div>
             <div className={styles.headerActions}>
               <button type="button" className={styles.finishButton} onClick={requestFinish} disabled={lifecycleBusy}>
                 {t('workout.finishWorkout')}
@@ -180,6 +181,7 @@ export function WorkoutPage({ db = appDb }: { db?: RepwiseDatabase }) {
                 {t('workout.discard')}
               </button>
             </div>
+          </div>
 
           {pickerOpen && (
             <ExercisePicker db={db} existingExerciseIds={new Set(exercises.map((e) => e.workoutExercise.exerciseId))} onPick={handlePick} onClose={() => setPickerOpen(false)} />

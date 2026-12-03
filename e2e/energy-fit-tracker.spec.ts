@@ -6,7 +6,7 @@ test.describe('Energy Fit Tracker core offline workflow', () => {
     await expect(page).toHaveTitle('Energy Fit Tracker')
     await expect(page.getByText('Energy Fit Tracker', { exact: true }).first()).toBeVisible()
     await expect(page.locator('header img[src$="eft-logo.webp"]')).toHaveCount(0)
-    const stoneTheme = await page.evaluate(() => {
+    const journalTheme = await page.evaluate(() => {
       const probe = document.createElement('span')
       document.body.append(probe)
       const resolve = (token: string) => { probe.style.color = `var(${token})`; return getComputedStyle(probe).color }
@@ -23,13 +23,13 @@ test.describe('Energy Fit Tracker core offline workflow', () => {
       probe.remove()
       return theme
     })
-    expect(stoneTheme.accent).toBe('rgb(236, 231, 219)')
-    expect(stoneTheme.success).toBe('rgb(139, 191, 156)')
-    expect(stoneTheme.amber).toBe('rgb(255, 172, 0)')
-    expect(stoneTheme.caution).toBe('rgb(242, 161, 109)')
-    expect(stoneTheme.legacyTokens).toEqual([])
-    expect(stoneTheme.scanlines).toBe('none')
-    expect(stoneTheme.headerTrail).toBe('none')
+    expect(journalTheme.accent).toBe('rgb(166, 220, 152)')
+    expect(journalTheme.success).toBe('rgb(166, 220, 152)')
+    expect(journalTheme.amber).toBe('rgb(237, 186, 113)')
+    expect(journalTheme.caution).toBe('rgb(242, 161, 109)')
+    expect(journalTheme.legacyTokens).toEqual([])
+    expect(journalTheme.scanlines).toBe('none')
+    expect(journalTheme.headerTrail).toBe('none')
     await expect(page.getByText('374 of 374 exercises')).toBeVisible({ timeout: 30_000 })
     const firstCatalogName = (await page.locator('main ul > li > button').first().textContent())!
     await page.getByRole('button', { name: 'A–Z ↑' }).click()
@@ -109,9 +109,9 @@ test.describe('Energy Fit Tracker core offline workflow', () => {
       const deleteStyle = getComputedStyle(document.querySelector('button[aria-label="Delete set 1"]')!)
       return { completeBackground: completeStyle.backgroundColor, completeShadow: completeStyle.boxShadow, deleteBackground: deleteStyle.backgroundColor, deleteShadow: deleteStyle.boxShadow }
     })
-    expect(completedSetSignal.completeBackground).toBe('rgb(139, 191, 156)')
+    expect(completedSetSignal.completeBackground).toBe('rgb(166, 220, 152)')
     expect(completedSetSignal.completeShadow).toBe('none')
-    expect(completedSetSignal.deleteBackground).toBe('rgb(255, 172, 0)')
+    expect(completedSetSignal.deleteBackground).toBe('rgb(237, 186, 113)')
     expect(completedSetSignal.deleteShadow).toBe('none')
 
     await page.reload()

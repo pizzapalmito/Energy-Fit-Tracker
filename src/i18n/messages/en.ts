@@ -10,6 +10,12 @@ export const en = {
     imageDevelopmentNotice: 'Images under development. Use with caution.',
     loading: 'Loading Energy Fit Tracker…',
   },
+  journal: {
+    name: "Training journal",
+    navigation: "Navigation",
+    device: "On this device",
+    skip: "Skip to content",
+  },
   nav: {
     primary: 'Primary',
     today: 'Today',

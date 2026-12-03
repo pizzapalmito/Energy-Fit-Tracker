@@ -116,6 +116,8 @@ export function SetRow({ set, index, unit, previous, onCommitField, onToggleComp
   const [errors, setErrors] = useState<SetFieldErrors>({})
   const [saveError, setSaveError] = useState<string>()
   const [deleteRevealed, setDeleteRevealed] = useState(false)
+  const deleteRef = useRef<HTMLButtonElement>(null)
+  const optionsRef = useRef<HTMLButtonElement>(null)
   const [deleting, setDeleting] = useState(false)
   const pendingWrites = useRef(new Set<Promise<boolean>>())
   const fieldWrites = useRef<Partial<Record<keyof SetFieldInput, { value: number | undefined; promise: Promise<boolean>; settled: boolean }>>>({})
@@ -175,6 +177,12 @@ export function SetRow({ set, index, unit, previous, onCommitField, onToggleComp
     <li
       className={styles.swipeContainer}
       data-revealed={deleteRevealed}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && deleteRevealed) {
+          setDeleteRevealed(false)
+          optionsRef.current?.focus()
+        }
+      }}
       onPointerDown={(event) => {
         if (event.pointerType === 'touch') pointerStart.current = { x: event.clientX, y: event.clientY }
       }}
@@ -190,6 +198,8 @@ export function SetRow({ set, index, unit, previous, onCommitField, onToggleComp
     >
       <button
         type="button"
+        ref={deleteRef}
+        id={`${baseId}-delete`}
         className={styles.deleteButton}
         aria-label={t('setRow.deleteAriaLabel', { index: index + 1 })}
         disabled={deleting}
@@ -216,6 +226,13 @@ export function SetRow({ set, index, unit, previous, onCommitField, onToggleComp
           <NumberField id={`${baseId}-reps`} draftKey={`${set.id}:reps`} label={t('setRow.repsLabel')} value={set.reps} error={errors.reps} min={0} inputMode="numeric" onCommit={(value) => commitAndTrack('reps', value)} />
         </div>
         <button type="button" className={styles.completeButton} aria-label={set.completed ? t('setRow.completed') : t('setRow.markComplete')} aria-pressed={set.completed} onClick={() => void toggleComplete()}>{set.completed ? '✓' : '○'}</button>
+        <button type="button" ref={optionsRef} className={styles.rowOptions}
+          aria-label={`${t('setRow.setAriaLabel', { index: index + 1 })} · ${t('setRow.delete')}`}
+          aria-expanded={deleteRevealed} aria-controls={`${baseId}-delete`}
+          onClick={() => {
+            setDeleteRevealed(!deleteRevealed)
+            if (!deleteRevealed) deleteRef.current?.focus()
+          }}>···</button>
         {saveError && <p className={styles.fieldError} role="alert">{saveError}</p>}
       </div>
     </li>

@@ -7,6 +7,12 @@ export const es: Messages = {
     tagline: 'Entrena con intención',
     loading: 'Cargando Energy Fit Tracker…',
   },
+  journal: {
+    name: "Diario de entrenamiento",
+    navigation: "Navegación",
+    device: "En este dispositivo",
+    skip: "Saltar al contenido",
+  },
   nav: {
     primary: 'Principal',
     today: 'Hoy',

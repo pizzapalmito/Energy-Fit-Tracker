@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1-beta.4 — 2026-12-03 (local candidate)
+
+- Rebuild the five main screens and workout summary as a responsive training journal with desktop sidebar navigation and phone tabs.
+- Put starting and resuming a session first on Today and reorganize planning, set logging, exercise search, training history, and settings.
+- Introduce a graphite and training-green palette for both appearances. Existing sessions, custom exercises, backups, and the approved exercise cohort retain their identities.
+
 ## 0.1.1-beta.3 — 2026-10-16
 
 - Pin the owner-selected 374 modern muscle-highlight exercises; retire 91 legacy entries from new selection without deleting assets or workout history.

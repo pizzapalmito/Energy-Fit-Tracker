@@ -1,21 +1,7 @@
-/* Rest is a recovery signal: amber edge on raised stone, ink numerals. */
-.bar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: .5rem .75rem;
-  flex-wrap: wrap;
-  padding: .6rem .75rem;
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--amber);
-  background: var(--surface-raised);
-}
-
-.time { min-width: 4ch; font-family: var(--font-mono); font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.label { color: var(--muted); font-family: var(--font-mono); font-size: .6rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
-
-.controls { display: flex; flex-wrap: wrap; gap: .35rem; margin-left: auto; }
-.controls button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 .7rem; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: .7rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-.controls button:disabled { opacity: .5; }
+.bar { position: sticky; z-index: 3; top: var(--session-sticky-top, .5rem); display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; padding: .65rem .85rem; background: var(--surface-raised); border: 1px solid var(--rule); border-inline-start: 3px solid var(--amber); border-radius: 8px; }
+.time { margin-top: .15rem; color: var(--text); font: 550 1.55rem/1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.05em; }
+.label { color: var(--muted); font-size: .75rem; font-weight: 650; }
+.controls { display: flex; flex-wrap: wrap; gap: .2rem; margin-inline-start: auto; }
+.controls button { min-width: 44px; min-height: 44px; padding: .4rem .52rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--text); font: 600 .8rem/1.15 var(--font-sans); }
+.controls button:disabled { opacity: .55; }
+@media (max-width: 540px) { .bar { position: static; } }

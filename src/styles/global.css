@@ -1,46 +1,19 @@
 * { box-sizing: border-box; }
-html { background: var(--canvas); }
-body {
-  margin: 0;
-  min-width: 0;
-  min-height: 100dvh;
-  background: var(--canvas);
-  color: var(--text);
-}
-h1 {
-  font-family: var(--font-display);
-  font-stretch: var(--display-stretch);
-  max-width: 100%;
-  font-size: clamp(2.5rem, 13vw, 3.6rem);
-  font-weight: 800;
-  line-height: .92;
-  letter-spacing: -.01em;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-}
-::selection { color: var(--bg); background: var(--text); }
+html { background: var(--canvas); scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+body { margin: 0; min-width: 0; min-height: 100dvh; background: var(--canvas); color: var(--text); font-size: 1rem; line-height: 1.45; }
+h1, h2, h3, p { overflow-wrap: break-word; }
+h1, h2, h3 { text-wrap: balance; }
+h1 { font-family: var(--font-display); font-stretch: var(--display-stretch); }
 button, input, select, textarea { font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
-button, input, select, textarea { border-radius: 0 !important; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-
-/*
- * Screen heading system. Each screen section may set --page-inset (its horizontal
- * padding) and --page-gap (its flex/grid gap) so the title band and metadata strip
- * run edge to edge and sit flush together.
- */
-main > section > h1 { order: -2; }
-main > section > p:first-child {
-  order: -1;
-  margin: calc(-1 * var(--page-gap, 0px)) calc(-1 * var(--page-inset, 0px)) 0;
-  padding: .45rem var(--gutter) .45rem 3.625rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: .56rem;
-  font-weight: 500;
-  letter-spacing: .16em;
-  line-height: 1.4;
-  text-transform: uppercase;
+button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), summary, select { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button:active:not(:disabled) { translate: 0 1px; }
+a { color: var(--accent); }
+input, textarea, select { accent-color: var(--action); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--action); color: var(--on-action); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  button:active:not(:disabled) { translate: none; }
 }

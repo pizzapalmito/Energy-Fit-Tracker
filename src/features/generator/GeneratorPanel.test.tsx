@@ -15,6 +15,19 @@ beforeEach(async () => {
 })
 
 describe('GeneratorPanel duration input', () => {
+  it('focuses a generated plan and clears the old result when its inputs change', async () => {
+    const user = userEvent.setup()
+    render(<MemoryRouter><GeneratorPanel db={db} /></MemoryRouter>)
+    const generate = await screen.findByRole('button', { name: 'Generate' })
+    const minutes = screen.getByLabelText('Minutes')
+    await user.clear(minutes)
+    await user.type(minutes, '35')
+    await user.click(generate)
+    expect(await screen.findByRole('heading', { level: 3 })).toHaveFocus()
+    await user.selectOptions(screen.getByLabelText('Goal'), 'strength')
+    expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument()
+  })
+
   it('can be cleared while editing and disables generation until a valid duration is entered', async () => {
     const user = userEvent.setup()
     render(<MemoryRouter><GeneratorPanel db={db} /></MemoryRouter>)

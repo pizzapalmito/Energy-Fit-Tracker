@@ -42,7 +42,7 @@ test('defaults to dark and saves an accessible appearance choice across routes a
   await light.press('Enter')
   await expect(light).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ece7db')
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f5f5f0')
   expect(await page.locator('html').evaluate((element) => getComputedStyle(element).colorScheme)).toBe('light')
   await checkContrast()
   await page.screenshot({ path: testInfo.outputPath('settings-light.png'), fullPage: true })
@@ -52,7 +52,7 @@ test('defaults to dark and saves an accessible appearance choice across routes a
   await expect(page.getByRole('button', { name: 'Pounds', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await dark.click()
   await expect(dark).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#181a19')
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#1a1c1d')
   for (const name of ['Today', 'Workout', 'Exercises', 'Progress', 'Settings']) {
     await page.getByRole('link', { name, exact: true }).click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')

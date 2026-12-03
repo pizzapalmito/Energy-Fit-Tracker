@@ -1,32 +1,9 @@
-.backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  background: rgb(17 17 17 / 55%);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-@media (min-width: 640px) { .backdrop { align-items: center; padding: 1.5rem; } }
-
-.dialog {
-  width: 100%;
-  max-width: 24rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top-width: 3px;
-  padding: 1.1rem var(--gutter) calc(1.1rem + env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  gap: .9rem;
-}
-
-.dialog h2 { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-stretch: var(--display-stretch); font-weight: 800; line-height: 1; overflow-wrap: anywhere; text-transform: uppercase; }
-.dialog p { margin: 0; color: var(--muted); }
-
-.actions { display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; }
-.actions button { min-height: 2.75rem; min-width: 2.75rem; padding: 0 1.1rem; font-weight: 700; }
-
-.cancelButton { border: 1px solid var(--line); background: transparent; color: var(--text); }
-.confirmButton { border: 1px solid var(--caution); background: var(--caution); color: var(--bg); }
-.confirmButtonNeutral { border: 1px solid var(--text); background: var(--text); color: var(--bg); }
+.backdrop { composes: backdrop from './SessionDialog.module.css'; }
+.dialog { composes: panel from './SessionDialog.module.css'; max-width: 28rem; gap: .8rem; }
+.dialog h2 { margin: 0; font-size: clamp(1.3rem, 2.7vw, 1.8rem); line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.dialog p { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.55; }
+.actions { display: flex; flex-wrap: wrap; justify-content: end; gap: .5rem; margin-top: .65rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.actions button { min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--rule); border-radius: 7px; font-weight: 650; cursor: pointer; }
+.cancelButton { background: var(--surface); color: var(--text); }
+.confirmButton { background: var(--danger); color: var(--on-danger); }
+.confirmButtonNeutral { background: var(--action); color: var(--on-action); }
