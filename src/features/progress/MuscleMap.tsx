@@ -99,6 +99,12 @@ export function MuscleMap({ recovery, selected, onSelect }: { recovery: MuscleMa
   }
 
   return <div className={styles.wrap}>
+    <label className={styles.muscleSelect}>{t('exercises.muscleLabel')}
+      <select value={selected ?? ''} onChange={(event) => { if (event.target.value) onSelect(event.target.value) }}>
+        <option value="" disabled>{t('exercises.allMuscles')}</option>
+        {[...new Set(bodyRegions.map(entry => entry.muscleId))].map(id => <option key={id} value={id}>{muscleLabel(t, id)}</option>)}
+      </select>
+    </label>
     <svg viewBox="0 0 320 310" role="img" aria-label={t('muscleMap.mapAriaLabel')}>
       <defs>
         <pattern id="readiness-fatigued" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">

@@ -38,6 +38,7 @@ export function SettingsPage({ db = appDb }: { db?: RepwiseDatabase }) {
   const [restoreFile, setRestoreFile] = useState<File>()
   const [validation, setValidation] = useState<BackupValidation>()
   const [message, setMessage] = useState('')
+  const [messageArea, setMessageArea] = useState<'training' | 'backup'>('training')
   const [trainingGoal, setTrainingGoal] = useState<TrainingGoal>('hypertrophy')
   const [preferredSplit, setPreferredSplit] = useState<WorkoutSplit>('full_body')
   const [durationText, setDurationText] = useState('60')
@@ -82,6 +83,7 @@ export function SettingsPage({ db = appDb }: { db?: RepwiseDatabase }) {
     setDurationTouched(true)
     if (!durationValid) return
     await saveSettings({ trainingGoal, preferredSplit, defaultDurationMinutes: durationMinutes })
+    setMessageArea('training')
     setMessage(t('settings.settingsSaved'))
   }
 
@@ -97,6 +99,7 @@ export function SettingsPage({ db = appDb }: { db?: RepwiseDatabase }) {
   async function makeBackup() {
     download(await exportBackup(db), `energy-fit-tracker-backup-${dateStamp()}.json`)
     await saveSettings({ lastBackupAt: new Date().toISOString() })
+    setMessageArea('backup')
     setMessage(t('settings.backupCreated'))
   }
 
@@ -108,6 +111,7 @@ export function SettingsPage({ db = appDb }: { db?: RepwiseDatabase }) {
   async function restore() {
     if (!restoreFile || !validation?.valid) return
     const count = await restoreBackup(db, restoreFile)
+    setMessageArea('backup')
     setMessage(tn('settings.restoredRecords', count))
     setRestoreFile(undefined)
     setValidation(undefined)
@@ -116,11 +120,15 @@ export function SettingsPage({ db = appDb }: { db?: RepwiseDatabase }) {
   const daysSinceBackup = current?.lastBackupAt ? Math.floor((Date.now() - Date.parse(current.lastBackupAt)) / 86400000) : undefined
   return (
     <section className={styles.page}>
-      <p className={styles.eyebrow}>{t('settings.eyebrow')}</p><ScreenTitle index={5}>{t('settings.title')}</ScreenTitle><small aria-label="Energy Fit Tracker version">v{appVersion}</small>
+      <ScreenTitle index={5}>{t('settings.title')}</ScreenTitle>
+      <div className={styles.columns}>
+      <div className={styles.stack}>
 
       <section className={styles.card}><h2>{t('settings.appearanceTitle')}</h2><div className={styles.segment} role="group" aria-label={t('settings.appearanceTitle')}><button type="button" disabled={!themeReady} aria-pressed={theme === 'dark'} onClick={() => void changeTheme('dark')}>{t('settings.darkTheme')}</button><button type="button" disabled={!themeReady} aria-pressed={theme === 'light'} onClick={() => void changeTheme('light')}>{t('settings.lightTheme')}</button></div>{themeError && <p role="alert">{t('settings.themeSaveError')}</p>}</section>
-      <section className={styles.card}><h2>{t('settings.unitsTitle')}</h2><div className={styles.segment}><button aria-pressed={(current?.unit ?? 'kg') === 'kg'} onClick={() => void setUnit('kg')}>{t('settings.kilograms')}</button><button aria-pressed={current?.unit === 'lb'} onClick={() => void setUnit('lb')}>{t('settings.pounds')}</button></div></section>
+      <section className={styles.card}><h2>{t('settings.unitsTitle')}</h2><div className={styles.segment} role="group" aria-label={t('settings.unitsTitle')}><button aria-pressed={(current?.unit ?? 'kg') === 'kg'} onClick={() => void setUnit('kg')}>{t('settings.kilograms')}</button><button aria-pressed={current?.unit === 'lb'} onClick={() => void setUnit('lb')}>{t('settings.pounds')}</button></div></section>
       <section className={styles.card}><h2>{t('settings.languageTitle')}</h2><div className={styles.segment} role="group" aria-label={t('settings.languageTitle')}>{SUPPORTED_LOCALES.map((code) => <button key={code} type="button" aria-pressed={locale === code} onClick={() => setLocale(code)}>{LOCALE_NATIVE_NAMES[code]}</button>)}</div></section>
+      </div>
+      <div className={styles.stack}>
       <section className={`${styles.card} ${styles.preferences}`}>
         <h2>{t('settings.workoutPreferencesTitle')}</h2>
         <label>{t('settings.trainingGoalLabel')}<select value={trainingGoal} onChange={(event) => { preferenceTouched.current.trainingGoal = true; setTrainingGoal(event.target.value as TrainingGoal); setMessage('') }}>{['strength', 'hypertrophy', 'general', 'endurance', 'maintenance'].map((value) => <option key={value} value={value}>{trainingGoalLabel(t, value)}</option>)}</select></label>
@@ -128,12 +136,25 @@ export function SettingsPage({ db = appDb }: { db?: RepwiseDatabase }) {
         <label>{t('settings.defaultDurationLabel')}<input type="number" min="15" max="180" step="5" value={durationText} aria-invalid={durationTouched && !durationValid ? 'true' : undefined} aria-describedby="settings-duration-help" onBlur={() => setDurationTouched(true)} onChange={(event) => { preferenceTouched.current.duration = true; setDurationText(event.target.value); setMessage('') }} /></label>
         <p id="settings-duration-help" className={durationTouched && !durationValid ? styles.fieldError : styles.fieldHint}>{t('settings.durationRange')}</p>
         <button type="button" className={styles.saveButton} disabled={!durationValid || !preferencesDirty} onClick={() => void saveWorkoutPreferences()}>{t('settings.saveSettings')}</button>
+        {messageArea === 'training' && message && <p role="status">{message}</p>}
       </section>
       <section className={styles.card}><h2>{t('settings.equipmentProfilesTitle')}</h2>{profiles.status === 'ready' && profiles.value.map((profile) => <button className={styles.profile} key={profile.id} onClick={() => void saveSettings({ activeEquipmentProfileId: profile.id })} aria-pressed={current?.activeEquipmentProfileId === profile.id}>{equipmentProfileNameLabel(t, profile)} · {profile.availableEquipment.map((item) => equipmentLabel(t, item)).join(', ')}</button>)}<label>{t('settings.profileNameLabel')}<input value={profileName} onChange={(event) => setProfileName(event.target.value)} /></label><label>{t('settings.equipmentCommaLabel')}<input value={equipment} onChange={(event) => setEquipment(event.target.value)} /></label><button onClick={() => void createProfile()}>{t('settings.addProfile')}</button></section>
-      {daysSinceBackup === undefined || daysSinceBackup >= 21 ? <p className={styles.reminder}>{t('settings.backupReminder')}</p> : null}
-      <section className={styles.card}><h2>{t('settings.backupExportTitle')}</h2><div className={styles.actions}><button onClick={() => void makeBackup()}>{t('settings.downloadBackup')}</button><button onClick={() => void exportWorkoutCsv(db).then((blob) => download(blob, `energy-fit-tracker-history-${dateStamp()}.csv`))}>{t('settings.exportCsv')}</button></div><label>{t('settings.restoreLabel')}<input type="file" accept="application/json,.json" onChange={(event) => { const file = event.target.files?.[0]; if (file) void inspectFile(file) }} /></label>{validation && <div role={validation.valid ? 'status' : 'alert'}>{validation.valid ? tn('settings.restoreValid', validation.recordCount) : validation.errors.map((error) => formatBackupValidationError(t, error)).join(' ')}</div>}{validation?.valid && <button className={styles.danger} onClick={() => void restore()}>{t('settings.confirmRestore')}</button>}</section>
-      <section className={styles.card}><h2>{t('settings.privacyTitle')}</h2><p>{t('settings.privacyBody')}</p></section>
-      {message && <p role="status">{message}</p>}
+      </div>
+      <section className={`${styles.card} ${styles.backups}`}>
+        <div>
+          <h2>{t('settings.backupExportTitle')}</h2>
+          {daysSinceBackup === undefined || daysSinceBackup >= 21 ? <p className={styles.reminder}>{t('settings.backupReminder')}</p> : null}
+          <div className={styles.actions}><button onClick={() => void makeBackup()}>{t('settings.downloadBackup')}</button><button onClick={() => void exportWorkoutCsv(db).then((blob) => download(blob, `energy-fit-tracker-history-${dateStamp()}.csv`))}>{t('settings.exportCsv')}</button></div>
+        </div>
+        <div className={styles.restore}>
+          <label>{t('settings.restoreLabel')}<input type="file" accept="application/json,.json" onChange={(event) => { const file = event.target.files?.[0]; if (file) void inspectFile(file) }} /></label>
+          {validation && <div role={validation.valid ? 'status' : 'alert'}>{validation.valid ? tn('settings.restoreValid', validation.recordCount) : validation.errors.map((error) => formatBackupValidationError(t, error)).join(' ')}</div>}
+          {validation?.valid && <button className={styles.danger} onClick={() => void restore()}>{t('settings.confirmRestore')}</button>}
+        </div>
+        {messageArea === 'backup' && message && <p role="status">{message}</p>}
+      </section>
+      </div>
+      <footer className={styles.privacy}><div><h2>{t('settings.privacyTitle')}</h2><p>{t('settings.privacyBody')}</p></div><small aria-label="Energy Fit Tracker version">v{appVersion}</small></footer>
     </section>
   )
 }

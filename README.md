@@ -2,6 +2,14 @@
 
 Energy Fit Tracker is a private, offline-first workout tracker built as an installable progressive web app. It stores training data locally in IndexedDB and does not require an account, subscription, backend, or remote AI service.
 
+## Preview the interface redesign
+
+This folder contains the local `0.1.1-beta.4` candidate, based on GitHub `main` at `648f8db`. Double-click **Preview redesign.cmd** on Windows to open the production build. The launcher uses localhost port 4187 and the dependencies already available in this workspace. Close its terminal window to stop serving. The first visit needs the local server running to cache the app.
+
+Browser storage belongs to each origin. This preview has its own workout history, separate from GitHub Pages. Opening it does not import, replace, or delete a workout on Pages.
+
+See [the redesign review](docs/interface-redesign/README.md) for screen captures and validation.
+
 ## Development
 
 Requires Node.js 20.15 or newer within the Node 20 line.

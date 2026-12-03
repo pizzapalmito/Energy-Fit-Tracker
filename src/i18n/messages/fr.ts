@@ -7,6 +7,12 @@ export const fr: Messages = {
     imageDevelopmentNotice: 'Images en cours de développement. À utiliser avec prudence.',
     loading: 'Chargement d’Energy Fit Tracker…',
   },
+  journal: {
+    name: "Journal d’entraînement",
+    navigation: "Navigation",
+    device: "Sur cet appareil",
+    skip: "Accéder au contenu",
+  },
   nav: {
     primary: 'Principal',
     today: 'Aujourd’hui',

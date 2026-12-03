@@ -1,25 +1,27 @@
-.wrap { padding: .75rem 0 0; border-top: 0; }
-.wrap svg { display: block; width: min(100%, 28rem); margin: auto; }
+.wrap { min-width:0; }
+.muscleSelect { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; font-size:.83rem; font-weight:600; color:var(--muted); }
+.muscleSelect select { min-height:44px; min-width:0; max-width:100%; padding:.4rem .65rem; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--text); }
+.wrap svg { display: block; width: min(100%, 23rem); margin: .9rem auto; }
 .wrap text { fill: var(--muted); font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase; }
 .body, .outline { fill: var(--accent-soft); stroke: var(--map-outline); stroke-width: 1.25; }
 .region { cursor: pointer; stroke: #111111; stroke-opacity: .45; stroke-width: 1; transition: opacity .15s ease, stroke-opacity .15s ease, stroke-width .15s ease; }
 .region:hover, .region[data-selected] { stroke-opacity: 1; stroke-width: 2; }
 .region:focus-visible { outline: none; stroke-opacity: 1; stroke-width: 2.75; }
 /* Legend reads as a three-cell ledger strip. */
-.legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: .5rem; border: 1px solid var(--line); }
+.legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: .5rem; border-top:1px solid var(--rule); padding-top:.45rem; }
 .legendItem { display: flex; align-items: center; gap: .45rem; min-width: 0; padding: .5rem; }
-.legendItem + .legendItem { border-left: 1px solid var(--line); }
+.legendItem + .legendItem { border-left: 1px solid var(--rule); }
 .legendItem > span:last-child { display: grid; min-width: 0; }
-.legendItem strong { color: var(--text); font-family: var(--font-mono); font-size: .6rem; font-weight: 600; letter-spacing: .06em; overflow-wrap: anywhere; text-transform: uppercase; }
+.legendItem strong { color: var(--text); font-size: .78rem; font-weight: 600; overflow-wrap: anywhere; }
 .legendItem small { color: var(--muted); font-family: var(--font-mono); font-size: .6rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .swatch { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; border: 1px solid var(--line); }
 .swatch[data-status="fatigued"] { background: repeating-linear-gradient(45deg, #d2692c 0 4px, #8a3a10 4px 6px); }
 .swatch[data-status="recovering"] { background-color: #ffac00; background-image: radial-gradient(#8a5d00 1.5px, transparent 1.5px); background-size: 7px 7px; }
 .swatch[data-status="ready"] { background: var(--green); }
-.hint { margin: .6rem 0 0; color: var(--muted); font-size: .7rem; line-height: 1.45; }
+.wrap .hint { margin: .7rem 0 0; color: var(--muted); font-size: .79rem; line-height: 1.45; }
 @media (max-width: 390px) {
   .legendItem { gap: .3rem; padding: .4rem .35rem; }
   .swatch { width: .9rem; height: .9rem; }
-  .legendItem strong, .legendItem small { font-size: .54rem; }
+  .legendItem strong, .legendItem small { font-size: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) { .region { transition: none; } }

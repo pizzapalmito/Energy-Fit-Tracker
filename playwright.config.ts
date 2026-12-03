@@ -8,7 +8,7 @@ export default defineConfig({
   reporter: 'html',
   use: { baseURL: 'http://127.0.0.1:4173/Energy-Fit-Tracker/', trace: 'on-first-retry' },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], launchOptions: { executablePath: process.env.EFT_CHROMIUM_EXECUTABLE } } },
     { name: 'mobile-webkit', use: { ...devices['iPhone 13'] } }
   ],
   webServer: {

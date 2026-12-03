@@ -5,6 +5,8 @@ import { MAX_ASSET_BYTES } from './scripts/catalog/limits.mjs'
 
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/Energy-Fit-Tracker/',
+  // Preserve workspace paths on Windows volumes where final-path resolution is unavailable.
+  resolve: { preserveSymlinks: process.platform === 'win32' },
   plugins: [
     react(),
     VitePWA({
@@ -17,8 +19,8 @@ export default defineConfig({
         display: 'standalone',
         start_url: './#/today',
         scope: './',
-        background_color: '#181a19',
-        theme_color: '#181a19',
+        background_color: '#1a1c1d',
+        theme_color: '#1a1c1d',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

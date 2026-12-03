@@ -113,6 +113,19 @@ describe('SetRow persistence ordering', () => {
     expect(screen.queryByLabelText('Set type')).not.toBeInTheDocument()
   })
 
+  it('lets a desktop user reveal the delete button and cancel without changing the set', () => {
+    const onDelete = vi.fn(async () => {})
+    render(<SetRow set={set} index={0} unit="kg" previous="—" onCommitField={() => Promise.resolve({})} onToggleComplete={() => Promise.resolve()} onDelete={onDelete} />)
+    const options = screen.getByLabelText('Set 1 · Delete')
+    const remove = screen.getByRole('button', { name: 'Delete set 1' })
+    fireEvent.click(options)
+    expect(options).toHaveAttribute('aria-expanded', 'true')
+    expect(remove).toHaveFocus()
+    fireEvent.keyDown(remove, { key: 'Escape' })
+    expect(options).toHaveAttribute('aria-expanded', 'false')
+    expect(onDelete).not.toHaveBeenCalled()
+  })
+
   it('exposes an accessible delete action for swipe and keyboard users', async () => {
     const onDelete = vi.fn(async () => {})
     render(<SetRow set={set} index={0} unit="kg" previous="—" onCommitField={() => Promise.resolve({})} onToggleComplete={() => Promise.resolve()} onDelete={onDelete} />)

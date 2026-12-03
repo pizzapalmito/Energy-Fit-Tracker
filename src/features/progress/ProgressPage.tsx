@@ -4,6 +4,7 @@ import { db as appDb } from '../../data/appDatabase'
 import type { RepwiseDatabase } from '../../data/db'
 import { useLiveQuery } from '../../data/useLiveQuery'
 import { DexieExerciseRepository } from '../../data/repositories/exerciseRepository'
+import { DexieRecoveryFeedbackRepository } from '../../data/repositories/recoveryFeedbackRepository'
 import { DeterministicRecoveryEngine } from '../../engines/recovery/recoveryEngine'
 import { useI18n } from '../../i18n/I18nContext'
 import { muscleLabel, readinessLabel, subjectiveStateLabel } from '../../i18n/enumLabels'
@@ -14,18 +15,17 @@ import { buildExerciseProgress, trainingConsistency, workoutDurationMinutes } fr
 import { ScreenTitle } from '../../app/shell/ScreenTitle'
 import styles from './ProgressPage.module.css'
 
-/* SVG chart colors mirror the stone/ink tokens; literal values keep SVG attributes portable. */
-const CHART_INK = '#111111'
-const CHART_MUTED = '#6b665e'
-const CHART_RULE = '#c3bdb1'
-const CHART_CURSOR = '#ded9ce'
-const CHART_PAPER = '#ece7db'
+const CHART_INK = 'var(--accent)'
+const CHART_MUTED = 'var(--muted)'
+const CHART_RULE = 'var(--rule)'
+const CHART_CURSOR = 'var(--surface-raised)'
+const CHART_PAPER = 'var(--surface)'
 
 async function readProgress(db: RepwiseDatabase) {
   const workouts = await db.workouts.toArray()
   const exercises = await db.workoutExercises.toArray()
   const sets = await db.sets.toArray()
-  const feedback = await db.recoveryFeedback.toArray()
+  const feedback = await new DexieRecoveryFeedbackRepository(db).listAll()
   const completed = workouts.filter((workout) => workout.status === 'completed').sort((a, b) => b.startTime.localeCompare(a.startTime))
   const entries = completed.map((workout) => {
     const workoutExercises = exercises.filter((exercise) => exercise.workoutId === workout.id)
@@ -35,7 +35,7 @@ async function readProgress(db: RepwiseDatabase) {
     return { workout, exercises: workoutExercises, sets: workoutSets, volumeKg }
   })
   const recovery = new DeterministicRecoveryEngine().calculate(new Date().toISOString(), workouts, exercises, sets, feedback)
-  return { entries, recovery, exercises, sets, workouts }
+  return { entries, recovery, exercises, sets, workouts, feedback }
 }
 
 function localDate() {
@@ -55,6 +55,7 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
     [db, selectedRecordExerciseId],
   )
   const selectedRecovery = data.status === 'ready' ? data.value.recovery.find((entry) => entry.muscleId === selectedMuscle) : undefined
+  const todayFeedback = data.status === 'ready' ? data.value.feedback.find((entry) => entry.date === localDate() && entry.muscleId === selectedMuscle) : undefined
   const chartData = useMemo(() => {
     if (data.status !== 'ready') return []
     return data.value.entries.slice(0, 10).reverse().map((entry) => ({ date: entry.workout.date, volume: Math.round(entry.volumeKg) }))
@@ -65,17 +66,17 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
   async function saveFeedback(subjectiveState: 'very_sore' | 'sore' | 'normal' | 'fresh') {
     if (!selectedMuscle) return
     const date = localDate()
-    await db.recoveryFeedback.put({ id: `${selectedMuscle}-${date}`, muscleId: selectedMuscle, date, subjectiveState })
+    await new DexieRecoveryFeedbackRepository(db).save({ id: `${selectedMuscle}-${date}`, muscleId: selectedMuscle, date, subjectiveState })
   }
 
   return (
     <section className={styles.page}>
-      <p className={styles.eyebrow}>{t('progress.eyebrow')}</p>
       <ScreenTitle index={4}>{t('progress.title')}</ScreenTitle>
       {data.status === 'loading' && <p role="status">{t('progress.loading')}</p>}
       {data.status === 'error' && <p role="alert">{t('progress.loadError', { message: data.message })}</p>}
       {data.status === 'ready' && (
         <>
+          <div className={styles.overview}>
           <div className={styles.metrics}>
             <article className={styles.metricLead}><strong>{formatNumber(data.value.entries.length)}</strong><span>{t('progress.workoutsMetric')}</span></article>
             <article className={styles.metricLead}><strong>{formatNumber(Math.round(data.value.entries.reduce((sum, entry) => sum + entry.volumeKg, 0)))}</strong><span>{t('progress.volumeMetric')}</span></article>
@@ -84,9 +85,9 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
             <article><strong>{data.value.entries.length === 0 ? 0 : Math.round(data.value.entries.reduce((sum, entry) => sum + workoutDurationMinutes(entry.workout), 0) / data.value.entries.length)}</strong><span>{t('progress.avgMinutesMetric')}</span></article>
             <article><strong>{formatNumber(exerciseProgress.length)}</strong><span>{t('progress.trackedExercisesMetric')}</span></article>
           </div>
-          <section className={styles.card}>
+          <section className={styles.trend}>
             <h2>{t('progress.volumeTrend')}</h2>
-            {chartData.length === 0 ? <p>{t('progress.noCompletedWorkouts')}</p> : chartData.length === 1 ? (
+            {chartData.length === 0 ? <div className={styles.emptyChart}><span aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M5 4v23h23M11 22v-7m6 7V7m6 15V11"/></svg></span><p>{t('progress.noCompletedWorkouts')}</p></div> : chartData.length === 1 ? (
               <div className={styles.singlePoint}>
                 <p className={styles.singleValue}><strong>{formatNumber(chartData[0]!.volume)}</strong><span>{t('progress.volumeSeriesLabel')} · {chartDateLabel(chartData[0]!.date)}</span></p>
                 <p className={styles.sparseNote}>{t('progress.sparseTrend')}</p>
@@ -99,7 +100,21 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
               </div>
             )}
           </section>
-          <section className={styles.card}>
+          </div>
+          <div className={styles.columns}>
+            <section className={styles.readiness}>
+              <h2>{t('progress.muscleReadiness')}</h2>
+              <MuscleMap recovery={data.value.recovery} selected={selectedMuscle} onSelect={setSelectedMuscle} />
+              {selectedMuscle && (
+                <div className={styles.feedback}>
+                  <h3>{muscleLabel(t, selectedMuscle)}</h3>
+                  <p className={styles.readinessSummary}><strong>{Math.round(selectedRecovery?.recommendationReadiness ?? 100)}%</strong> {t('progress.readinessDetail', { status: readinessLabel(t, readinessStatus(selectedRecovery?.recommendationReadiness ?? 100)) })}</p>
+                  {selectedRecovery && selectedRecovery.recommendationReadiness !== selectedRecovery.calculatedRecovery && <p>{t('progress.recoveryBeforeFeedback', { percent: Math.round(selectedRecovery.calculatedRecovery) })}</p>}
+                  <div>{(['very_sore', 'sore', 'normal', 'fresh'] as const).map((state) => <button key={state} type="button" aria-pressed={todayFeedback?.subjectiveState === state} onClick={() => void saveFeedback(state)}>{subjectiveStateLabel(t, state)}</button>)}</div>
+                </div>
+              )}
+            </section>
+          <section className={styles.recordsPanel}>
             <h2>{t('progress.exerciseRecords')}</h2>
             {exerciseProgress.length === 0 ? <p>{t('progress.noRecords')}</p> : <div className={styles.records}>{exerciseProgress.slice(0, 8).map((metric) => (
               <button type="button" key={metric.exerciseId} className={styles.recordButton} onClick={() => setSelectedRecordExerciseId(metric.exerciseId)}>
@@ -120,19 +135,6 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
               <ExerciseDetail db={db} exercise={selectedRecordExercise.value} onClose={() => setSelectedRecordExerciseId(undefined)} />
             )}
           </section>
-          <div className={styles.columns}>
-            <section>
-              <h2>{t('progress.muscleReadiness')}</h2>
-              <MuscleMap recovery={data.value.recovery} selected={selectedMuscle} onSelect={setSelectedMuscle} />
-              {selectedMuscle && (
-                <div className={styles.feedback}>
-                  <h3>{muscleLabel(t, selectedMuscle)}</h3>
-                  <p className={styles.readinessSummary}><strong>{Math.round(selectedRecovery?.recommendationReadiness ?? 100)}%</strong> {t('progress.readinessDetail', { status: readinessLabel(t, readinessStatus(selectedRecovery?.recommendationReadiness ?? 100)) })}</p>
-                  {selectedRecovery && selectedRecovery.recommendationReadiness !== selectedRecovery.calculatedRecovery && <p>{t('progress.recoveryBeforeFeedback', { percent: Math.round(selectedRecovery.calculatedRecovery) })}</p>}
-                  <div>{(['very_sore', 'sore', 'normal', 'fresh'] as const).map((state) => <button key={state} onClick={() => void saveFeedback(state)}>{subjectiveStateLabel(t, state)}</button>)}</div>
-                </div>
-              )}
-            </section>
             <section className={styles.history}>
               <h2>{t('progress.history')}</h2>
               {data.value.entries.length === 0 ? <p>{t('progress.noHistory')}</p> : data.value.entries.map((entry) => (

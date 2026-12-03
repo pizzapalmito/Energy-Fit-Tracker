@@ -6,6 +6,8 @@ import { equipmentLabel, movementPatternLabel } from '../../i18n/enumLabels'
 import { useExerciseCatalog } from '../exercises/useExerciseCatalog'
 import { DEFAULT_FILTERS, filterExercises } from '../exercises/filterExercises'
 import styles from './ExercisePicker.module.css'
+import { CatalogImage } from '../../catalog/CatalogImage'
+import { useSessionDialog } from './useSessionDialog'
 
 export interface ExercisePickerProps {
   db: RepwiseDatabase
@@ -21,25 +23,19 @@ export function ExercisePicker({ db, existingExerciseIds, onPick, onClose }: Exe
   const [query, setQuery] = useState('')
   const searchId = useId()
   const searchInputRef = useRef<HTMLInputElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  useSessionDialog(panelRef, searchInputRef, onClose)
 
   useEffect(() => {
-    searchInputRef.current?.focus()
-  }, [])
-
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [onClose])
+    if (catalog.status === 'ready') searchInputRef.current?.focus()
+  }, [catalog.status])
 
   const exercises = catalog.status === 'ready' ? catalog.exercises : []
   const results = useMemo(() => filterExercises(exercises, { ...DEFAULT_FILTERS, query }), [exercises, query])
 
   return (
     <div className={styles.backdrop} role="presentation" onClick={onClose}>
-      <div className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="exercise-picker-title" onClick={(e) => e.stopPropagation()}>
+      <div ref={panelRef} className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="exercise-picker-title" onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
           <h2 id="exercise-picker-title">{t('exercisePicker.title')}</h2>
           <button type="button" className={styles.closeButton} onClick={onClose} aria-label={t('exercisePicker.closeAriaLabel')}>
@@ -72,11 +68,15 @@ export function ExercisePicker({ db, existingExerciseIds, onPick, onClose }: Exe
                 {results.map((exercise) => (
                   <li key={exercise.id}>
                     <button type="button" className={styles.item} onClick={() => onPick(exercise)}>
-                      <span className={styles.itemName}>{exercise.name}</span>
-                      <span className={styles.itemMeta}>
-                        {equipmentLabel(t, exercise.equipment[0] ?? 'bodyweight')} · {movementPatternLabel(t, exercise.movementPattern)}
+                      <span className={styles.thumb} aria-hidden="true"><CatalogImage relativePath={exercise.media[0]} alt="" loading="lazy" decoding="async" /></span>
+                      <span className={styles.itemInfo}>
+                        <span className={styles.itemName}>{exercise.name}</span>
+                        <span className={styles.itemMeta}>
+                          {equipmentLabel(t, exercise.equipment[0] ?? 'bodyweight')} · {movementPatternLabel(t, exercise.movementPattern)}
+                        </span>
+                        {existingExerciseIds.has(exercise.id) && <span className={styles.itemBadge}>{t('exercisePicker.alreadyInWorkout')}</span>}
                       </span>
-                      {existingExerciseIds.has(exercise.id) && <span className={styles.itemBadge}>{t('exercisePicker.alreadyInWorkout')}</span>}
+                      <span className={styles.plus} aria-hidden="true">+</span>
                     </button>
                   </li>
                 ))}

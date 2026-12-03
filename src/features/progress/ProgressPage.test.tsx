@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createDatabase, type RepwiseDatabase } from '../../data/db'
 import type { Workout } from '../../domain/models'
 import { ProgressPage } from './ProgressPage'
@@ -31,4 +32,20 @@ describe('ProgressPage volume trend', () => {
     expect(await screen.findByLabelText('Workout volume chart')).toBeInTheDocument()
     expect(screen.queryByText('One workout recorded. Complete another to see a trend.')).not.toBeInTheDocument()
   })
+})
+
+it('supports choosing a muscle without using the map and reflects saved feedback', async () => {
+  const user = userEvent.setup()
+  render(<ProgressPage db={db} />)
+  const muscle = await screen.findByRole('combobox')
+  await user.selectOptions(muscle, 'chest')
+  const sore = await screen.findByRole('button', { name: 'Sore' })
+  expect(sore).toHaveAttribute('aria-pressed', 'false')
+  await user.click(sore)
+  await waitFor(() => expect(sore).toHaveAttribute('aria-pressed', 'true'))
+  const feedback = await db.recoveryFeedback.toArray()
+  expect(feedback).toHaveLength(1)
+  expect(feedback[0]).toMatchObject({ muscleId: 'chest', subjectiveState: 'sore' })
+  await user.selectOptions(muscle, 'quadriceps')
+  expect(screen.getByRole('button', { name: 'Sore' })).toHaveAttribute('aria-pressed', 'false')
 })

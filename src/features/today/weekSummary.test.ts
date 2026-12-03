@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { currentWeekRange, isWithinWeek } from './weekSummary'
+import { currentWeekRange, isWithinWeek, weekActivity } from './weekSummary'
+
+it('marks recorded training days once across the new year', () => {
+  const days = weekActivity(currentWeekRange(new Date('2026-01-01T00:00:00Z')), ['2025-12-28', '2025-12-29', '2025-12-29', '2026-01-04'])
+  expect(days).toHaveLength(7)
+  expect(days.filter(day => day.completed).map(day => day.date)).toEqual(['2025-12-29', '2026-01-04'])
+  expect(days[3]).toEqual({ date: '2026-01-01', completed: false })
+})
 
 describe('currentWeekRange', () => {
   it('returns the Monday-start week containing a mid-week date', () => {

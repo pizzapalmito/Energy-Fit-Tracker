@@ -111,7 +111,7 @@ export function WorkoutExerciseCard({ db, workoutExercise, sets, unit, position,
         <CatalogImage relativePath={sourceExercise?.media[0]} alt="" fallbackClassName={styles.thumbnailFallback} />
       </button>
       <button type="button" className={styles.toggleButton} aria-expanded={expanded} aria-controls={detailId} onClick={() => setExpanded((open) => !open)}>
-        <span className={styles.caret} data-open={expanded} aria-hidden="true">▸</span>
+
         <span className={styles.exerciseTitle}>
           <span className={styles.positionLabel}>{t('workoutExerciseCard.position', { index: position, total })}</span>
           <span className={styles.titleRow}>
@@ -120,9 +120,28 @@ export function WorkoutExerciseCard({ db, workoutExercise, sets, unit, position,
           </span>
         </span>
         <span className={styles.setsProgress}>{t('workoutExerciseCard.setsProgress', { completed: completedSetCount, total: sets.length })}</span>
+        <svg className={styles.caret} data-open={expanded} aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
-
     </header>
+    <div id={detailId} className={styles.detail} hidden={!expanded}>
+      <div className={styles.columnHeaders} aria-hidden="true"><span>{t('workoutExerciseCard.setColumn')}</span><span>{t('workoutExerciseCard.previousColumn')}</span><span>{t('workoutExerciseCard.weightColumn')} <small>({unit})</small></span><span>{t('workoutExerciseCard.repsColumn')}</span><span>{t('workoutExerciseCard.completeColumn')}</span></div>
+      <ul className={styles.setList}>
+        {sets.map((set, index) => <SetRow
+          key={set.id}
+          set={set}
+          index={index}
+          unit={unit}
+          previous={formatPreviousSet(previousSets[index], unit)}
+          onCommitField={(field, value) => handleCommitField(set, field, value)}
+          onToggleComplete={() => handleToggleComplete(set)}
+          onDelete={() => removeSet(db, set.id)}
+        />)}
+      </ul>
+
+      <button type="button" className={styles.addSetButton} onClick={() => void addSet(db, workoutExercise.id, 'working', sets)}>{t('workoutExerciseCard.addSet')}</button>
+
+    </div>
+
     <div className={styles.exerciseActions}>
       <button type="button" className={styles.substituteButton} onClick={() => setDetailOpen(true)} disabled={!sourceExercise}>{t('exerciseDetail.viewDetails')}</button>
       <button type="button" className={styles.substituteButton} onClick={() => setSubstitutionsOpen((open) => !open)} disabled={substitutionLocked}>
@@ -141,25 +160,6 @@ export function WorkoutExerciseCard({ db, workoutExercise, sets, unit, position,
         <button type="button" aria-label={t('workoutExerciseCard.useAriaLabel', { name: candidate.exercise.name })} onClick={() => void substitute(candidate.exercise.id)}>{t('workoutExerciseCard.use')}</button>
       </li>)}
     </ol>}
-
-    <div id={detailId} className={styles.detail} hidden={!expanded}>
-      <div className={styles.columnHeaders} aria-hidden="true"><span>{t('workoutExerciseCard.setColumn')}</span><span>{t('workoutExerciseCard.previousColumn')}</span><span>{t('workoutExerciseCard.weightColumn')}<br /><small>{unit}</small></span><span>{t('workoutExerciseCard.repsColumn')}</span><span>{t('workoutExerciseCard.completeColumn')}</span></div>
-      <ul className={styles.setList}>
-        {sets.map((set, index) => <SetRow
-          key={set.id}
-          set={set}
-          index={index}
-          unit={unit}
-          previous={formatPreviousSet(previousSets[index], unit)}
-          onCommitField={(field, value) => handleCommitField(set, field, value)}
-          onToggleComplete={() => handleToggleComplete(set)}
-          onDelete={() => removeSet(db, set.id)}
-        />)}
-      </ul>
-
-      <button type="button" className={styles.addSetButton} onClick={() => void addSet(db, workoutExercise.id, 'working', sets)}>{t('workoutExerciseCard.addSet')}</button>
-
-    </div>
 
     {detailOpen && sourceExercise && <ExerciseDetail db={db} exercise={sourceExercise} onClose={() => setDetailOpen(false)} />}
     {demoOpen && sourceExercise && <ExerciseDemoDialog exercise={sourceExercise} onClose={() => setDemoOpen(false)} />}
