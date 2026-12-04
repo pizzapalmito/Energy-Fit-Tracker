@@ -4,7 +4,7 @@ Energy Fit Tracker is a private, offline-first workout tracker built as an insta
 
 ## Preview the interface redesign
 
-This folder contains the local `0.1.1-beta.4` candidate, based on GitHub `main` at `648f8db`. Double-click **Preview redesign.cmd** on Windows to open the production build. The launcher uses localhost port 4187 and the dependencies already available in this workspace. Close its terminal window to stop serving. The first visit needs the local server running to cache the app.
+This folder supports a local preview of `0.1.1-beta.5`. Double-click **Preview redesign.cmd** on Windows to open the production build. The launcher uses localhost port 4187 and the dependencies already available in this workspace. Close its terminal window to stop serving. The first visit needs the local server running to cache the app.
 
 Browser storage belongs to each origin. This preview has its own workout history, separate from GitHub Pages. Opening it does not import, replace, or delete a workout on Pages.
 
