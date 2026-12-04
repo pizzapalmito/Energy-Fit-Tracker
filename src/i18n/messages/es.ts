@@ -298,6 +298,9 @@ export const es: Messages = {
     historySummary: '{exerciseCount} ejercicios · {setCount} series completadas · {volume} kg',
   },
   muscleMap: {
+    maleHalf: 'Masculina',
+    femaleHalf: 'Femenina',
+    splitDescription: 'La mitad masculina está a la izquierda en la vista frontal y a la derecha en la vista posterior. La mitad femenina está en el lado opuesto.',
     frontLabel: 'Frente',
     backLabel: 'Espalda',
     frontBodyAriaLabel: 'Cuerpo, vista frontal',

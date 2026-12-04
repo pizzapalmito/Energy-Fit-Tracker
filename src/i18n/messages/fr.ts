@@ -298,6 +298,9 @@ export const fr: Messages = {
     historySummary: '{exerciseCount} exercices · {setCount} séries terminées · {volume} kg',
   },
   muscleMap: {
+    maleHalf: 'Masculine',
+    femaleHalf: 'Féminine',
+    splitDescription: 'La moitié masculine est à gauche de face et à droite de dos. La moitié féminine est du côté opposé.',
     frontLabel: 'Avant',
     backLabel: 'Arrière',
     frontBodyAriaLabel: 'Corps, vue de face',

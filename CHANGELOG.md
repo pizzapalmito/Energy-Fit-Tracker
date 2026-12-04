@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1-beta.5 — 2026-12-04
+
+- Redraw the front and back muscle readiness figures with male and female anatomy, clearer muscle boundaries, and shaded contours. Make “All muscles” available after any selection.
+
 ## 0.1.1-beta.4 — 2026-12-03 (local candidate)
 
 - Rebuild the five main screens and workout summary as a responsive training journal with desktop sidebar navigation and phone tabs.

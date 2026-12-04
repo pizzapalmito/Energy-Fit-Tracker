@@ -303,6 +303,9 @@ export const en = {
   muscleMap: {
     frontLabel: 'Front',
     backLabel: 'Back',
+    maleHalf: 'Male',
+    femaleHalf: 'Female',
+    splitDescription: 'The male half is on the viewer’s left in front and on the right in back. The female half is on the opposite side.',
     frontBodyAriaLabel: 'Front body',
     backBodyAriaLabel: 'Back body',
     mapAriaLabel: 'Front and back muscle readiness map',
