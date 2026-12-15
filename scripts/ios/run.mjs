@@ -29,10 +29,6 @@ async function capture(name) {
 // Only the test server adds the driver. The build and deployed PWA stay unchanged.
 async function handle(req, res, next) {
   const path = req.url.split('?')[0]
-  if (path === '/warmup') {
-    res.setHeader('Content-Type', 'text/html')
-    return res.end('<!doctype html><title>Safari startup</title>Preparing simulator')
-  }
   if (path === base || path === base + 'index.html') {
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     return res.end(index.replace('</body>', '<script defer src="/qa.js"></script></body>'))
@@ -83,11 +79,10 @@ try {
     page.on('pageerror', error => console.error(error))
     await page.goto(url)
   } else {
-    // Let Safari show its first-launch tips on a throwaway page.
-    await sim('openurl', SIM_ID, 'http://127.0.0.1:4548/warmup')
-    await delay(18000)
-    await sim('terminate', SIM_ID, 'com.apple.mobilesafari')
-    await delay(1500)
+    // Hide Safari's own first-run TipKit popover on this disposable simulator.
+    await sim('launch', '--terminate-running-process', SIM_ID, 'com.apple.mobilesafari',
+      '-com.apple.TipKit.HideAllTips', '1')
+    await delay(4000)
     await sim('openurl', SIM_ID, url)
   }
   const outcome = await result

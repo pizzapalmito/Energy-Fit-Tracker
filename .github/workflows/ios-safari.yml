@@ -35,12 +35,12 @@ jobs:
         with:
           node-version: 20.15.0
       - run: npm ci --no-audit --no-fund
+      - run: npm run build
       - name: Boot a disposable iPhone
         run: |
           mkdir -p "$RUNNER_TEMP/ios"
           xcodebuild -version
           python3 scripts/ios/device.py "${{ matrix.profile }}"
-      - run: npm run build
       - name: Test the production build in Safari
         run: |
           xcrun simctl bootstatus "$SIM_ID" -b

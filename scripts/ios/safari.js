@@ -2,7 +2,7 @@
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const first = selector => document.querySelector(selector)
 const all = selector => Array.from(document.querySelectorAll(selector))
-const errors = []
+const errors = JSON.parse(sessionStorage.getItem('issues') || '[]')
 window.addEventListener('error', event => errors.push(event.message))
 window.addEventListener('unhandledrejection', event => errors.push(String(event.reason)))
 async function send(data) {
@@ -37,10 +37,12 @@ async function fill(selector, value) {
   input.dispatchEvent(new Event('input', { bubbles: true }))
 }
 async function shot(screen) {
+  document.activeElement?.blur()
+  await document.fonts.ready
+  await sleep(650)
   button('Later')?.click()
   window.scrollTo(0, 0)
-  await document.fonts.ready
-  await sleep(800)
+  await sleep(650)
   const width = document.documentElement.clientWidth
   const overflow = document.documentElement.scrollWidth - width
   const tabs = all('nav a').map(el => Math.round(el.getBoundingClientRect().height))
@@ -81,6 +83,7 @@ async function test() {
     await press('Increase Reps')
     await waitFor(() => first(load)?.value === '62.5' && first(reps)?.value === '8', 'increments')
     await press('+ Add Set')
+    await waitFor(() => all('input[id$="-load"]').length === 2, 'second set')
     await press('+ Add Set')
     await waitFor(() => all('input[id$="-load"]').length === 3, 'three sets')
     await press('Mark complete')
@@ -91,6 +94,7 @@ async function test() {
     await shot('05-active')
     await press('Resume workout')
     await waitFor(() => first(load), 'next set')
+    sessionStorage.setItem('issues', JSON.stringify(errors))
     sessionStorage.setItem('resume', 'yes')
     await fill(reps, '9')
     location.reload()
