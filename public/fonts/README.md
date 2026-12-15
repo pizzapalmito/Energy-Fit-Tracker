@@ -11,3 +11,5 @@ Source: https://github.com/google/fonts/tree/1ac2012c34919f5fa2675aacf723fa98edb
 - `ibm-plex-mono-OFL.txt`: `ibmplexmono/OFL.txt`
 
 The pinned repository revision is `1ac2012c34919f5fa2675aacf723fa98edb30b5f`. Fonts load from the app deployment base and are precached for offline use.
+
+MonaSans.woff2 is GitHub Mona Sans VF [wdth, opsz, wght], bundled under the SIL OFL (mona-sans-OFL.txt) for offline rendering.

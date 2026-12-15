@@ -19,8 +19,8 @@ export default defineConfig({
         display: 'standalone',
         start_url: './#/today',
         scope: './',
-        background_color: '#1a1c1d',
-        theme_color: '#1a1c1d',
+        background_color: '#100f0f',
+        theme_color: '#100f0f',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -29,7 +29,7 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: 'index.html',
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,json,ttf}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,json,ttf,woff2,txt}'],
         maximumFileSizeToCacheInBytes: MAX_ASSET_BYTES,
         cleanupOutdatedCaches: true
       }

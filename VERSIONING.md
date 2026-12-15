@@ -1,6 +1,8 @@
 # Versioning — Energy Fit Tracker
 
-The current source version is **0.1.1-beta.5**. Authority: `package.json::version`; root package-lock entries mirror it and Settings derives it. Pages reports the version of the deployed build. Mac integration has its own build identity.
+The current source version is **0.1.1-beta.6**. Authority: `package.json::version`; root package-lock entries mirror it and Settings derives it. Pages reports the version of the deployed build. Mac integration has its own build identity.
+
+Velocity (0.1.1-beta.6) starts from 0.1.1-beta.5 at `d7a6307`. This interface update retains the same database, backup and engine versions.
 
 The muscle readiness update builds on the published interface redesign at `589a4d9` (0.1.1-beta.4). It preserves catalog membership, browser data, schemas and engine versions.
 

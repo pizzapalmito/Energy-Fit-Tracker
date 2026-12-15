@@ -1,5 +1,9 @@
 # Interface redesign review
 
+See the [Velocity review for 0.1.1-beta.6](velocity-0.1.1-beta.6.md) for the current local build.
+
+## Historical beta.4 review
+
 The local candidate is **0.1.1-beta.4**, based on GitHub main at [648f8db](https://github.com/pizzapalmito/Energy-Fit-Tracker/commit/648f8db3f92a2ead72e095ed0f5bfd3cefecefea). The original Windows authoring folder identified itself as 0.1.1-beta.2 and contained unpublished work. This separate repository keeps that work in place. No release or deployment was made.
 
 Open [the screenshot gallery](index.html) for all seven captures. The launcher in the candidate root opens the working production app on localhost port 4187. The Codex embedded browser could not connect to a preview started in the sandbox. The installed Chromium test runner verified the production app separately.

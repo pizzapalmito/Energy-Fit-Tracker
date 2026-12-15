@@ -1,7 +1,7 @@
 .wrap {
-  --map-fatigued: #da864b;
+  --map-fatigued: #ec8b49;
   --map-recovering: var(--amber);
-  --map-ready: color-mix(in srgb, var(--green) 80%, #a0ba98);
+  --map-ready: var(--green);
   --map-mark: #392118;
   min-width: 0;
 }

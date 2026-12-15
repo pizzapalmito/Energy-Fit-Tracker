@@ -5,3 +5,4 @@
 .controls button { min-width: 44px; min-height: 44px; padding: .4rem .52rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--text); font: 600 .8rem/1.15 var(--font-sans); }
 .controls button:disabled { opacity: .55; }
 @media (max-width: 540px) { .bar { position: static; } }
+.time { font-weight: 740; color: var(--accent); letter-spacing: -.015em; }

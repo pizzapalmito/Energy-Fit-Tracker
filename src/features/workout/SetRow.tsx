@@ -1,4 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { MorphIcon } from 'morphicons/react'
+import { Plus, Minus, Check } from 'lucide'
 import type { WorkoutSet } from '../../domain/models'
 import { useI18n } from '../../i18n/I18nContext'
 import type { WeightUnit } from './units'
@@ -9,6 +11,7 @@ import styles from './SetRow.module.css'
 interface NumberFieldProps {
   id: string
   draftKey: string
+  increment?: number
   label: string
   value: number | undefined
   error?: string
@@ -35,7 +38,8 @@ function clearDraft(key: string, expectedValue: string) {
   } catch { /* Ignore unavailable localStorage. */ }
 }
 
-function NumberField({ id, draftKey, label, value, error, min, max, inputMode = 'decimal', onCommit }: NumberFieldProps) {
+function NumberField({ increment, id, draftKey, label, value, error, min, max, inputMode = 'decimal', onCommit }: NumberFieldProps) {
+  const { t } = useI18n()
   const [text, setText] = useState(() => readDraft(draftKey) ?? (value === undefined ? '' : String(value)))
   const focused = useRef(false)
 
@@ -63,6 +67,17 @@ function NumberField({ id, draftKey, label, value, error, min, max, inputMode = 
     if (write) void write.then((saved) => { if (saved) clearDraft(draftKey, rawValue) })
   }
 
+  function change(next: string) {
+    writeDraft(draftKey, next)
+    setText(next)
+    commit(next)
+  }
+
+  function stepBy(delta: number) {
+    const next = Math.max(min ?? 0, Number(text || 0) + delta)
+    change(String(Math.round(next * 100) / 100))
+  }
+
   return (
     <div className={styles.field}>
       <label htmlFor={id}>{label}</label>
@@ -74,11 +89,7 @@ function NumberField({ id, draftKey, label, value, error, min, max, inputMode = 
         max={max}
         step="any"
         value={text}
-        onChange={(e) => {
-          writeDraft(draftKey, e.target.value)
-          setText(e.target.value)
-          commit(e.target.value)
-        }}
+        onChange={(e) => change(e.target.value)}
         onFocus={() => { focused.current = true }}
         onBlur={(event) => {
           focused.current = false
@@ -90,6 +101,14 @@ function NumberField({ id, draftKey, label, value, error, min, max, inputMode = 
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
       />
+      {increment && <div className={styles.adjust}>
+        <button type="button" aria-label={t('setRow.decrease') + ' ' + label} onClick={() => stepBy(-increment)}>
+          <MorphIcon icon={Minus} size={21} reducedMotion="user" />
+        </button>
+        <button type="button" aria-label={t('setRow.increase') + ' ' + label} onClick={() => stepBy(increment)}>
+          <MorphIcon icon={Plus} size={21} reducedMotion="user" />
+        </button>
+      </div>}
       {error && (
         <p id={`${id}-error`} className={styles.fieldError} role="alert">
           {error}
@@ -100,6 +119,8 @@ function NumberField({ id, draftKey, label, value, error, min, max, inputMode = 
 }
 
 export interface SetRowProps {
+  focusedSet?: boolean
+  total?: number
   set: WorkoutSet
   index: number
   unit: WeightUnit
@@ -110,7 +131,7 @@ export interface SetRowProps {
 }
 
 /** One-handed gym logging row. Extended set facts remain preserved in the model but out of the primary UI. */
-export function SetRow({ set, index, unit, previous, onCommitField, onToggleComplete, onDelete }: SetRowProps) {
+export function SetRow({ focusedSet, total, set, index, unit, previous, onCommitField, onToggleComplete, onDelete }: SetRowProps) {
   const { t } = useI18n()
   const baseId = useId()
   const [errors, setErrors] = useState<SetFieldErrors>({})
@@ -177,6 +198,7 @@ export function SetRow({ set, index, unit, previous, onCommitField, onToggleComp
     <li
       className={styles.swipeContainer}
       data-revealed={deleteRevealed}
+      data-focus={focusedSet}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && deleteRevealed) {
           setDeleteRevealed(false)
@@ -209,10 +231,11 @@ export function SetRow({ set, index, unit, previous, onCommitField, onToggleComp
         {deleting ? '…' : t('setRow.delete')}
       </button>
       <div className={styles.row} data-completed={set.completed}>
-        <span className={styles.setNumber} aria-label={t('setRow.setAriaLabel', { index: index + 1 })}>{index + 1}</span>
-        <span className={styles.previous}>{previous}</span>
+        <span className={styles.setNumber} aria-label={t('setRow.setAriaLabel', { index: index + 1 })}>{focusedSet ? <>{t('setRow.setAriaLabel', { index: index + 1 })} <small>/ {total}</small></> : index + 1}</span>
+        <span className={styles.previous}>{focusedSet && t('workoutExerciseCard.previousColumn') + ' '}{previous}</span>
         <div className={styles.weightField}>
           <NumberField
+            increment={focusedSet ? (unit === 'lb' ? 5 : 2.5) : undefined}
             id={`${baseId}-load`}
             draftKey={`${set.id}:load:${unit}`}
             label={t('setRow.loadLabel', { unit })}
@@ -223,9 +246,11 @@ export function SetRow({ set, index, unit, previous, onCommitField, onToggleComp
           />
         </div>
         <div className={styles.repsField}>
-          <NumberField id={`${baseId}-reps`} draftKey={`${set.id}:reps`} label={t('setRow.repsLabel')} value={set.reps} error={errors.reps} min={0} inputMode="numeric" onCommit={(value) => commitAndTrack('reps', value)} />
+          <NumberField increment={focusedSet ? 1 : undefined} id={`${baseId}-reps`} draftKey={`${set.id}:reps`} label={t('setRow.repsLabel')} value={set.reps} error={errors.reps} min={0} inputMode="numeric" onCommit={(value) => commitAndTrack('reps', value)} />
         </div>
-        <button type="button" className={styles.completeButton} aria-label={set.completed ? t('setRow.completed') : t('setRow.markComplete')} aria-pressed={set.completed} onClick={() => void toggleComplete()}>{set.completed ? '✓' : '○'}</button>
+        <button type="button" className={styles.completeButton} aria-label={set.completed ? t('setRow.completed') : t('setRow.markComplete')} aria-pressed={set.completed} onClick={() => void toggleComplete()}>{focusedSet && t('setRow.logSet', { index: index + 1 })}
+          <MorphIcon icon={focusedSet || set.completed ? Check : Plus} size={19} reducedMotion="user" />
+        </button>
         <button type="button" ref={optionsRef} className={styles.rowOptions}
           aria-label={`${t('setRow.setAriaLabel', { index: index + 1 })} · ${t('setRow.delete')}`}
           aria-expanded={deleteRevealed} aria-controls={`${baseId}-delete`}

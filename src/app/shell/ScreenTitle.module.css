@@ -1,4 +1,8 @@
-.title { display: flex; align-items: baseline; column-gap: .85rem; margin: .4rem 0 1.25rem; min-width: 0; color: var(--text); font-size: clamp(2.25rem, 4.1vw, 3.65rem); font-weight: 680; letter-spacing: -.052em; line-height: 1.06; }
-.index { order: 1; color: var(--muted); font: 500 .66rem/1 var(--font-mono); letter-spacing: .02em; align-self: flex-start; margin-top: .38em; }
-.index::before { content: '/'; margin-right: .22em; color: var(--accent); }
-.text { min-width: 0; }
+.title {
+  margin: 0 0 1.2rem;
+  font: 800 condensed clamp(2.45rem,5vw,4.15rem)/1 var(--font-display);
+  font-stretch: 82%;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}

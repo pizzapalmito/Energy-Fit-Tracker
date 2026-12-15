@@ -39,3 +39,24 @@
   .empty { flex-direction: column-reverse; align-items: start; gap: .5rem; }
   .empty svg { width: 11rem; }
 }
+
+.page[data-session] h1 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.session { padding: 0; border: 0; background: transparent; }
+.numbers dd { letter-spacing: -.03em; font-weight: 670; }
+.liveLabel, .logHeading h2, .empty h2 { font: var(--display); text-transform: uppercase; letter-spacing: 0; }
+.liveLabel { font-size: 1rem; margin-bottom: .6rem; }
+.addExerciseButton, .finishButton, .primaryLink { font: var(--button); text-transform: uppercase; }
+.empty { background: transparent; border: 0; border-top: 1px solid var(--rule); padding-left: 0; }
+.empty h2 { font-size: clamp(2rem,6vw,3.5rem); }
+.empty svg { color: var(--accent); }
+.exerciseList > li { scroll-margin-top: 1rem; }
+@media(max-width:1049px) {
+  .session { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem; }
+  .nameLabel,.liveLabel { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .numbers { margin: 0; gap: .75rem; display: flex; }
+  .numbers dt { font-size: .7rem; }
+  .numbers dd { font-size: 1.2rem; }
+  .numbers div:last-child { max-width: 5.5rem; overflow-wrap: anywhere; }
+  .workspace { gap: .9rem; }
+  .log { gap: .55rem; }
+}

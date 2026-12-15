@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1-beta.6 — 2026-12-15
+
+- Apply Velocity across Today, workout logging, exercise browsing, progress, settings, dialogs and summaries in both appearances. Bundle Mona Sans and the interactive plate artwork for offline use.
+- Show the active exercise queue and completed sets on Today. Add a set selector, load and rep controls, and a focused logging view alongside the editable set rows.
+- Keep beta.5 workout storage, backup format, exercise selection policy, training calculations and muscle diagrams unchanged.
+
 ## 0.1.1-beta.5 — 2026-12-04
 
 - Redraw the front and back muscle readiness figures with male and female anatomy, clearer muscle boundaries, and shaded contours. Make “All muscles” available after any selection.

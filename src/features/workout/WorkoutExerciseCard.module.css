@@ -41,3 +41,19 @@
   .card { --columns: 1.6rem minmax(2rem, 1fr) minmax(2.8rem, 1fr) minmax(2.75rem, .8fr) 2.75rem 2.75rem; }
 }
 @media (max-width: 380px) { .card { --columns: 1.3rem minmax(1.8rem, .9fr) minmax(2.75rem, 1fr) minmax(2.75rem, .88fr) 2.75rem; } .exerciseActions { column-gap: .4rem; } .removeExerciseButton { margin: 0; } }
+
+.card { background: var(--bg); border: 0; border-top: 1px solid var(--rule); padding: 1.25rem 0 0; border-radius: 0; }
+.title { font: 750 condensed clamp(1.55rem,4vw,2.1rem)/1.08 var(--font-display); letter-spacing: 0; text-transform: uppercase; }
+.setsProgress { background: none; padding: .2rem; }
+.positionLabel { color: var(--accent); font-size: .8rem; }
+.steps { order: -2; display: grid; grid-template-columns: repeat(auto-fit,minmax(48px,1fr)); gap: .4rem; }
+.steps button { display: flex; justify-content: center; align-items: center; gap: .25rem; min-height: 44px; border: 0; background: var(--surface-raised); color: var(--muted); border-radius: .32rem; }
+.steps button:disabled { color: var(--on-action); background: var(--action); cursor: default; }
+.steps button[aria-current] { color: var(--accent); box-shadow: inset 0 0 0 1px currentColor; }
+.detail:not([hidden]), .setList { display: flex; flex-direction: column; }
+.setList { display: contents; }
+.columnHeaders { margin-top: .8rem; }
+.detail:has([data-focus="true"]:only-child) .columnHeaders, .detail:has(.setList:empty) .columnHeaders { display: none; }
+.addSetButton { min-height: 48px; margin-top: .65rem; }
+.exerciseActions { align-items: center; }
+.removeExerciseButton { color: var(--danger); }

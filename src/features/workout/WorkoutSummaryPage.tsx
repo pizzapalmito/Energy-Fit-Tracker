@@ -25,7 +25,7 @@ export function WorkoutSummaryPage({ db = appDb }: { db?: RepwiseDatabase }) {
 
   return (
     <section className={styles.page}>
-      <ScreenTitle index={2}>{t('workoutSummary.title')}</ScreenTitle>
+      <ScreenTitle>{t('workoutSummary.title')}</ScreenTitle>
 
       {summary.status === 'loading' && (
         <p role="status" aria-live="polite" className={styles.status}>{t('workoutSummary.loading')}</p>

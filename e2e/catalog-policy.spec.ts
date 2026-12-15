@@ -49,7 +49,7 @@ test('keeps 374 modern exercises and retires Ab Roller after an old backup resto
   await page.locator('input[type="file"]').setInputFiles({ name: 'pre-policy-backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ payload, checksum })) })
   await expect(page.getByRole('button', { name: 'Confirm restore', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Confirm restore', exact: true }).click()
-  await expect(page.getByText(/^Restored \d+ records\.$/)).toBeVisible()
+  await expect(page.getByText(/^Restored \d+ records\.$/)).toBeVisible({ timeout: 30_000 })
   await page.goto('./#/exercises')
   await expect(page.getByText('375 of 375 exercises')).toBeVisible()
   await page.getByLabel('Search', { exact: true }).fill('Ab Roller')

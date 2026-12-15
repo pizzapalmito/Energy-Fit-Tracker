@@ -9,6 +9,22 @@ const set: WorkoutSet = { id: 'set-1', workoutExerciseId: 'we-1', setNumber: 1, 
 beforeEach(() => localStorage.clear())
 
 describe('SetRow persistence ordering', () => {
+  it.each([['kg', 5], ['lb', 4.54]] as const)('saves two rapid %s increments as kilograms and clamps reps at zero', async (unit, expectedKg) => {
+    const onCommitField = vi.fn(() => Promise.resolve({}))
+    render(<SetRow focusedSet total={1} set={set} index={0} unit={unit} previous="—" onCommitField={onCommitField} onToggleComplete={async () => {}} onDelete={async () => {}} />)
+
+    const increase = screen.getByRole('button', { name: /Increase Load/ })
+    fireEvent.click(increase)
+    fireEvent.click(increase)
+    await waitFor(() => expect(onCommitField).toHaveBeenLastCalledWith('loadKg', expectedKg))
+    fireEvent.click(screen.getByRole('button', { name: 'Increase Reps' }))
+    await waitFor(() => expect(onCommitField).toHaveBeenLastCalledWith('reps', 1))
+    fireEvent.click(screen.getByRole('button', { name: 'Decrease Reps' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Decrease Reps' }))
+    await waitFor(() => expect(onCommitField).toHaveBeenLastCalledWith('reps', 0))
+    expect(screen.getByLabelText('Reps')).toHaveValue(0)
+  })
+
   it('starts persistence on change without waiting for blur', () => {
     const onCommitField = vi.fn(() => Promise.resolve({}))
     render(<SetRow set={set} index={0} unit="kg" previous="—" onCommitField={onCommitField} onToggleComplete={() => Promise.resolve()} onDelete={() => Promise.resolve()} />)

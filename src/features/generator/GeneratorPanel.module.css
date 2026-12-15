@@ -50,3 +50,7 @@
   .controls { gap: .75rem .55rem; }
   .controls select, .controls input { padding-inline: .4rem; }
 }
+
+.panel { background: transparent; border: 0; padding: 1.35rem 0; border-block: 1px solid var(--rule); border-radius: 0; }
+.heading h2,.resultHeader h3 { font: var(--display); text-transform: uppercase; letter-spacing: normal; }
+.panel .resultHeader button,.controls button[type="submit"] { font: var(--button); text-transform: uppercase; }
