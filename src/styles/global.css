@@ -8,12 +8,15 @@ button, input, select, textarea { font: inherit; }
 button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
 button:not(:disabled), summary, select { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
-button:active:not(:disabled) { translate: 0 1px; }
 a { color: var(--accent); }
 input, textarea, select { accent-color: var(--action); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 ::selection { background: var(--action); color: var(--on-action); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  button:active:not(:disabled) { translate: none; }
 }
+
+h2, h3 { font-family: var(--font-display); }
+button, summary, select { transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out; }
+button:active:not(:disabled) { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) { button:active:not(:disabled) { transform: none; } }

@@ -4,7 +4,7 @@ test.describe('Energy Fit Tracker core offline workflow', () => {
   test('browses the complete local exercise catalog', async ({ page }) => {
     await page.goto('./#/exercises')
     await expect(page).toHaveTitle('Energy Fit Tracker')
-    await expect(page.getByText('Energy Fit Tracker', { exact: true }).first()).toBeVisible()
+    await expect(page.locator('header strong')).toHaveText('Energy Fit')
     await expect(page.locator('header img[src$="eft-logo.webp"]')).toHaveCount(0)
     const journalTheme = await page.evaluate(() => {
       const probe = document.createElement('span')
@@ -23,10 +23,10 @@ test.describe('Energy Fit Tracker core offline workflow', () => {
       probe.remove()
       return theme
     })
-    expect(journalTheme.accent).toBe('rgb(166, 220, 152)')
-    expect(journalTheme.success).toBe('rgb(166, 220, 152)')
-    expect(journalTheme.amber).toBe('rgb(237, 186, 113)')
-    expect(journalTheme.caution).toBe('rgb(242, 161, 109)')
+    expect(journalTheme.accent).toBe('rgb(236, 203, 96)')
+    expect(journalTheme.success).toBe('rgb(190, 201, 126)')
+    expect(journalTheme.amber).toBe('rgb(236, 203, 96)')
+    expect(journalTheme.caution).toBe('rgb(236, 139, 73)')
     expect(journalTheme.legacyTokens).toEqual([])
     expect(journalTheme.scanlines).toBe('none')
     expect(journalTheme.headerTrail).toBe('none')
@@ -63,27 +63,27 @@ test.describe('Energy Fit Tracker core offline workflow', () => {
     await expect(page.getByRole('dialog', { name: 'Barbell Bench Press - Medium Grip' }).getByText('Images under development. Use with caution.', { exact: true })).toBeVisible()
     await expect(page.getByRole('dialog', { name: 'Barbell Bench Press - Medium Grip' })).toBeVisible()
     await page.getByRole('button', { name: 'Close demonstration' }).click()
-    await page.getByLabel('Load (kg)').fill('70')
+    await page.getByLabel('Load (kg)', { exact: true }).fill('70')
     // Reload while the edited field still owns focus. This guards against losing the
     // latest value when the browser closes or reloads before a blur event.
     await page.reload()
-    await expect(page.getByLabel('Load (kg)')).toHaveValue('70')
+    await expect(page.getByLabel('Load (kg)', { exact: true })).toHaveValue('70')
     // Disclosure must preserve unsaved validation state, not remount the editor.
     const disclosure = page.locator('article button[aria-expanded]').first()
-    await page.getByLabel('Load (kg)').fill('-2')
-    await expect(page.getByLabel('Load (kg)')).toHaveAttribute('aria-invalid', 'true')
+    await page.getByLabel('Load (kg)', { exact: true }).fill('-2')
+    await expect(page.getByLabel('Load (kg)', { exact: true })).toHaveAttribute('aria-invalid', 'true')
     await disclosure.click()
     await expect(disclosure).toHaveAttribute('aria-expanded', 'false')
     await disclosure.press('Enter')
     await expect(disclosure).toHaveAttribute('aria-expanded', 'true')
-    await expect(page.getByLabel('Load (kg)')).toHaveValue('-2')
-    await expect(page.getByLabel('Load (kg)')).toHaveAttribute('aria-invalid', 'true')
-    await page.getByLabel('Load (kg)').fill('70')
-    await page.getByLabel('Reps').fill('8')
+    await expect(page.getByLabel('Load (kg)', { exact: true })).toHaveValue('-2')
+    await expect(page.getByLabel('Load (kg)', { exact: true })).toHaveAttribute('aria-invalid', 'true')
+    await page.getByLabel('Load (kg)', { exact: true }).fill('70')
+    await page.getByLabel('Reps', { exact: true }).fill('8')
     await page.getByRole('button', { name: '+ Add Set' }).click()
-    await expect(page.getByLabel('Load (kg)')).toHaveCount(2)
-    await expect(page.getByLabel('Load (kg)').last()).toHaveValue('70')
-    await expect(page.getByLabel('Reps').last()).toHaveValue('8')
+    await expect(page.getByLabel('Load (kg)', { exact: true })).toHaveCount(2)
+    await expect(page.getByLabel('Load (kg)', { exact: true }).last()).toHaveValue('70')
+    await expect(page.getByLabel('Reps', { exact: true }).last()).toHaveValue('8')
 
     const deleteSecondSet = page.getByRole('button', { name: 'Delete set 2' })
     const secondSetRow = deleteSecondSet.locator('..')
@@ -91,7 +91,7 @@ test.describe('Energy Fit Tracker core offline workflow', () => {
     await secondSetRow.dispatchEvent('pointerup', { pointerType: 'touch', pointerId: 1, clientX: 40, clientY: 22 })
     await expect(secondSetRow).toHaveAttribute('data-revealed', 'true')
     await deleteSecondSet.click()
-    await expect(page.getByLabel('Load (kg)')).toHaveCount(1)
+    await expect(page.getByLabel('Load (kg)', { exact: true })).toHaveCount(1)
 
     await page.getByRole('button', { name: 'Mark complete' }).click()
     await expect(page.getByRole('group', { name: 'Rest timer' })).toBeVisible()
@@ -103,21 +103,22 @@ test.describe('Energy Fit Tracker core offline workflow', () => {
       const topElement = document.elementFromPoint(bounds.right - 8, bounds.top + bounds.height / 2)
       return topElement === button || button.contains(topElement)
     })).toBe(false)
+    await expect(page.getByRole('button', { name: 'Completed', exact: true })).toHaveCSS('background-color', 'rgb(190, 201, 126)')
     const completedSetSignal = await page.evaluate(() => {
       const complete = document.querySelector('button[aria-pressed="true"]')!
       const completeStyle = getComputedStyle(complete)
       const deleteStyle = getComputedStyle(document.querySelector('button[aria-label="Delete set 1"]')!)
       return { completeBackground: completeStyle.backgroundColor, completeShadow: completeStyle.boxShadow, deleteBackground: deleteStyle.backgroundColor, deleteShadow: deleteStyle.boxShadow }
     })
-    expect(completedSetSignal.completeBackground).toBe('rgb(166, 220, 152)')
+    expect(completedSetSignal.completeBackground).toBe('rgb(190, 201, 126)')
     expect(completedSetSignal.completeShadow).toBe('none')
-    expect(completedSetSignal.deleteBackground).toBe('rgb(237, 186, 113)')
+    expect(completedSetSignal.deleteBackground).toBe('rgb(248, 154, 138)')
     expect(completedSetSignal.deleteShadow).toBe('none')
 
     await page.reload()
     await expect(page.getByLabel('Workout name')).toHaveValue('Offline Push')
-    await expect(page.getByLabel('Load (kg)')).toHaveValue('70')
-    await expect(page.getByLabel('Reps')).toHaveValue('8')
+    await expect(page.getByLabel('Load (kg)', { exact: true })).toHaveValue('70')
+    await expect(page.getByLabel('Reps', { exact: true })).toHaveValue('8')
     await expect(page.getByRole('button', { name: 'Completed' })).toBeVisible()
     await expect(page.getByRole('group', { name: 'Rest timer' })).toBeVisible()
     await page.getByRole('link', { name: 'Exercises', exact: true }).click()
@@ -179,13 +180,13 @@ test.describe('Energy Fit Tracker core offline workflow', () => {
     await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible()
     const offlineTypography = await page.evaluate(async () => {
       await document.fonts.ready
-      const archivo = Array.from(document.fonts).filter((font) => font.family === 'Archivo')
+      const mona = Array.from(document.fonts).filter((font) => font.family.replaceAll('"', '') === 'Mona Sans')
       return {
         family: getComputedStyle(document.body).fontFamily,
-        loaded: archivo.length > 0 && archivo.every((font) => font.status === 'loaded'),
+        loaded: mona.length > 0 && mona.every((font) => font.status === 'loaded'),
       }
     })
-    expect(offlineTypography.family).toContain('Archivo')
+    expect(offlineTypography.family).toContain('Mona Sans')
     expect(offlineTypography.loaded).toBe(true)
     await page.getByRole('link', { name: 'Exercises' }).click()
     await expect(page.getByText('374 of 374 exercises')).toBeVisible({ timeout: 30_000 })

@@ -33,11 +33,33 @@
 .status, .statusError, .notice { margin:1rem 0; padding:1rem; border-inline-start:3px solid var(--rule); color:var(--muted); line-height:1.5; }
 .statusError, .notice { border-color:var(--caution); }
 @media (hover:hover) { .card:hover { border-color:var(--accent); } .moreToggle:hover,.clearButton:hover { background:var(--surface-raised); } }
-@media (max-width:540px) {
-  .list { grid-template-columns: minmax(0,1fr); gap:0; }
-  .list li { contain-intrinsic-size:auto 104px; border-bottom:1px solid var(--rule); }
-  .card { flex-direction:row; align-items:center; gap:.9rem; border:0; border-radius:0; padding:.7rem 0; background:transparent; }
-  .media { flex:0 0 5.25rem; aspect-ratio:1; border-radius:6px; }
-  .cardContent { padding:0; }
-}
+
 @media (min-width:760px) { .controls { grid-template-columns: minmax(10rem,1.5fr) repeat(2,minmax(7rem,1fr)) auto; } .searchField { grid-column:auto; } .controls>.clearButton { grid-column:1/-1; } }
+
+.controls { padding: 0; background: transparent; border: 0; gap: .75rem; }
+.searchBox, .field select { border-color: var(--rule); background: var(--surface-raised); }
+.list { gap: 1.5rem 1rem; grid-template-columns: repeat(auto-fill,minmax(min(100%,13rem),1fr)); }
+.list li { border: 0; contain-intrinsic-size: auto 220px; }
+.card { display: flex; flex-direction: column; align-items: stretch; padding: 0; border: 0; border-radius: 0; background: transparent; text-align: left; align-content: start; }
+.media { width: 100%; aspect-ratio: 1.5; border-radius: var(--radius-media); }
+.cardContent { padding: .7rem 0 0; gap: .25rem; }
+.cardName { font-size: 1rem; font-weight: 660; font-stretch: 94%; }
+.cardMuscle { grid-row: auto; font-size: .82rem; text-transform: none; font-weight: 580; letter-spacing: normal; color: var(--accent); overflow-wrap: anywhere; }
+.cardMeta { overflow-wrap: anywhere; }
+.card:focus-visible { outline-offset: 3px; }
+@media (max-width: 759px) {
+  .controls { grid-template-columns: minmax(0,1fr) auto; }
+  .searchField { grid-column: 1; }
+  .searchField label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .moreToggle { min-width: 46px; height: 46px; grid-column: 2; grid-row: 1; }
+  .moreToggle span:first-of-type { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .controls > .field:not(.searchField), .clearButton { grid-column: 1/-1; }
+  .controls:has(.moreToggle[aria-expanded=false]) > .field:not(.searchField) { display: none; }
+}
+@media (max-width: 540px) {
+  .list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.1rem .85rem; }
+  .list li { contain-intrinsic-size: auto 194px; }
+  .cardName { font-size: .96rem; }
+  .cardMeta { font-size: .75rem; }
+}
+@media (hover:hover) { .card:hover .cardName { color:var(--accent); } }

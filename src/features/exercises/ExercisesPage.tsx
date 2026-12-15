@@ -27,7 +27,7 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
   const movementId = useId()
   const moreFiltersId = useId()
   const [moreFiltersOpen, setMoreFiltersOpen] = useState(false)
-  const secondaryFilterCount = (filters.difficulty !== 'all' ? 1 : 0) + (filters.movementPattern !== 'all' ? 1 : 0)
+  const secondaryFilterCount = (filters.muscleId !== 'all' ? 1 : 0) + (filters.equipment !== 'all' ? 1 : 0) + (filters.difficulty !== 'all' ? 1 : 0) + (filters.movementPattern !== 'all' ? 1 : 0)
 
   const exercises = catalog.status === 'ready' ? catalog.exercises : []
   const muscles: Muscle[] = catalog.status === 'ready' ? catalog.muscles : []
@@ -41,7 +41,7 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
 
   return (
     <section className={styles.page}>
-      <ScreenTitle index={3}>{t('exercises.title')}</ScreenTitle>
+      <ScreenTitle>{t('exercises.title')}</ScreenTitle>
 
       {catalog.status === 'loading' && (
         <p role="status" aria-live="polite" className={styles.status}>

@@ -7,3 +7,5 @@
 .cancelButton { background: var(--surface); color: var(--text); }
 .confirmButton { background: var(--danger); color: var(--on-danger); }
 .confirmButtonNeutral { background: var(--action); color: var(--on-action); }
+
+.dialog h2 { font: var(--display); text-transform: uppercase; letter-spacing: normal; }

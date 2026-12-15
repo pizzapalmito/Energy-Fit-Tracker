@@ -36,3 +36,5 @@
  .detailGrid { grid-template-columns:minmax(0,1fr); gap:1rem; padding:1rem; }
  .media img, .mediaFallback { max-height:36dvh; }
 }
+
+.header h2, .detailBody h3, .addButton { font: var(--button); text-transform: uppercase; letter-spacing: normal; }

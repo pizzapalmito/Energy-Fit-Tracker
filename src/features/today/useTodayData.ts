@@ -8,6 +8,7 @@ import { currentWeekRange, isWithinWeek, weekActivity } from './weekSummary'
 
 export interface TodayData {
   activeWorkout: Workout | undefined
+  session: { id: string; name: string; image?: string; sets: number; completed: number }[]
   lastCompletedWorkout: Workout | undefined
   weekCompletedWorkoutCount: number
   weekCompletedWorkingSetCount: number
@@ -21,6 +22,15 @@ async function queryTodayData(db: RepwiseDatabase, now: () => Date): Promise<Tod
   const setRepo = new DexieSetRepository(db)
 
   const activeWorkout = await workoutRepo.getActive()
+  const session = activeWorkout ? await Promise.all(
+    (await workoutExerciseRepo.listByWorkout(activeWorkout.id)).map(async entry => {
+      const [sets, exercise] = await Promise.all([
+        setRepo.listByWorkoutExercise(entry.id), db.exercises.get(entry.exerciseId),
+      ])
+      return { id: entry.id, name: entry.snapshot.name, image: exercise?.media[0],
+        sets: sets.length, completed: sets.filter(set => set.completed).length }
+    })
+  ) : []
   const completed = await workoutRepo.listHistory()
   const lastCompletedWorkout = completed[0]
 
@@ -37,7 +47,7 @@ async function queryTodayData(db: RepwiseDatabase, now: () => Date): Promise<Tod
     }
   }
 
-  return { activeWorkout, lastCompletedWorkout, weekCompletedWorkoutCount: weekWorkouts.length, weekCompletedWorkingSetCount, today: asOf.toISOString().slice(0, 10), days: weekActivity(weekRange, weekWorkouts.map(workout => workout.date)) }
+  return { activeWorkout, session, lastCompletedWorkout, weekCompletedWorkoutCount: weekWorkouts.length, weekCompletedWorkingSetCount, today: asOf.toISOString().slice(0, 10), days: weekActivity(weekRange, weekWorkouts.map(workout => workout.date)) }
 }
 
 /** Live Today summary: active workout, last completed workout, and current-week completed-workout/working-set totals. */

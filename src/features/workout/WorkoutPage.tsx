@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { Exercise } from '../../domain/models'
 import { db as appDb } from '../../data/appDatabase'
 import type { RepwiseDatabase } from '../../data/db'
@@ -26,6 +26,18 @@ export function WorkoutPage({ db = appDb }: { db?: RepwiseDatabase }) {
 
   const workout = data.status === 'ready' ? data.value.workout : undefined
   const exercises = data.status === 'ready' ? data.value.exercises : []
+  const navigation: unknown = useLocation().state
+  const requestedId = navigation && typeof navigation === 'object' && 'exerciseId' in navigation
+    ? navigation.exerciseId
+    : undefined
+  const targetId = exercises.find(entry => entry.workoutExercise.id === requestedId)?.workoutExercise.id
+  const targetRow = useRef<HTMLLIElement>(null)
+  useEffect(() => {
+    if (targetId && targetRow.current) {
+      targetRow.current.focus({ preventScroll: true })
+      targetRow.current.scrollIntoView({ block: 'start' })
+    }
+  }, [targetId])
   const completedSetCount = exercises.reduce((count, entry) => count + entry.sets.filter((set) => set.completed).length, 0)
 
   const [nameText, setNameText] = useState('')
@@ -104,8 +116,8 @@ export function WorkoutPage({ db = appDb }: { db?: RepwiseDatabase }) {
   }
 
   return (
-    <section className={styles.page}>
-      <ScreenTitle index={2}>{t('workout.title')}</ScreenTitle>
+    <section className={styles.page} data-session={workout ? true : undefined}>
+      <ScreenTitle>{t('workout.title')}</ScreenTitle>
 
       {data.status === 'loading' && (
         <p role="status" aria-live="polite" className={styles.status}>
@@ -154,7 +166,7 @@ export function WorkoutPage({ db = appDb }: { db?: RepwiseDatabase }) {
               ) : (
                 <ul className={styles.exerciseList}>
                   {exercises.map(({ workoutExercise, sets }, index) => (
-                    <li key={workoutExercise.id}>
+                    <li key={workoutExercise.id} ref={targetId === workoutExercise.id ? targetRow : undefined} tabIndex={-1}>
                       <WorkoutExerciseCard
                         db={db}
                         workoutExercise={workoutExercise}
@@ -162,7 +174,7 @@ export function WorkoutPage({ db = appDb }: { db?: RepwiseDatabase }) {
                         unit={unit}
                         position={index + 1}
                         total={exercises.length}
-                        defaultExpanded={index === 0 || !initialExerciseIds.current?.ids.has(workoutExercise.id)}
+                        defaultExpanded={(targetId ? workoutExercise.id === targetId : index === 0) || !initialExerciseIds.current?.ids.has(workoutExercise.id)}
                         onSetCompleted={(restSeconds, workoutExerciseId) => {
                           if (restSeconds > 0) timer.start(workoutExerciseId, restSeconds)
                         }}

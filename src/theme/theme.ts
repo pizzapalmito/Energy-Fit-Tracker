@@ -7,5 +7,5 @@ export function normalizeTheme(value: unknown): Theme {
 
 export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#1a1c1d' : '#f5f5f0')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#100f0f' : '#fffcf0')
 }

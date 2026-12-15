@@ -120,7 +120,7 @@ export function SettingsPage({ db = appDb }: { db?: RepwiseDatabase }) {
   const daysSinceBackup = current?.lastBackupAt ? Math.floor((Date.now() - Date.parse(current.lastBackupAt)) / 86400000) : undefined
   return (
     <section className={styles.page}>
-      <ScreenTitle index={5}>{t('settings.title')}</ScreenTitle>
+      <ScreenTitle>{t('settings.title')}</ScreenTitle>
       <div className={styles.columns}>
       <div className={styles.stack}>
 

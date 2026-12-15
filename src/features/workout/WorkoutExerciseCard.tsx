@@ -1,3 +1,5 @@
+import { Check, Plus } from 'lucide'
+import { MorphIcon } from 'morphicons/react'
 import { useId, useState } from 'react'
 import { CatalogImage } from '../../catalog/CatalogImage'
 import { CATALOG_VERSION_METADATA_KEY } from '../../catalog/seedCatalog'
@@ -12,7 +14,15 @@ import { usePreviousPerformance } from './usePreviousPerformance'
 import { formatPreviousSet } from './previousPerformance'
 import type { WeightUnit } from './units'
 import { validateSetFields, type SetFieldErrors, type SetFieldInput } from './validation'
-import { addSet, completeSet, removeSet, removeWorkoutExercise, updateSetFields, uncompleteSet, updateWorkoutExercise } from './workoutActions'
+import {
+  addSet,
+  completeSet,
+  removeSet,
+  removeWorkoutExercise,
+  updateSetFields,
+  uncompleteSet,
+  updateWorkoutExercise,
+} from './workoutActions'
 import { SetRow } from './SetRow'
 import { ConfirmDialog } from './ConfirmDialog'
 import { ExerciseDetail } from '../exercises/ExerciseDetail'
@@ -32,13 +42,24 @@ export interface WorkoutExerciseCardProps {
 
 function conciseReason(t: Translator, source: Exercise, candidate: Exercise): string {
   const sourcePrimary = new Set(source.muscles.filter((muscle) => muscle.weight >= 1).map((muscle) => muscle.muscleId))
-  if (candidate.muscles.some((muscle) => muscle.weight >= 1 && sourcePrimary.has(muscle.muscleId))) return t('workoutExerciseCard.reasonSamePrimaryMuscle')
+  if (candidate.muscles.some((muscle) => muscle.weight >= 1 && sourcePrimary.has(muscle.muscleId)))
+    return t('workoutExerciseCard.reasonSamePrimaryMuscle')
   if (candidate.movementPattern === source.movementPattern) return t('workoutExerciseCard.reasonSameMovement')
-  if (candidate.equipment.some((equipment) => source.equipment.includes(equipment))) return t('workoutExerciseCard.reasonAvailableEquipment')
+  if (candidate.equipment.some((equipment) => source.equipment.includes(equipment)))
+    return t('workoutExerciseCard.reasonAvailableEquipment')
   return t('workoutExerciseCard.reasonSimilarProfile')
 }
 
-export function WorkoutExerciseCard({ db, workoutExercise, sets, unit, position, total, defaultExpanded, onSetCompleted }: WorkoutExerciseCardProps) {
+export function WorkoutExerciseCard({
+  db,
+  workoutExercise,
+  sets,
+  unit,
+  position,
+  total,
+  defaultExpanded,
+  onSetCompleted,
+}: WorkoutExerciseCardProps) {
   const { t } = useI18n()
   const detailId = useId()
   const previous = usePreviousPerformance(db, workoutExercise.exerciseId, workoutExercise.workoutId)
@@ -48,6 +69,8 @@ export function WorkoutExerciseCard({ db, workoutExercise, sets, unit, position,
   const [detailOpen, setDetailOpen] = useState(false)
   const [demoOpen, setDemoOpen] = useState(false)
   const [expanded, setExpanded] = useState(defaultExpanded)
+  const [selectedSetId, setSelectedSetId] = useState<string>()
+  const current = sets.find((set) => set.id === selectedSetId && !set.completed) ?? sets.find((set) => !set.completed)
   const substitutionLocked = sets.some((set) => set.completed)
   const completedSetCount = sets.filter((set) => set.completed).length
 
@@ -61,11 +84,17 @@ export function WorkoutExerciseCard({ db, workoutExercise, sets, unit, position,
     ])
     if (!source) return []
     const profile = profiles.find((entry) => entry.id === settings?.activeEquipmentProfileId)
-    const availableEquipment = profile?.availableEquipment ?? [...new Set(candidates.flatMap((candidate) => candidate.equipment))]
+    const availableEquipment = profile?.availableEquipment ?? [
+      ...new Set(candidates.flatMap((candidate) => candidate.equipment)),
+    ]
     return new WeightedSubstitutionEngine().rank(source, candidates, availableEquipment).slice(0, 5)
   }, [db, workoutExercise.exerciseId, substitutionsOpen])
 
-  async function handleCommitField(set: WorkoutSet, field: keyof SetFieldInput, value: number | undefined): Promise<SetFieldErrors> {
+  async function handleCommitField(
+    set: WorkoutSet,
+    field: keyof SetFieldInput,
+    value: number | undefined,
+  ): Promise<SetFieldErrors> {
     const errors = validateSetFields({ [field]: value })
     if (errors[field]) return { [field]: formatSetFieldError(t, errors[field]) }
     await updateSetFields(db, set.id, { [field]: value })
@@ -77,6 +106,7 @@ export function WorkoutExerciseCard({ db, workoutExercise, sets, unit, position,
       await uncompleteSet(db, set)
     } else {
       await completeSet(db, set)
+      setSelectedSetId(undefined)
       onSetCompleted(workoutExercise.restSeconds, workoutExercise.id)
     }
   }
@@ -101,75 +131,193 @@ export function WorkoutExerciseCard({ db, workoutExercise, sets, unit, position,
   }
 
   const sourceExercise = exercise.status === 'ready' ? exercise.value : undefined
-  const previousSets = previous.status === 'ready' && previous.value
-    ? previous.value.sets.filter((set) => set.completed).sort((a, b) => a.setNumber - b.setNumber)
-    : []
+  const previousSets =
+    previous.status === 'ready' && previous.value
+      ? previous.value.sets.filter((set) => set.completed).sort((a, b) => a.setNumber - b.setNumber)
+      : []
 
-  return <article className={styles.card}>
-    <header className={styles.header}>
-      <button type="button" className={styles.thumbnailButton} onClick={() => setDemoOpen(true)} disabled={!sourceExercise} aria-label={t('workoutExerciseCard.viewDemoAriaLabel', { name: workoutExercise.snapshot.name })}>
-        <CatalogImage relativePath={sourceExercise?.media[0]} alt="" fallbackClassName={styles.thumbnailFallback} />
-      </button>
-      <button type="button" className={styles.toggleButton} aria-expanded={expanded} aria-controls={detailId} onClick={() => setExpanded((open) => !open)}>
-
-        <span className={styles.exerciseTitle}>
-          <span className={styles.positionLabel}>{t('workoutExerciseCard.position', { index: position, total })}</span>
-          <span className={styles.titleRow}>
-            <span role="heading" aria-level={3} className={styles.title}>{workoutExercise.snapshot.name}</span>
-            {sourceExercise?.difficulty === 'advanced' && <span className={styles.cautionBadge} role="img" aria-label={t('workoutExerciseCard.advancedCaution')} title={t('workoutExerciseCard.advancedCaution')}>!</span>}
+  return (
+    <article className={styles.card}>
+      <header className={styles.header}>
+        <button
+          type="button"
+          className={styles.thumbnailButton}
+          onClick={() => setDemoOpen(true)}
+          disabled={!sourceExercise}
+          aria-label={t('workoutExerciseCard.viewDemoAriaLabel', { name: workoutExercise.snapshot.name })}
+        >
+          <CatalogImage relativePath={sourceExercise?.media[0]} alt="" fallbackClassName={styles.thumbnailFallback} />
+        </button>
+        <button
+          type="button"
+          className={styles.toggleButton}
+          aria-expanded={expanded}
+          aria-controls={detailId}
+          onClick={() => setExpanded((open) => !open)}
+        >
+          <span className={styles.exerciseTitle}>
+            <span className={styles.positionLabel}>{t('workoutExerciseCard.position', { index: position, total })}</span>
+            <span className={styles.titleRow}>
+              <span role="heading" aria-level={3} className={styles.title}>
+                {workoutExercise.snapshot.name}
+              </span>
+              {sourceExercise?.difficulty === 'advanced' && (
+                <span
+                  className={styles.cautionBadge}
+                  role="img"
+                  aria-label={t('workoutExerciseCard.advancedCaution')}
+                  title={t('workoutExerciseCard.advancedCaution')}
+                >
+                  !
+                </span>
+              )}
+            </span>
           </span>
-        </span>
-        <span className={styles.setsProgress}>{t('workoutExerciseCard.setsProgress', { completed: completedSetCount, total: sets.length })}</span>
-        <svg className={styles.caret} data-open={expanded} aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </button>
-    </header>
-    <div id={detailId} className={styles.detail} hidden={!expanded}>
-      <div className={styles.columnHeaders} aria-hidden="true"><span>{t('workoutExerciseCard.setColumn')}</span><span>{t('workoutExerciseCard.previousColumn')}</span><span>{t('workoutExerciseCard.weightColumn')} <small>({unit})</small></span><span>{t('workoutExerciseCard.repsColumn')}</span><span>{t('workoutExerciseCard.completeColumn')}</span></div>
-      <ul className={styles.setList}>
-        {sets.map((set, index) => <SetRow
-          key={set.id}
-          set={set}
-          index={index}
-          unit={unit}
-          previous={formatPreviousSet(previousSets[index], unit)}
-          onCommitField={(field, value) => handleCommitField(set, field, value)}
-          onToggleComplete={() => handleToggleComplete(set)}
-          onDelete={() => removeSet(db, set.id)}
-        />)}
-      </ul>
+          <span className={styles.setsProgress}>
+            {t('workoutExerciseCard.setsProgress', { completed: completedSetCount, total: sets.length })}
+          </span>
+          <svg
+            className={styles.caret}
+            data-open={expanded}
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </header>
+      <div id={detailId} className={styles.detail} hidden={!expanded}>
+        {sets.length > 0 && (
+          <div className={styles.steps}>
+            {sets.map((set, index) => (
+              <button
+                key={set.id}
+                type="button"
+                aria-label={t('setRow.setAriaLabel', { index: index + 1 })}
+                aria-current={current === set ? 'step' : undefined}
+                disabled={set.completed}
+                onClick={() => setSelectedSetId(set.id)}
+              >
+                <MorphIcon icon={set.completed ? Check : Plus} reducedMotion="user" size={17} />
+                {index + 1}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className={styles.columnHeaders} aria-hidden="true">
+          <span>{t('workoutExerciseCard.setColumn')}</span>
+          <span>{t('workoutExerciseCard.previousColumn')}</span>
+          <span>
+            {t('workoutExerciseCard.weightColumn')} <small>({unit})</small>
+          </span>
+          <span>{t('workoutExerciseCard.repsColumn')}</span>
+          <span>{t('workoutExerciseCard.completeColumn')}</span>
+        </div>
+        <ul className={styles.setList}>
+          {sets.map((set, index) => (
+            <SetRow
+              key={set.id}
+              focusedSet={current === set}
+              total={sets.length}
+              set={set}
+              index={index}
+              unit={unit}
+              previous={formatPreviousSet(previousSets[index], unit)}
+              onCommitField={(field, value) => handleCommitField(set, field, value)}
+              onToggleComplete={() => handleToggleComplete(set)}
+              onDelete={() => removeSet(db, set.id)}
+            />
+          ))}
+        </ul>
 
-      <button type="button" className={styles.addSetButton} onClick={() => void addSet(db, workoutExercise.id, 'working', sets)}>{t('workoutExerciseCard.addSet')}</button>
+        <button
+          type="button"
+          className={styles.addSetButton}
+          onClick={() => void addSet(db, workoutExercise.id, 'working', sets)}
+        >
+          {t('workoutExerciseCard.addSet')}
+        </button>
+      </div>
 
-    </div>
+      <div className={styles.exerciseActions}>
+        <button
+          type="button"
+          className={styles.substituteButton}
+          onClick={() => setDetailOpen(true)}
+          disabled={!sourceExercise}
+        >
+          {t('exerciseDetail.viewDetails')}
+        </button>
+        <button
+          type="button"
+          className={styles.substituteButton}
+          onClick={() => setSubstitutionsOpen((open) => !open)}
+          disabled={substitutionLocked}
+        >
+          {t('workoutExerciseCard.substitute')}
+        </button>
+        <button type="button" className={styles.removeExerciseButton} onClick={() => setConfirmRemoveOpen(true)}>
+          {t('workoutExerciseCard.removeExercise')}
+        </button>
+      </div>
 
-    <div className={styles.exerciseActions}>
-      <button type="button" className={styles.substituteButton} onClick={() => setDetailOpen(true)} disabled={!sourceExercise}>{t('exerciseDetail.viewDetails')}</button>
-      <button type="button" className={styles.substituteButton} onClick={() => setSubstitutionsOpen((open) => !open)} disabled={substitutionLocked}>
-        {t('workoutExerciseCard.substitute')}
-      </button>
-      <button type="button" className={styles.removeExerciseButton} onClick={() => setConfirmRemoveOpen(true)}>{t('workoutExerciseCard.removeExercise')}</button>
-    </div>
+      {substitutionLocked && <p className={styles.locked}>{t('workoutExerciseCard.substitutionLocked')}</p>}
+      {substitutionsOpen && substitutions.status === 'loading' && (
+        <p role="status" className={styles.compactStatus}>
+          {t('workoutExerciseCard.findingSubstitutes')}
+        </p>
+      )}
+      {substitutionsOpen && substitutions.status === 'error' && (
+        <p role="alert" className={styles.compactStatus}>
+          {t('workoutExerciseCard.substitutesLoadError')}
+        </p>
+      )}
+      {substitutionsOpen && substitutions.status === 'ready' && sourceExercise && (
+        <ol className={styles.substitutions}>
+          {substitutions.value.map((candidate) => (
+            <li key={candidate.exercise.id}>
+              <CatalogImage relativePath={candidate.exercise.media[0]} alt="" fallbackClassName={styles.candidateFallback} />
+              <div>
+                <strong>{candidate.exercise.name}</strong>
+                <span>
+                  {t('workoutExerciseCard.matchPercent', {
+                    score: Math.round(candidate.score),
+                    reason: conciseReason(t, sourceExercise, candidate.exercise),
+                  })}
+                </span>
+              </div>
+              <button
+                type="button"
+                aria-label={t('workoutExerciseCard.useAriaLabel', { name: candidate.exercise.name })}
+                onClick={() => void substitute(candidate.exercise.id)}
+              >
+                {t('workoutExerciseCard.use')}
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
 
-    {substitutionLocked && <p className={styles.locked}>{t('workoutExerciseCard.substitutionLocked')}</p>}
-    {substitutionsOpen && substitutions.status === 'loading' && <p role="status" className={styles.compactStatus}>{t('workoutExerciseCard.findingSubstitutes')}</p>}
-    {substitutionsOpen && substitutions.status === 'error' && <p role="alert" className={styles.compactStatus}>{t('workoutExerciseCard.substitutesLoadError')}</p>}
-    {substitutionsOpen && substitutions.status === 'ready' && sourceExercise && <ol className={styles.substitutions}>
-      {substitutions.value.map((candidate) => <li key={candidate.exercise.id}>
-        <CatalogImage relativePath={candidate.exercise.media[0]} alt="" fallbackClassName={styles.candidateFallback} />
-        <div><strong>{candidate.exercise.name}</strong><span>{t('workoutExerciseCard.matchPercent', { score: Math.round(candidate.score), reason: conciseReason(t, sourceExercise, candidate.exercise) })}</span></div>
-        <button type="button" aria-label={t('workoutExerciseCard.useAriaLabel', { name: candidate.exercise.name })} onClick={() => void substitute(candidate.exercise.id)}>{t('workoutExerciseCard.use')}</button>
-      </li>)}
-    </ol>}
-
-    {detailOpen && sourceExercise && <ExerciseDetail db={db} exercise={sourceExercise} onClose={() => setDetailOpen(false)} />}
-    {demoOpen && sourceExercise && <ExerciseDemoDialog exercise={sourceExercise} onClose={() => setDemoOpen(false)} />}
-    {confirmRemoveOpen && <ConfirmDialog
-      title={t('workoutExerciseCard.removeConfirmTitle', { name: workoutExercise.snapshot.name })}
-      description={t('workoutExerciseCard.removeConfirmDescription')}
-      confirmLabel={t('workoutExerciseCard.removeConfirmConfirm')}
-      destructive
-      onConfirm={() => { setConfirmRemoveOpen(false); void removeWorkoutExercise(db, workoutExercise.id) }}
-      onCancel={() => setConfirmRemoveOpen(false)}
-    />}
-  </article>
+      {detailOpen && sourceExercise && (
+        <ExerciseDetail db={db} exercise={sourceExercise} onClose={() => setDetailOpen(false)} />
+      )}
+      {demoOpen && sourceExercise && <ExerciseDemoDialog exercise={sourceExercise} onClose={() => setDemoOpen(false)} />}
+      {confirmRemoveOpen && (
+        <ConfirmDialog
+          title={t('workoutExerciseCard.removeConfirmTitle', { name: workoutExercise.snapshot.name })}
+          description={t('workoutExerciseCard.removeConfirmDescription')}
+          confirmLabel={t('workoutExerciseCard.removeConfirmConfirm')}
+          destructive
+          onConfirm={() => {
+            setConfirmRemoveOpen(false)
+            void removeWorkoutExercise(db, workoutExercise.id)
+          }}
+          onCancel={() => setConfirmRemoveOpen(false)}
+        />
+      )}
+    </article>
+  )
 }

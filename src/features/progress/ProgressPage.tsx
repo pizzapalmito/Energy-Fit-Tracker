@@ -71,11 +71,36 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
 
   return (
     <section className={styles.page}>
-      <ScreenTitle index={4}>{t('progress.title')}</ScreenTitle>
+      <ScreenTitle>{t('progress.title')}</ScreenTitle>
       {data.status === 'loading' && <p role="status">{t('progress.loading')}</p>}
       {data.status === 'error' && <p role="alert">{t('progress.loadError', { message: data.message })}</p>}
       {data.status === 'ready' && (
         <>
+          <div className={styles.columns}>
+            <section className={styles.readiness}>
+              <h2>{t('progress.muscleReadiness')}</h2>
+              <MuscleMap recovery={data.value.recovery} selected={selectedMuscle} onSelect={setSelectedMuscle} />
+              {!selectedMuscle && data.value.recovery.length > 0 && (
+                <div className={styles.ranges}>
+                  {[...data.value.recovery].sort((a, b) => a.recommendationReadiness - b.recommendationReadiness).slice(0, 4).map(({ muscleId, recommendationReadiness }) => (
+                    <button key={muscleId} type="button" onClick={() => setSelectedMuscle(muscleId)}>
+                      <span>{muscleLabel(t, muscleId)}</span>
+                      <meter min={0} max={100} value={Math.round(recommendationReadiness)} data-status={readinessStatus(recommendationReadiness)} aria-hidden="true" />
+                      <strong>{Math.round(recommendationReadiness)}%</strong>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {selectedMuscle && (
+                <div className={styles.feedback}>
+                  <h3>{muscleLabel(t, selectedMuscle)}</h3>
+                  <meter min={0} max={100} value={Math.round(selectedRecovery?.recommendationReadiness ?? 100)} data-status={readinessStatus(selectedRecovery?.recommendationReadiness ?? 100)} aria-label={t('progress.muscleReadiness') + ' · ' + muscleLabel(t, selectedMuscle)} />
+                  <p className={styles.readinessSummary}><strong>{Math.round(selectedRecovery?.recommendationReadiness ?? 100)}%</strong> {t('progress.readinessDetail', { status: readinessLabel(t, readinessStatus(selectedRecovery?.recommendationReadiness ?? 100)) })}</p>
+                  {selectedRecovery && selectedRecovery.recommendationReadiness !== selectedRecovery.calculatedRecovery && <p>{t('progress.recoveryBeforeFeedback', { percent: Math.round(selectedRecovery.calculatedRecovery) })}</p>}
+                  <div>{(['very_sore', 'sore', 'normal', 'fresh'] as const).map((state) => <button key={state} type="button" aria-pressed={todayFeedback?.subjectiveState === state} onClick={() => void saveFeedback(state)}>{subjectiveStateLabel(t, state)}</button>)}</div>
+                </div>
+              )}
+            </section>
           <div className={styles.overview}>
           <div className={styles.metrics}>
             <article className={styles.metricLead}><strong>{formatNumber(data.value.entries.length)}</strong><span>{t('progress.workoutsMetric')}</span></article>
@@ -101,19 +126,6 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
             )}
           </section>
           </div>
-          <div className={styles.columns}>
-            <section className={styles.readiness}>
-              <h2>{t('progress.muscleReadiness')}</h2>
-              <MuscleMap recovery={data.value.recovery} selected={selectedMuscle} onSelect={setSelectedMuscle} />
-              {selectedMuscle && (
-                <div className={styles.feedback}>
-                  <h3>{muscleLabel(t, selectedMuscle)}</h3>
-                  <p className={styles.readinessSummary}><strong>{Math.round(selectedRecovery?.recommendationReadiness ?? 100)}%</strong> {t('progress.readinessDetail', { status: readinessLabel(t, readinessStatus(selectedRecovery?.recommendationReadiness ?? 100)) })}</p>
-                  {selectedRecovery && selectedRecovery.recommendationReadiness !== selectedRecovery.calculatedRecovery && <p>{t('progress.recoveryBeforeFeedback', { percent: Math.round(selectedRecovery.calculatedRecovery) })}</p>}
-                  <div>{(['very_sore', 'sore', 'normal', 'fresh'] as const).map((state) => <button key={state} type="button" aria-pressed={todayFeedback?.subjectiveState === state} onClick={() => void saveFeedback(state)}>{subjectiveStateLabel(t, state)}</button>)}</div>
-                </div>
-              )}
-            </section>
           <section className={styles.recordsPanel}>
             <h2>{t('progress.exerciseRecords')}</h2>
             {exerciseProgress.length === 0 ? <p>{t('progress.noRecords')}</p> : <div className={styles.records}>{exerciseProgress.slice(0, 8).map((metric) => (
