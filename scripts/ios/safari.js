@@ -10,7 +10,7 @@ async function send(data) {
   if (!response.ok) throw Error('Evidence upload failed')
 }
 async function waitFor(predicate, label) {
-  for (let i = 0; i < 200; i++) {
+  for (let i = 0; i < 450; i++) {
     const value = predicate()
     if (value) return value
     await sleep(100)

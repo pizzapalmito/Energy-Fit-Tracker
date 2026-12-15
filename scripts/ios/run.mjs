@@ -1,4 +1,6 @@
-import { execFileSync } from 'node:child_process'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import { setTimeout as delay } from 'node:timers/promises'
 import { mkdir, readFile, writeFile, appendFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { preview } from 'vite'
@@ -13,19 +15,24 @@ const version = JSON.parse(await readFile('package.json', 'utf8')).version
 const index = await readFile('dist/index.html', 'utf8')
 const driver = await readFile(new URL('safari.js', import.meta.url), 'utf8')
 const report = { version, sha: GITHUB_SHA, device: local ? 'Playwright WebKit' : SIM_LABEL, screens: [] }
-const sim = (...args) => execFileSync('xcrun', ['simctl', ...args], { timeout: 30000 })
+const run = promisify(execFile)
+const sim = (...args) => run('xcrun', ['simctl', ...args], { timeout: 120000 })
 let page, browser, finish, timer
 const result = new Promise(resolve => { finish = resolve })
 async function capture(name) {
   if (!/^[a-z0-9-]+$/.test(name)) throw Error('Invalid screen name')
   const file = join(out, name + '.png')
   if (local) await page.screenshot({ path: file })
-  else sim('io', SIM_ID, 'screenshot', file)
+  else await sim('io', SIM_ID, 'screenshot', file)
 }
 
 // Only the test server adds the driver. The build and deployed PWA stay unchanged.
 async function handle(req, res, next) {
   const path = req.url.split('?')[0]
+  if (path === '/warmup') {
+    res.setHeader('Content-Type', 'text/html')
+    return res.end('<!doctype html><title>Safari startup</title>Preparing simulator')
+  }
   if (path === base || path === base + 'index.html') {
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     return res.end(index.replace('</body>', '<script defer src="/qa.js"></script></body>'))
@@ -68,7 +75,7 @@ const server = await preview({
 })
 try {
   const url = 'http://127.0.0.1:4548' + base + '#/today'
-  timer = setTimeout(() => finish({ error: 'Safari did not finish within 3 minutes' }), 180000)
+  timer = setTimeout(() => finish({ error: 'Safari did not finish within 10 minutes' }), 600000)
   if (local) {
     const { webkit, devices } = await import('playwright')
     browser = await webkit.launch()
@@ -76,7 +83,12 @@ try {
     page.on('pageerror', error => console.error(error))
     await page.goto(url)
   } else {
-    sim('openurl', SIM_ID, url)
+    // Let Safari show its first-launch tips on a throwaway page.
+    await sim('openurl', SIM_ID, 'http://127.0.0.1:4548/warmup')
+    await delay(18000)
+    await sim('terminate', SIM_ID, 'com.apple.mobilesafari')
+    await delay(1500)
+    await sim('openurl', SIM_ID, url)
   }
   const outcome = await result
   Object.assign(report, outcome)
