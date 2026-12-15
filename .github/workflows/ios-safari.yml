@@ -1,0 +1,51 @@
+name: iOS Safari
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-safari-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    if: github.event.repository.private == false
+    runs-on: macos-15
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [compact, pro]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20.15.0
+      - name: Boot a disposable iPhone
+        run: |
+          mkdir -p "$RUNNER_TEMP/ios"
+          xcodebuild -version
+          python3 scripts/ios/device.py "${{ matrix.profile }}"
+      - run: npm ci
+      - run: npm run build
+      - name: Test the production build in Safari
+        run: |
+          xcrun simctl bootstatus "$SIM_ID" -b
+          node scripts/ios/run.mjs "$RUNNER_TEMP/ios"
+      - name: Save simulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-safari-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ios/
+          retention-days: 2
+          if-no-files-found: warn
