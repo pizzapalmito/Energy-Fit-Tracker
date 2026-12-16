@@ -94,7 +94,7 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
               {selectedMuscle && (
                 <div className={styles.feedback}>
                   <h3>{muscleLabel(t, selectedMuscle)}</h3>
-                  <meter min={0} max={100} value={Math.round(selectedRecovery?.recommendationReadiness ?? 100)} data-status={readinessStatus(selectedRecovery?.recommendationReadiness ?? 100)} aria-label={t('progress.muscleReadiness') + ' · ' + muscleLabel(t, selectedMuscle)} />
+                  <meter key={selectedMuscle} min={0} max={100} value={Math.round(selectedRecovery?.recommendationReadiness ?? 100)} data-status={readinessStatus(selectedRecovery?.recommendationReadiness ?? 100)} aria-label={t('progress.muscleReadiness') + ' · ' + muscleLabel(t, selectedMuscle)} />
                   <p className={styles.readinessSummary}><strong>{Math.round(selectedRecovery?.recommendationReadiness ?? 100)}%</strong> {t('progress.readinessDetail', { status: readinessLabel(t, readinessStatus(selectedRecovery?.recommendationReadiness ?? 100)) })}</p>
                   {selectedRecovery && selectedRecovery.recommendationReadiness !== selectedRecovery.calculatedRecovery && <p>{t('progress.recoveryBeforeFeedback', { percent: Math.round(selectedRecovery.calculatedRecovery) })}</p>}
                   <div>{(['very_sore', 'sore', 'normal', 'fresh'] as const).map((state) => <button key={state} type="button" aria-pressed={todayFeedback?.subjectiveState === state} onClick={() => void saveFeedback(state)}>{subjectiveStateLabel(t, state)}</button>)}</div>

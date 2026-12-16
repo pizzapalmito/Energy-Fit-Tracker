@@ -4,7 +4,7 @@ Energy Fit Tracker is a private, offline-first workout tracker built as an insta
 
 ## Preview Velocity
 
-Velocity builds on beta.5. This folder supports a local preview of `0.1.1-beta.6`. Double-click **Preview redesign.cmd** on Windows to open the production build. The launcher uses localhost port 4187 and the dependencies already available in this workspace. Close its terminal window to stop serving. The first visit needs the local server running to cache the app.
+Velocity builds on beta.6. This folder supports a local preview of `0.1.1-beta.7`. Double-click **Preview redesign.cmd** on Windows to open the production build. The launcher uses localhost port 4187 and the dependencies already available in this workspace. Close its terminal window to stop serving. The first visit needs the local server running to cache the app.
 
 Browser storage belongs to each origin. This preview has its own workout history, separate from GitHub Pages. Opening it does not import, replace, or delete a workout on Pages.
 
@@ -14,9 +14,9 @@ See the [Velocity review](docs/interface-redesign/velocity-0.1.1-beta.6.md) for 
 
 [Run iOS Safari](https://github.com/pizzapalmito/Energy-Fit-Tracker/actions/workflows/ios-safari.yml) manually with **Run workflow**, or open a pull request targeting main. Each push to main also runs it. The workflow skips private repositories and uses only standard GitHub-hosted macOS runners. No Apple credentials are needed.
 
-Each job opens a local production build in Simulator Safari. The compact profile prefers an SE or mini and falls back to a standard iPhone. The Pro profile selects an available Pro model. Check the run summary for the actual devices and OS versions. Download the two **ios-safari** artifacts within two days for native PNG screenshots and JSON results. All sessions are synthetic.
+Each job opens a local production build in Simulator Safari. The compact profile prefers an SE or mini and falls back to a standard iPhone. The Pro profile selects an available Pro model. Check the run summary for the actual devices and OS versions. Download the two **ios-safari** artifacts within two days for native PNG screenshots, JSON results and a short H.264 `workout.mp4` recording. The runner decodes two frames before accepting the movie. All sessions are synthetic.
 
-The test driver uses DOM events to log sets, recover edits on reload, finish a workout and check history. It checks fonts, page overflow and tab heights. Inspect screenshots for rendering problems. Keyboard entry, VoiceOver, background timers and Home Screen installation still need the [physical iPhone checks](docs/release-and-apple-roadmap.md).
+The test driver uses DOM events to log sets, recover edits on reload, finish a workout and check history. It checks fonts, page overflow, tab heights and whether the logging controls are visible and unobstructed. Frame intervals in the recording window are diagnostic only. Inspect screenshots for rendering problems. Keyboard entry, VoiceOver, background timers and Home Screen installation still need the [physical iPhone checks](docs/release-and-apple-roadmap.md).
 
 To debug the driver locally with Playwright WebKit installed, run `npm run build` and then `node scripts/ios/run.mjs test-results/ios-driver --webkit`. This mode uses a browser profile without Apple Simulator.
 

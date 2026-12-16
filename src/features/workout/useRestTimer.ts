@@ -65,11 +65,13 @@ export function useRestTimer(db: RepwiseDatabase): RestTimerControls {
     return () => document.removeEventListener('visibilitychange', recompute)
   }, [])
 
+  const remainingSeconds = state ? computeRemainingSeconds(state, Date.now()) : 0
+  const running = Boolean(state?.running && remainingSeconds > 0)
   useEffect(() => {
-    if (!state?.running) return
+    if (!running) return
     const interval = setInterval(() => setTick((n) => n + 1), 250)
     return () => clearInterval(interval)
-  }, [state?.running])
+  }, [running])
 
   const persist = useCallback(
     (next: RestTimerState | undefined) => {
@@ -89,17 +91,18 @@ export function useRestTimer(db: RepwiseDatabase): RestTimerControls {
   }, [state, persist])
   const adjust = useCallback(
     (deltaSeconds: number) => {
-      if (state) persist(adjustRestTimer(state, deltaSeconds, Date.now()))
+      if (!state) return
+      const now = Date.now()
+      const next = adjustRestTimer(state, deltaSeconds, now)
+      persist(computeRemainingSeconds(state, now) === 0 ? resumeRestTimer(next, now) : next)
     },
     [state, persist],
   )
   const skip = useCallback(() => persist(undefined), [persist])
 
-  const remainingSeconds = state ? computeRemainingSeconds(state, Date.now()) : 0
-
   return {
     loaded,
-    running: state?.running ?? false,
+    running,
     workoutExerciseId: state?.workoutExerciseId,
     totalSeconds: state?.totalSeconds ?? 0,
     remainingSeconds,

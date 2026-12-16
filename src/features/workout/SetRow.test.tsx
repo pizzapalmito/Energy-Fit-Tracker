@@ -9,6 +9,15 @@ const set: WorkoutSet = { id: 'set-1', workoutExerciseId: 'we-1', setNumber: 1, 
 beforeEach(() => localStorage.clear())
 
 describe('SetRow persistence ordering', () => {
+  it('coalesces two taps while completion is in flight', async () => {
+    const complete = vi.fn(async () => {})
+    render(<SetRow focusedSet set={set} index={0} unit="kg" previous="—" onCommitField={() => Promise.resolve({})} onToggleComplete={complete} onDelete={async () => {}} />)
+    const button = screen.getByRole('button', { name: 'Mark complete' })
+    fireEvent.click(button)
+    fireEvent.click(button)
+    await waitFor(() => expect(complete).toHaveBeenCalledOnce())
+  })
+
   it.each([['kg', 5], ['lb', 4.54]] as const)('saves two rapid %s increments as kilograms and clamps reps at zero', async (unit, expectedKg) => {
     const onCommitField = vi.fn(() => Promise.resolve({}))
     render(<SetRow focusedSet total={1} set={set} index={0} unit={unit} previous="—" onCommitField={onCommitField} onToggleComplete={async () => {}} onDelete={async () => {}} />)

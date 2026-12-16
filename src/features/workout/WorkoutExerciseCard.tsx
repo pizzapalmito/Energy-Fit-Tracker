@@ -1,6 +1,6 @@
 import { Check, Plus } from 'lucide'
 import { MorphIcon } from 'morphicons/react'
-import { useId, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { CatalogImage } from '../../catalog/CatalogImage'
 import { CATALOG_VERSION_METADATA_KEY } from '../../catalog/seedCatalog'
 import type { Exercise, WorkoutExercise, WorkoutSet } from '../../domain/models'
@@ -71,6 +71,19 @@ export function WorkoutExerciseCard({
   const [expanded, setExpanded] = useState(defaultExpanded)
   const [selectedSetId, setSelectedSetId] = useState<string>()
   const current = sets.find((set) => set.id === selectedSetId && !set.completed) ?? sets.find((set) => !set.completed)
+  const detail = useRef<HTMLDivElement>(null)
+  const lastFocus = useRef(defaultExpanded ? current?.id : undefined)
+  useLayoutEffect(() => {
+    const next = expanded ? current?.id : undefined
+    const changed = next && lastFocus.current !== next
+    lastFocus.current = next
+    if (!changed || !detail.current) return
+    // Keep the selected step and its action visible without remounting inputs or stealing focus.
+    detail.current.querySelector<HTMLElement>('[aria-current="step"]')?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' })
+    if (window.matchMedia?.('(max-width: 54.99rem)').matches) {
+      detail.current.querySelector<HTMLElement>('[data-focus="true"] button[aria-pressed]')?.scrollIntoView?.({ block: 'nearest' })
+    }
+  }, [expanded, current?.id])
   const substitutionLocked = sets.some((set) => set.completed)
   const completedSetCount = sets.filter((set) => set.completed).length
 
@@ -189,7 +202,7 @@ export function WorkoutExerciseCard({
           </svg>
         </button>
       </header>
-      <div id={detailId} className={styles.detail} hidden={!expanded}>
+      <div ref={detail} id={detailId} className={styles.detail} hidden={!expanded}>
         {sets.length > 0 && (
           <div className={styles.steps}>
             {sets.map((set, index) => (

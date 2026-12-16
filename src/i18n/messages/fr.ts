@@ -180,6 +180,8 @@ export const fr: Messages = {
   },
   restTimer: {
     groupAriaLabel: 'Minuteur de repos',
+    restart: 'Relancer',
+    dismiss: 'Fermer',
     restComplete: 'Repos terminé',
     resting: 'Repos en cours',
     restPaused: 'Repos en pause',

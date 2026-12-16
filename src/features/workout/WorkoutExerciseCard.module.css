@@ -57,3 +57,23 @@
 .addSetButton { min-height: 48px; margin-top: .65rem; }
 .exerciseActions { align-items: center; }
 .removeExerciseButton { color: var(--danger); }
+
+@media (max-width: 54.99rem) {
+  .card { padding-top: .5rem; }
+  .header { gap: .55rem; grid-template-columns: 44px minmax(0,1fr); }
+  .title { font-size: clamp(1.14rem, 5vw, 1.5rem); }
+  .positionLabel { font-size: .7rem; }
+  .exerciseTitle { gap: .1rem; }
+  .detail { margin-top: .45rem; }
+  .steps { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: thin; }
+  .steps button { flex: 1 0 44px; padding: 0; }
+  .exerciseActions { margin-top: .4rem; padding-top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caret { transition: transform .16s ease-out; }
+  .detail { transition: opacity .14s ease-out, display .14s allow-discrete; }
+  .detail[hidden] { opacity: 0; }
+  .detail:not([hidden]), .steps button { animation: enter .18s ease-out; }
+  .steps button { transition: background-color .15s, color .15s; }
+  @keyframes enter { from { opacity: .5; transform: translateY(-4px); } }
+}

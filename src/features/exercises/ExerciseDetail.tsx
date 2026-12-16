@@ -1,3 +1,4 @@
+import { animate, m, useMotionValue, useReducedMotion } from 'motion/react'
 import { isExerciseSelectable } from '../../catalog/selectionPolicy'
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise } from '../../domain/models'
@@ -33,6 +34,19 @@ async function loadActiveWorkoutSummary(db: RepwiseDatabase): Promise<ActiveWork
 export function ExerciseDetail({ db = appDb, exercise, onClose }: { db?: RepwiseDatabase; exercise: Exercise; onClose: () => void }) {
   const { t, formatDate } = useI18n()
   const dialogRef = useRef<HTMLDivElement>(null)
+  const sheetY = useMotionValue(0)
+  const reduced = useReducedMotion()
+  const origin = useRef<number | null>(null)
+  function finishDrag(cancelled: boolean) {
+    if (origin.current === null) return
+    origin.current = null
+    if (!cancelled && sheetY.get() >= 84) {
+      onClose()
+      return
+    }
+    if (reduced) sheetY.set(0)
+    else animate(sheetY, 0, { type: 'spring', stiffness: 440, damping: 38 })
+  }
   const addingRef = useRef(false)
   const [duplicateWorkoutId, setDuplicateWorkoutId] = useState<string>()
   const [addedTarget, setAddedTarget] = useState<{ exerciseId: string; workoutId: string }>()
@@ -105,7 +119,7 @@ export function ExerciseDetail({ db = appDb, exercise, onClose }: { db?: Repwise
 
   return (
     <div className={styles.backdrop} role="presentation" onClick={onClose}>
-      <div ref={dialogRef} onKeyDown={(event) => {
+      <m.div style={{ y: sheetY }} ref={dialogRef} onKeyDown={(event) => {
         if (event.key !== 'Tab' || duplicateConfirmOpen) return
         const controls = dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')
         if (!controls?.length) return
@@ -114,6 +128,19 @@ export function ExerciseDetail({ db = appDb, exercise, onClose }: { db?: Repwise
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
       }} className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="exercise-detail-title" onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
+          <div className={styles.handle} aria-hidden="true"
+            onPointerDown={event => {
+              if (!event.isPrimary || event.button !== 0 || duplicateConfirmOpen) return
+              sheetY.stop()
+              origin.current = event.clientY - sheetY.get()
+              event.currentTarget.setPointerCapture(event.pointerId)
+            }}
+            onPointerMove={event => {
+              if (event.isPrimary && origin.current !== null) sheetY.set(Math.max(0, event.clientY - origin.current))
+            }}
+            onPointerUp={event => { if (event.isPrimary) finishDrag(false) }}
+            onLostPointerCapture={() => finishDrag(true)}
+          />
           <h2 id="exercise-detail-title">{exercise.name}</h2>
           <button type="button" ref={closeButtonRef} className={styles.closeButton} onClick={onClose} aria-label={t('exerciseDetail.closeAriaLabel')}>
             ×
@@ -211,7 +238,7 @@ export function ExerciseDetail({ db = appDb, exercise, onClose }: { db?: Repwise
             onCancel={() => setDuplicateConfirmOpen(false)}
           />
         )}
-      </div>
+      </m.div>
     </div>
   )
 }

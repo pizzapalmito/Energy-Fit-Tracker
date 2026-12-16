@@ -180,6 +180,8 @@ export const es: Messages = {
   },
   restTimer: {
     groupAriaLabel: 'Temporizador de descanso',
+    restart: 'Reiniciar',
+    dismiss: 'Cerrar',
     restComplete: 'Descanso completado',
     resting: 'Descansando',
     restPaused: 'Descanso en pausa',

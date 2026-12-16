@@ -18,7 +18,7 @@ jobs:
   simulator:
     if: github.event.repository.private == false
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 24
+    timeout-minutes: 28
     strategy:
       fail-fast: false
       matrix:
@@ -41,11 +41,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ios"
           xcodebuild -version
           python3 scripts/ios/device.py "${{ matrix.profile }}"
-      - name: Test the production build in Safari
+      - name: Test Safari and record a synthetic workout
         run: |
           xcrun simctl bootstatus "$SIM_ID" -b
           node scripts/ios/run.mjs "$RUNNER_TEMP/ios"
-      - name: Save simulator evidence
+      - name: Save MP4, screenshots and results
         if: always()
         uses: actions/upload-artifact@v4
         with:

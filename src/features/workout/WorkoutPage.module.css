@@ -60,3 +60,29 @@
   .workspace { gap: .9rem; }
   .log { gap: .55rem; }
 }
+
+@media (max-width: 54.99rem) {
+  .workspace { gap: .5rem; }
+  .log { gap: .4rem; }
+  .nameInput { font-size: 1.06rem; }
+  .addExerciseButton { min-height: 44px; padding: .35rem .65rem; }
+  .logHeading h2 { font-size: 1rem; }
+}
+@media (max-width: 54.99rem) and (max-height: 650px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) auto; }
+  .log, .logHeading { display: contents; }
+  .logHeading h2, .numbers > div:last-child { display: none; }
+  .log > :not(.logHeading), .headerActions { grid-column: 1 / -1; }
+  .addExerciseButton { font-size: .9rem; }
+  .numbers dd { font-size: 1rem; }
+}
+/* Safari can move the viewport under the camera cutout after editing a set. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 54.99rem) and (min-height: 43rem) and (display-mode: browser) {
+    .page[data-session] { padding-top: 1.125rem; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .session, .exerciseList > li { animation: arrive .21s ease-out; }
+  @keyframes arrive { from { opacity: .45; transform: translateY(6px); } }
+}

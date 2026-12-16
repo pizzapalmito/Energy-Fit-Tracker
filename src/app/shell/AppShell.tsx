@@ -68,7 +68,7 @@ export function AppShell() {
         </MotionConfig>
       </LazyMotion>
       <div className={styles.workspace}>
-        <PwaStatus />
+        <PwaStatus workoutPage={route === 'workout'} />
         <main ref={main} tabIndex={-1} className={styles.main}>
           <Suspense
             fallback={

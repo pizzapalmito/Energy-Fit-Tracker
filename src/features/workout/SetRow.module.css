@@ -46,3 +46,31 @@
 [data-focus=true] .rowOptions { display: inline-grid; position: absolute; top: 1.15rem; right: 0; width: 44px; height: 44px; border: none; background: none; color: var(--muted); place-items: center; }
 [data-focus=true] .completeButton { display: flex; align-items: center; justify-content: center; gap: .65rem; grid-area: log; margin-top: 1.4rem; background: var(--action); color: var(--on-action); min-height: 55px; border: 0; border-radius: .4rem; font: var(--button); text-transform: uppercase; }
 .fieldError { margin-top: .4rem; }
+
+@media (max-width: 54.99rem) {
+  [data-focus=true] .row {
+    grid-template-areas: 'set previous' 'weight reps' 'log log';
+    gap: .25rem .75rem;
+    padding: .2rem 0 .35rem;
+  }
+  [data-focus=true] .setNumber { display: flex; gap: .35rem; align-items: baseline; padding: 0; font-size: 1.55rem; line-height: 44px; }
+  [data-focus=true] .previous { padding: 0 44px 0 0; font-size: .75rem; }
+  [data-focus=true] .rowOptions { top: .2rem; }
+  [data-focus=true] .field label { font-size: .82rem; }
+  [data-focus=true] .field input { font-size: clamp(1.8rem, 8.5vw, 2.5rem); padding: 0; scroll-margin-block: 5.5rem 10rem; }
+  [data-focus=true] .completeButton { min-height: 48px; margin-top: .35rem; scroll-margin-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .adjust button { height: 44px; }
+}
+@media (max-width: 54.99rem) and (max-height: 650px) {
+  [data-focus=true] .row { row-gap: 0; padding-top: 0; }
+  [data-focus=true] .setNumber { font-size: 1.38rem; }
+  [data-focus=true] .field label { line-height: 1.05; }
+  [data-focus=true] .rowOptions { top: 0; }
+  [data-focus=true] .completeButton { margin-top: .45rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-focus=true] .setNumber, [data-focus=true] .field, .swipeContainer { animation: arrive .19s ease-out; }
+  .adjust button, .completeButton { transition: transform .12s ease-out; }
+  .adjust button:active, .completeButton:active { transform: scale(.965); }
+  @keyframes arrive { from { transform: translateY(5px); opacity: .6; } }
+}

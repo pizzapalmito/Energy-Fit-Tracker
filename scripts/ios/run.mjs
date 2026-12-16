@@ -1,4 +1,4 @@
-import { execFile } from 'node:child_process'
+import { execFile, spawn } from 'node:child_process'
 import { promisify } from 'node:util'
 import { setTimeout as delay } from 'node:timers/promises'
 import { mkdir, readFile, writeFile, appendFile } from 'node:fs/promises'
@@ -16,8 +16,45 @@ const index = await readFile('dist/index.html', 'utf8')
 const driver = await readFile(new URL('safari.js', import.meta.url), 'utf8')
 const report = { version, sha: GITHUB_SHA, device: local ? 'Playwright WebKit' : SIM_LABEL, screens: [] }
 const run = promisify(execFile)
-const sim = (...args) => run('xcrun', ['simctl', ...args], { timeout: 120000 })
-let page, browser, finish, timer
+// A cold Simulator can spend more than two minutes launching Safari.
+const sim = (...args) => run('xcrun', ['simctl', ...args], { timeout: args[0] === 'launch' ? 300000 : 120000 })
+let page, browser, finish, timer, recorder
+const movie = join(out, 'workout.mp4')
+
+// Record just the interactions. Screenshot capture on a slow simulator can
+// take seconds per frame and would leave long pauses in the clip.
+async function startVideo() {
+  if (recorder || report.video) throw Error('Unexpected second recording')
+  const child = spawn('xcrun', ['simctl', 'io', SIM_ID, 'recordVideo', '--codec=h264', movie],
+    { stdio: ['ignore', 'ignore', 'pipe'] })
+  const closed = new Promise(resolve => {
+    child.once('error', error => resolve({ error }))
+    child.once('close', (code, signal) => resolve({ code, signal }))
+  })
+  recorder = { child, closed }
+  const ready = new Promise(resolve => child.stderr.on('data', chunk => {
+    process.stderr.write(chunk)
+    if (/recording started/i.test(String(chunk))) resolve()
+  }))
+  await Promise.race([ready, delay(4000, undefined, { ref: false }), closed.then(() => { throw Error('Recorder exited during start') })])
+  await delay(800)
+}
+
+async function stopVideo() {
+  if (!recorder) throw Error('Recorder was never started')
+  const { child, closed } = recorder
+  recorder = undefined
+  child.kill('SIGINT') // simctl finalizes the MP4 on interrupt
+  const status = await Promise.race([closed, delay(30000, null, { ref: false })])
+  if (!status) {
+    child.kill('SIGKILL')
+    throw Error('Timed out finalizing the simulator video')
+  }
+  if (status.error) throw status.error
+  const { stdout } = await run('xcrun', ['swift', 'scripts/ios/check-video.swift', movie], { timeout: 90000 })
+  report.video = { path: 'workout.mp4', seconds: Number(stdout.trim()) }
+  console.log('Verified simulator recording', report.video)
+}
 const result = new Promise(resolve => { finish = resolve })
 async function capture(name) {
   if (!/^[a-z0-9-]+$/.test(name)) throw Error('Invalid screen name')
@@ -49,6 +86,11 @@ async function handle(req, res, next) {
   }
   const event = JSON.parse(body)
   console.log(event)
+  if (event.video === 'start' && !local) await startVideo()
+  if (event.video === 'stop') {
+    report.animation = event.animation
+    if (!local) await stopVideo()
+  }
   if (event.screen) {
     await capture(event.screen)
     report.screens.push(event)
@@ -87,16 +129,18 @@ try {
   }
   const outcome = await result
   Object.assign(report, outcome)
-  if (!outcome.done || outcome.error || report.screens.length !== 9) {
+  if (!outcome.done || outcome.error || report.screens.length !== 9 || (!local && !report.video)) {
     await capture('failure')
     throw Error(outcome.error || 'Missing screenshots')
   }
 } finally {
   clearTimeout(timer)
+  if (recorder) await stopVideo().catch(error => console.error(error))
   await writeFile(join(out, 'results.json'), JSON.stringify(report, null, 2))
   if (GITHUB_STEP_SUMMARY) {
     await appendFile(GITHUB_STEP_SUMMARY, ['## ' + report.device + ' · ' + version,
       ...report.screens.map(s => '- ' + s.screen + ' · ' + s.width + ' × ' + s.height),
+      report.video ? '- workout.mp4 · ' + report.video.seconds.toFixed(1) + ' s' : '',
       report.error || ''].join('\n'))
   }
   await browser?.close()
