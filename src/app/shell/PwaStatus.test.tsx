@@ -4,12 +4,12 @@ import type { LiveQueryState } from '../../data/useLiveQuery'
 
 const mocks = vi.hoisted(() => ({
   activeWorkout: { status: 'loading' } as LiveQueryState<{ id: string } | undefined>,
-  registrationOptions: undefined as { onNeedRefresh: () => void } | undefined,
+  registrationOptions: undefined as { onNeedRefresh: () => void; onOfflineReady: () => void } | undefined,
   updateServiceWorker: vi.fn(),
 }))
 
 vi.mock('virtual:pwa-register', () => ({
-  registerSW: (options: { onNeedRefresh: () => void }) => {
+  registerSW: (options: { onNeedRefresh: () => void; onOfflineReady: () => void }) => {
     mocks.registrationOptions = options
     return mocks.updateServiceWorker
   },
@@ -32,6 +32,24 @@ describe('PwaStatus update gate', () => {
     mocks.activeWorkout = { status: 'loading' }
     mocks.registrationOptions = undefined
     mocks.updateServiceWorker.mockReset()
+  })
+
+  it('defers cache notices while logging and keeps the update gated until the workout ends', () => {
+    mocks.activeWorkout = { status: 'ready', value: { id: 'active' } }
+    const { rerender } = render(<PwaStatus workoutPage />)
+    act(() => mocks.registrationOptions?.onOfflineReady())
+    expect(screen.queryByRole('status')).toBeNull()
+    rerender(<PwaStatus />)
+    expect(screen.getByRole('status')).toHaveTextContent('ready offline')
+    rerender(<PwaStatus workoutPage />)
+    act(() => mocks.registrationOptions?.onNeedRefresh())
+    expect(screen.queryByRole('status')).toBeNull()
+    rerender(<PwaStatus />)
+    expect(screen.getByRole('button', { name: 'Reload update' })).toBeDisabled()
+    mocks.activeWorkout = { status: 'ready', value: undefined }
+    rerender(<PwaStatus workoutPage />)
+    expect(screen.getByRole('button', { name: 'Reload update' })).toBeEnabled()
+    expect(mocks.updateServiceWorker).not.toHaveBeenCalled()
   })
 
   it.each([
