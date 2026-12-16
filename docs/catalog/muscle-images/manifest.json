@@ -223,15 +223,15 @@
     },
     {
       "id": "alternating-floor-press",
-      "candidateId": "alternating-floor-press-v2",
+      "candidateId": "alternating-floor-press-v3",
       "asset": "assets/alternating-floor-press.webp",
-      "outputSha256": "04475254825c3d83bec93e229fccc0282c8a7c2e7b7b518b78b8a3350606e18f",
-      "sourcePngSha256": "31a3f18c014b297ec8187bcaae8f4ee05619f7b9929f2dadb00296abfc32ca34",
+      "outputSha256": "f5a7f75720810c7f31c47c51977ee184c371df7458adda80b5a664b16b7ac2f6",
+      "sourcePngSha256": "6bf9839b42087a2e7da07aa26ea301d911fada0e76b856840011ffe192d0321c",
       "specificationSha256": "8a5bae956b7d2d7a125cca43efa6a29089ac002dd2ab4a428505b329c79fa1fb",
       "muscleMappingSha256": "65e52e01f185b78d1ba0678ed6fbf5fa398cb1342b06fc8def390196ac2e032f",
       "tool": "built-in image_gen",
-      "prompt": "Edit attached image. LEFT panel remains exactly. Fix RIGHT panel so the TWO arms REVERSE roles. In right panel NEAR anatomical RIGHT arm must be STRAIGHT UP over near-right chest with kettlebell in its own near-right hand. FAR anatomical LEFT arm must now BEND to floor, with left elbow beside far-left torso and its left kettlebell lowered near far-left chest. Current right panel incorrectly repeats the left panel's far-left straight arm. Swap raised/bent poses only, retaining same supine body, floor, feet/knees, full equipment margins and all style. Exactly two kettlebells per person, each clearly in its own hand, continuous arch handles; no third arm. Keep localized amber pectoralis chest cutaways, quiet cyan ribs, all arms/deltoids gray. No labels or arrows.",
-      "promptSha256": "e0e1dd772d3d7264be28928e773c93130326f76abe1842cfed536c5873cd982c",
+      "prompt": "Redraw this 3:2 fitness manual illustration of Alternating Kettlebell Floor Press from a NEW camera angle for anatomical correctness. Keep original matte light beige floor and monochrome grey male anatomical models with charcoal shorts, charcoal sneakers and amber pectoral highlights. Two separate full-body figures side by side. Camera placed ABOVE THE HEAD facing toward shoes, looking down at a 45 degree angle, perfectly centered on the nose and sternum. The bodies go up the page, from heads in the foreground at bottom to bent knees and feet at the TOP, so both shoulders clearly visible at left and right of head. Both athletes lying on their backs. Left illustration: left side arm straight towards ceiling holding a black kettlebell, right side upper arm resting on floor out beside chest with elbow bent 90 degrees and forearm vertical holding second kettlebell at right side of chest. Right illustration is perfectly horizontal MIRROR IMAGE of the entire first man including his pose. Exactly two natural arms connected visibly to two shoulders, two legs, two feet and two black kettlebells per figure. Every arm distinct from legs. No text, lines or arrows.",
+      "promptSha256": "8b9191865228b2357d32d667e941b52347c601d26534f34eaa1908d766b6fe1d",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -247,20 +247,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Full native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and canonical primary mapping. Two kettlebells per athlete; far left arm extended in first panel, near right arm extended in second. Other arm bent beside chest; far upper arm in second partly body-occluded but continuous elbow/forearm and own grip visible. Supine floor contact and complete bodies/bells; localized chest amber with quiet ribs, arms gray. Anatomical illustration agreement; app verification follows.",
+        "notes": "Inspected source, exported 768 px WebP and two local 390 px exercise detail previews with the candidate image. Mirrored overhead views separate both arms and both legs. One bell per hand, chest highlighted. Replaces v2 after owner reported a forearm on the thigh.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "040b60af9341c67980f68136d8059be6aab62f749c9d3490352a60f487b4ee03",
+            "captureSha256": "32df94e42dab7239eadcec38504a828d613c66d3592b25c7f528448191410896",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "428d2a51ba8b1d269abbf7d93b65dbed02af9d9f9c89b8140a40ad17b2c70583",
+            "captureSha256": "57b5e2d96dc95aad83160a3b885cda756d294663b7ffb237a6cf2011f7521c37",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -1513,15 +1513,15 @@
     },
     {
       "id": "bent-arm-dumbbell-pullover",
-      "candidateId": "bent-arm-dumbbell-pullover-v3",
+      "candidateId": "bent-arm-dumbbell-pullover-v4",
       "asset": "assets/bent-arm-dumbbell-pullover.webp",
-      "outputSha256": "55c56f36cd31d05acbb07dfe4dae3c6e4ce86b5d8aa4763809d448650178d186",
-      "sourcePngSha256": "e6aaf5205a6784317f00b24cfe3479bfd65295912a78242dfcca9cf58f03d3f0",
+      "outputSha256": "c23cd99d6f612acd61acabd6ef6764f46e8aae2622b2f17f02bf15ccd8b0150c",
+      "sourcePngSha256": "ec6f0889ade1527245505bab119ee15f0236f3ae2480e693113107981a2bb9a4",
       "specificationSha256": "8e798cdff2f7d68a8343d1a11e943167ea725301c53e7435771502a24466ad16",
       "muscleMappingSha256": "b5f3cd9fb1af0582b6122988dde452b3397bfa4c76f5c175c192ac3ec0b15929",
       "tool": "built-in image_gen",
-      "prompt": "Correct ONLY the arm geometry in this two-pose cross-bench pullover. Both figures should have ALMOST STRAIGHT ARMS, with the SAME small elbow kink, held rigid throughout shoulder rotation. Keep the first raised arm shape; copy that arm shape to the right figure and rotate THE ENTIRE ARM UNIT back at the shoulders, so upper arm AND FOREARM point LEFT behind head. Right hands/weight must move MUCH FARTHER LEFT, away from the head, because elbows unfold nearly straight. Elbow-to-hand direction should continue shoulder-to-elbow direction with only a small kink, not form a V or triangular folded arm. Maintain both-hand cup under ONE upper dumbbell head and vertical weight, with clear head/weight gap. Do not lower weight by folding elbows. Preserve full cross-bench shoulder-only support, hips below pad, head off bench, planted feet, amber pectoral windows, quiet cyan anatomy, neutral gray skin and matte stone style. Widen framing enough for farther-back dumbbell and full outer shoes. Exactly two phases; no labels/arrows.",
-      "promptSha256": "eab777ab15c16c1e7c790b8f35ba1de6555cb5c0da3d7b03e5155d0669b600ec",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Keep side facing camera, head left and knees to right, but move camera towards head end by 20 degrees to reveal both elbows and forearms. Show two men doing a bent arm dumbbell pullover at two stages. Black gym shirt, shorts, amber pecs and quiet cyan ribs. Both men each hold one small black dumbbell vertically hanging from BOTH cupped hands. Support both palms under the top plate, elbows kept slightly bent. First panel, held up over chest with a gap between left and right forearm so the dumbbell handle and lower plate are fully visible between forearms. Second panel: BOTH arms extended back past his head almost straight at slight angle above horizontal, wrists next to each other, the one weight hangs vertically beyond his head. Ensure hands connect to wrists and align with forearms. Both shoulder blades supported on black bench crosswise, knees bent feet on floor.",
+      "promptSha256": "29e9773665488882cc43c9e06818937bea5a0638e16b8788bbb717b08a530c60",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -1537,20 +1537,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Full generated source, 768 px WebP and 390 px preview inspected against pinned current instructions and canonical primary/secondary mapping. Perpendicular cross-bench shoulder-only support, head off pad, hips lower and feet planted. One vertical dumbbell cupped underneath upper head by both hands. Slight elbow bend remains in both chest/behind-head shoulder-arc phases; no triceps-extension bend. Amber pectoral fans and quiet cyan ribs; other skin gray. Inactive v1/v2 changing elbow angle corrected. Anatomical illustration agreement, not measured activation or physical execution certification. Actual app verification follows.",
+        "notes": "Separated the forearms from the weight and showed both hands supporting the same dumbbell. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "c9e0150e63a7787abb990101a22334800d24f2342f846c71a460f918d660a3d2",
+            "captureSha256": "2bec2759dc14722c4de47f33411b106f5d9545daae2bbcc60444e7c93f0813a2",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "64e315a7807ffed6dc52c70f961f80b055b678034bec1227b9da59846d37966a",
+            "captureSha256": "3029fe60a0ee6a2c6aec39f8c7453adca028e67452f2b1749ecf3fcd2525202e",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -3276,15 +3276,15 @@
     },
     {
       "id": "close-grip-ez-bar-press",
-      "candidateId": "close-grip-ez-bar-press-v2",
+      "candidateId": "close-grip-ez-bar-press-v3",
       "asset": "assets/close-grip-ez-bar-press.webp",
-      "outputSha256": "3033fcf91f10094f8e1dba5d2ce0c0d8dd0cde614deeee2f2b93e09155e1e438",
-      "sourcePngSha256": "acfc17c73f91644865f378828e396cb9a526e8097cd2e49f613b506599bc668f",
+      "outputSha256": "e720fc4cbd94d737a164fd3586ee3fd13b6d4c5af04e59f0390b37e8c7e595fc",
+      "sourcePngSha256": "e1b5787c18237389f74946f5a93684af59b7bc5b44fec96e6d41035cb1fbd836",
       "specificationSha256": "94274ad1246b5cfcf85c65cc3f290ac99c9d279a3fe1cd6b01a09ff25cfc0014",
       "muscleMappingSha256": "9b1c9ef5ccf4c2ec716e98c123ab9e78f3d1a784cc1b5c66656362e58a485079",
       "tool": "built-in image_gen",
-      "prompt": "Use case: precise-object-edit. Edit only OWN supplied full1536x1024 TWO-panel original. Preserve complete gray matte bald mannequin, opaque charcoal clothing/gray shoes, flat bench, planted feet, stone studio, warm amber POSTERIOR TRICEPS ONLY and chest/shoulders gray. Head at LEFT and feet at RIGHT in each panel. Preserve entire LEFT pressed-lockout scene. Correct RIGHT LOWERED EZ BAR endpoint: current close grip centers near x1065 and x1125,y380 are TOO HIGH/HEADWARD. Move RIGHT ENTIRE continuous ZIGZAG bar/plates and both hands60native pixels toward FEET/screenRIGHT and45pixels DOWN. Target inner grip centers x1125 and x1185,y425, keeping60px narrow grip and one whole short crooked shaft. Center EZ shaft at LOWER STERNUM/LOWER CHEST, well to screenRIGHT of nipples and far to screenRIGHT of head, just above chest-upper-abdomen border; bar nearly touching torso, no hovering near neck/middle chest. Retain both elbows tucked beside lower RIBS: reshape forearms nearly VERTICAL under new wrists, elbows near x1130 and x1190,y530 with upper arms close to body's sides, no wide flare. Both complete hands grip inner angled bends with overhand grip, not wrist curl. Both whole plates/endcaps remain in RIGHT half, no shaft duplication or intersecting head; full bench/shoes still complete. Do not change LEFT vertical arms/lockout, identity, camera/scale/clothing, or anatomy. No text/arrows/labels/logos.",
-      "promptSha256": "26d376d49d01734411b0ef1e9d2c3c04385482b1b9afab5c212e1cd92d3b5f23",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Fix the anatomy, the original shows both forearms attached to one side in the bent position! Draw two panels seen from a NEW elevated three-quarter angle from the athlete's FEET looking towards the head with the entire torso, head, feet and both arms clearly visible. Show the same man wearing dark tank top, black shorts and gray shoes on his back on a flat bench, knees bent and feet planted. Same complete short loaded EZ curl bar with curved shaft and a weight plate at EACH end held across his body in both hands using a close grip. First panel: elbows straight, bar above chest. Second: bar just above lower chest, elbows tucked down by opposite sides of rib cage, forearms upright, wrists aligned with elbows. No arms on belly. Show only both triceps in orange.",
+      "promptSha256": "92b4c8aba0c2847ab232b79e738f9f6f03aada2da2a932ef94be89993b5fabd9",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -3300,20 +3300,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and primary mapping. Flat supported supine head-left/feet-right bench, planted shoes, one recognizably crooked short EZ shaft with two close overhand inner-bend grips and full both plates/endcaps. Left arms extend up over torso; right own v2 moves complete lowered shaft down/feetward close to lower-sternum/upper-abdomen boundary, with vertical forearms and elbows tucked at ribs, resolving v1 hovering middle-chest finish. Posterior upper-arm triceps alone amber, chest/shoulders gray. Both grips/arms/whole bench/shoes and far triceps visible, narrow complete foot margin survives390. Full native/768/390 actually inspected. Exact contact, angle and projected bar length illustrative. App verification follows.",
+        "notes": "Placed the elbows on opposite sides of the torso with both hands on the bar. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "761bf06605f7a5a168ae13ae54197454f376669133d4f603fff92043fb1ee0f1",
+            "captureSha256": "55c431a4db1a39b84a34fbdf01def1f78cf0ccfcab6348ac02f07dd3876a8a21",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "238a2825b99b01f97f8f37f57c0c7977dda0a657aea9f89c4a6278ecb674774e",
+            "captureSha256": "0d91782662d690b4277fa8e18194594819329aa168ece12c7b4605399aff2ed8",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -4351,15 +4351,15 @@
     },
     {
       "id": "dumbbell-lying-pronation",
-      "candidateId": "dumbbell-lying-pronation-v2",
+      "candidateId": "dumbbell-lying-pronation-v3",
       "asset": "assets/dumbbell-lying-pronation.webp",
-      "outputSha256": "4535bc139a8cc4947366e5ed1fce96a65df0bbe853ebc3c96e0c54889bf384ab",
-      "sourcePngSha256": "e14e4feea2cfd8615fdca90b60662cf137d1be1eb393b4f25f31a337d5ad88ba",
+      "outputSha256": "edfe50170538f78ed6b5264db7a5a4557b5eeffe59af34ef4bee5b901fe9718f",
+      "sourcePngSha256": "635aae5eb2614c7ceae944c506251a491e05fa3884e26e0b4e66bd6d70f18972",
       "specificationSha256": "11f58bfcebffe8a7bf58099b18e185aebb071fdc64ef34454e0985ee1b469fb9",
       "muscleMappingSha256": "f1c58ae84b8f530d6a32b9a41fcab6718b32cc518bcab415a02e5a55c554738d",
       "tool": "built-in image_gen",
-      "prompt": "Edit this exact prone FOREARM PRONATION illustration. Preserve thumb-up weighted shaft pointing down in first and palm-DOWN shaft horizontal outward in second. Keep forearm and elbow angle IDENTICAL between phases. Raise and move working RIGHT elbow ONTO padded edge of bench so elbow/forearm are supported, elbow bent90, forearm HORIZONTAL toward front/viewer. Working upper arm horizontal beside torso rather than dropping down beside bench. Only forearm axial twist, no shoulder rotation or elbow lift. Keep one single-ended weighted handle, same plate size/end, head on folded nonworking left forearm, full complete shoes/body/bench in both panels. Add generous outer margins; source far-right plate is tight so move camera back slightly. Matte gray smooth mannequin with localized amber pronator teres oblique proximal volar tissue and tiny distal quadratus; all other muscles gray, restrained cyan radius/ulna. Keep warm light stone background.",
-      "promptSha256": "dbc22506bb056130fdd60c02b69356e659ae3a7f97d3ba97c9c2fb7ac9655290",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Draw two phase panels from DIRECTLY BESIDE the bench viewing the man's right shoulder, not from above. Use strict profile like a textbook. Head to right, feet to left, lying face down. His far arm is folded under forehead. His near shoulder has its upper arm facing the viewer straight out of page, elbow held still level with shoulder in BOTH panels. Just ONE right-angle bend in this entire arm. Left panel: single straight forearm hangs DOWN vertically from that elbow toward floor and hand grips a small two-ended dumbbell just above floor. Right panel: same elbow at same height, single straight forearm extends horizontally FORWARD toward head, parallel to floor at shoulder height, hand grips dumbbell. No extra bend at all. Only forearm in amber.",
+      "promptSha256": "5e212a40104dbd166158287fe74d090aa166e049628a43748680b84e5c933689",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -4375,20 +4375,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and primary mapping. Prone head on nonworking folded arm, working elbow/forearm supported at bench front, consistent single-ended weighted lever turns from down neutral grip to sideways palm-down while arm stays still. Proximal pronator teres and tiny distal quadratus localized; shoulder/biceps gray. Supplemental source-backed authoring resolution required, conflicting instructions preserved. Some wrist/forearm foreshortening and grip occlusion natural. App verification follows.",
+        "notes": "Clarified the elbow bend and the change from a hanging forearm to a raised forearm. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "b4da48458b72a47abad513af429584f60df97589bca852edc0f4e91cee0292f4",
+            "captureSha256": "7e7811caee61e5d1efc07b116c090c1e2f45512e7fe820991de6ae01349a4ee5",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "caf706bbe354a575dfd02983cd58a0fedc14db6a9e27aad97a0464cdc72b385c",
+            "captureSha256": "f2a01cd3b6cb159cb844d1da38a3945876f8bd9d1850ffeeba1c7f8c59d24be3",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -4437,15 +4437,15 @@
     },
     {
       "id": "dumbbell-lying-supination",
-      "candidateId": "dumbbell-lying-supination-v5",
+      "candidateId": "dumbbell-lying-supination-v6",
       "asset": "assets/dumbbell-lying-supination.webp",
-      "outputSha256": "f147aed2636d9cfc0e416a62b868919ada095bd9415ed6d5264553e2cba0eece",
-      "sourcePngSha256": "926b6f666095af63805dcf7f7a87bcfb1c67c4463883ecf31dbb8bea8e0cde7a",
+      "outputSha256": "1c5aa2b59c1677f10d98adb7254a4be67614aad463c1c5c013c987ae85363807",
+      "sourcePngSha256": "7abe5ad10d76854f530b99c96b7ad6b3c48b04c3ba9d4c0b46a640ac35b74019",
       "specificationSha256": "9b847572aceb1d4424b6271596a8f77e48e331f71d3c7a025ad51b67a0109736",
       "muscleMappingSha256": "f1c58ae84b8f530d6a32b9a41fcab6718b32cc518bcab415a02e5a55c554738d",
       "tool": "built-in image_gen",
-      "prompt": "Original exercise-library illustration, consistent matte3D bald pale-gray mannequin in charcoal short sleeve shirt/shorts/black trainers, warm light CREAM stone studio, soft shadows. Create TWO full-body phases of SIDE-LYING FOREARM SUPINATION. CRITICAL camera: overhead looking STRAIGHT DOWN so 90-degree L-shaped working arm clearly visible. Same long flat bench TOP VIEW lengthwise LEFT TO RIGHT, athlete on LEFT SIDE, HEAD AT RIGHT of image, FEET AT LEFT; whole stacked legs/feet/head and all bench visible in each phase. Nonworking left forearm folded on pad supports head. Working RIGHT upper arm lies ALONG RIGHT SIDE OF TORSO pointing LEFT toward HIP, parallel long bench; RIGHT ELBOW on pad at WAIST. RIGHT FOREARM makes a RIGHT ANGLE at elbow and points toward BOTTOM OF IMAGE across front bench edge, horizontal to floor; hand beyond edge. Clear L geometry: upper arm points LEFT, forearm points DOWN image. Same arm position in both phases. Exactly ONE single-ended off-center adjustable dumbbell per hand: ONE round plate at one end, bare shaft at other, fingers wrap handle near BARE END. FIRST right hand neutral thumb-up, weighted end pointing DOWN TO FLOOR beside bench. SECOND right palm faces UP TO CAMERA, curl fingers visible, weighted end swings inward toward torso (LEFT in image) through forearm SUPINATION. Only forearm AXIAL ROTATION: elbow wrist stay fixed, shoulder never rotates, forearm never lifts. Second weight has ONE plate on LEFT end ONLY and bare stub at RIGHT end, NEVER two-ended weight. Localized amber supinator wrapping proximal RIGHT radius just below lateral elbow, restrained cyan radius/ulna; upper arms and shoulders otherwise GRAY. No text/arrows/logos/extra limbs. Zoom out so both athletes/entire benches fit with generous margins. TWO matching full-body poses; omit all upright or straight-hanging arms.",
-      "promptSha256": "34c960b6504be3a0afa1b56900baedb4ccfc20762ceff139a1c6381fa6897423",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Redraw as two frames stacked vertically with the camera level to the bench, slightly elevated and facing the athlete's chest. Athlete lying on his SIDE on a flat bench, legs stacked, head resting on folded lower arm. Same pose in BOTH panels. TOP arm is the active one. Top arm has elbow tucked against the ribs throughout. Arm bent at 90 degrees. First pose his top forearm projects out in front of his belly, parallel to the floor. Second pose the same top forearm is rotated up so the forearm is vertical pointing at the ceiling with dumbbell directly above that elbow. Use a small complete two-ended black dumbbell with grip, one in each panel. Amber highlight on working forearm only. Maintain continuous arm anatomy and neutral wrists.",
+      "promptSha256": "caf5df7274ae9a16b5c86e3a7848c16a575ca15b1c62c1a454e782f41c5d2b1a",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -4461,20 +4461,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and primary mapping. Higher camera/top-bottom reading order resolves clear bent elbow, upper arm aligned torso, supported horizontal forearm and complete side-lying legs on long bench. Same single-ended lever down-to-inward/palm-up twist; fixed arm/wrist position. Proximal supinator localized, shoulders gray. Supplemental authoring resolution required; contradictory source text unchanged. Exact angles illustrative and some fist/grip foreshortening natural. Fresh text-only generation with explicitly recorded post-generation style benchmark. App verification follows.",
+        "notes": "Showed the working forearm lifting in front of the torso with a distinct grip on the handle. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "73d549ebbc0179811f2605b5e4a66a15261d1298af390aa244dc3871bb128e51",
+            "captureSha256": "e5350ab0ddcf2b517c3a78ffa0d9828881c4fa9a09b2da26968daa2adf124f38",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "e2109008ab89d7dfb8ae40162f6336c351ab83322875a04e5ab42a22562fcbea",
+            "captureSha256": "9d1d787612a129ca89043e15b81084ece2298f22c31bedfdf833ef537c44a854",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -6544,15 +6544,15 @@
     },
     {
       "id": "jm-press",
-      "candidateId": "jm-press-v5",
+      "candidateId": "jm-press-v6",
       "asset": "assets/jm-press.webp",
-      "outputSha256": "5ac3483d231a81ce0b396e6703eff0bffa5159958157549c4eee9b650869ed75",
-      "sourcePngSha256": "cb14e023692e7ef1619bd4f93072266c3b38ea8cdfa09f195aeb5718a19614dc",
+      "outputSha256": "29a49fdeaccd4a5a34a3df4d0ff610c0a36b77f9f71ec5ee2214f84dbba3a5d5",
+      "sourcePngSha256": "491b14a5a5e4e3c8ebc6af14cb746d82b29e76fdd1d694954fc8285c0c96b83e",
       "specificationSha256": "0d2f305347cbabbbf5a562991c74994ce7ee6083710548d04c9b9c12ea19307a",
       "muscleMappingSha256": "9b1c9ef5ccf4c2ec716e98c123ab9e78f3d1a784cc1b5c66656362e58a485079",
       "tool": "built-in image_gen",
-      "prompt": "Edit ONLY the three gray heads in the first image. Preserve every other pixel-level visual decision: all three arm poses including the prominent ninety-degree bent elbows and horizontal forearms in center/right, barbells, hands, benches, muscles, amber triceps, bodies, shorts, shoes, lighting, framing and background. Replace each entire head with a perfectly smooth uninterrupted matte gray egg-shaped ellipsoid, exactly like the second reference's literal oval head. The left head currently contains an ear-like round button; remove it completely. All three heads must have absolutely no ears, buttons, knobs, eyes, nose, mouth, chin, jaw, hair, side bumps or face plane. Integrate natural same studio lighting and same neck attachment. Do not paste a flat oval over an existing head. Render a complete seamless 3D ellipsoid head instead. Keep original landscape composition and all equipment and feet inside frame.",
-      "promptSha256": "c99d305fd88352e86451931492ff7e28096fea7ca588ee53bd18651acb254d96",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Recompose this JM press. Draw TWO equal panels with an elevated camera from the HEAD of the bench. The head is to the left foreground, feet right in background, both knees bent and feet on ground. Same man on his back on a flat bench, wearing gym shorts. In both images show both arms, both triceps highlighted orange, two hands holding on to one straight barbell overhand across the WIDTH of chest, hands shoulder width apart and one small black plate at each end. Left panel both arms fully extended up. Right frame a partial JM press with elbows pointing up and angled slightly towards feet, elbows bent 90 degrees, visible forearms angled toward head, hands holding bar at least a foot ABOVE the collarbone (NOT touching face or body). Make sure the bent arms have both upper arm and forearm visible in full.",
+      "promptSha256": "db882f2fad89034b92e26ee3be605449370c633de80c92bc008808f4bf3a6250",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -6568,20 +6568,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and primary mapping. Three phases show supine flat-bench close pronated barbell grip: full extension with arms slightly headward, lowering to a clear right-angle elbow bend with forearms toward feet over upper chest, then small upper-arm roll toward legs while retaining elbow bend. Own joint scaffold corrected misleading generic press drafts; v5 head edit removes v4 ear button. Posterior triceps only amber, chest/shoulders gray. Full bars, benches and shoes with pure oval heads at768/390; right margin narrow but complete. Far hands/limbs partly occluded naturally in side view. Projected angle and one-inch roll are illustrative rather than quantitatively certified; third view resolves prior phase ambiguity without canonical edits. App verification follows.",
+        "notes": "Used a two-panel angle that shows both forearms and the complete bar during extension and partial lowering. The small intermediate roll is described in the instructions. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "fff70fdcdfa71e43c79aaa7c63d10873d7d41af9d1d028ef1db44eaeabf2887b",
+            "captureSha256": "e30126458e7fe12ef6779572200fbe9b969fea47a215d4c4e413085e2d3f78df",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "98760d2a217224348262ff9e64a4d9dc69440ca53d4bf3a0ffce473b0ce54e0d",
+            "captureSha256": "4833ca64bfd8aa70099af25162f4941f64eee6d4a1255fa05394abbd5b733d8e",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -6803,15 +6803,15 @@
     },
     {
       "id": "kettlebell-pass-between-the-legs",
-      "candidateId": "kettlebell-pass-between-the-legs-v5",
+      "candidateId": "kettlebell-pass-between-the-legs-v6",
       "asset": "assets/kettlebell-pass-between-the-legs.webp",
-      "outputSha256": "72342c79c08bb43592aa8ee96551939005c0085520863cea94232bfb3ba65289",
-      "sourcePngSha256": "6f880eb105a1506e25f85e1177cdd005c9651b0e5f64ab6139e7362b64980b0f",
+      "outputSha256": "0222f0b2ae6d96faa723548f351c90d363e2f03c1fdb52e7ce9f06db2a3b1909",
+      "sourcePngSha256": "8407ecd4b40512331fdedb557540e86def67bfebef1d12cef94f91d756719de3",
       "specificationSha256": "8ac817cc095b5587ef504bfb380bf3cb13c3662108f3cea7fae99a2a707fced6",
       "muscleMappingSha256": "7cc9c2fc11cb575fed2b24811de0c86b1871934a97f9b450a3d9a71659811e0b",
       "tool": "built-in image_gen",
-      "prompt": "Correct ARM ANATOMY ONLY in OWN generated kettlebell between-leg handoff image. Current illustration has an extra far/front arm plus a disconnected receiving forearm. Each figure must have EXACTLY TWO arms: one FRONT straight arm visible near camera holding single bell loop from front; one BACK arm whose upper arm goes BACKWARDS from opposite shoulder alongside hip, elbow behind thigh, forearm curves FORWARD into inner thigh gap to grasp SAME bell loop from behind. REMOVE the extra far arm running DOWN IN FRONT of chest/thigh on the opposite side of the existing near straight arm. In LEFT figure delete that extra descending far forearm along left edge of torso (viewer-left of near straight arm), and instead connect the existing hand behind bell to the BACKWARD upper arm via one elbow behind near/right thigh, with forearm passing behind thigh partially occluded. In RIGHT figure mirrored correction: delete extra far descending arm at viewer-right torso, connect behind-bell receiving hand to backward upper arm/elbow behind viewer-left thigh. Show real anatomical continuous arm route with natural occlusion, no third arm or disconnected floating hand. If needed use slightly more SIDE camera so rear elbow and curved forearm visible beside rear thigh. KEEP one charcoal bell per phase, hands meeting at its single handle IN leg gap, wide feet, flat-back hip hinge, smooth uninterrupted oval heads, abdominal-only amber, all arms gray, stone studio. No text.",
-      "promptSha256": "467958a7199cabf6b25cab783bab90756a12b3d42afac8d3a0a920976ad05a1f",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Repair this kettlebell pass. Rear hand appears to emerge from shorts. Show a front three-quarter view with both shoulders, both elbows and both forearms clearly visible. Two mirror-image poses of a forward hinged athlete in a wide stance. Keep both feet flat, bent knees. He passes the kettlebell under one thigh, one hand clearly in front of thigh, the other reaching around outside of same thigh to take the handle from behind. Keep both hands on the SAME single handle between legs, at upper shin height. The entire outside arm MUST be visible around the outside of the knee. A little amber highlight on abdominals as before, black shorts, gym shoes.",
+      "promptSha256": "6d0e602b64f8f664f8c9423f9e2a8ac72a9f20f7fd48e042fb7d36caf2679284",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -6827,20 +6827,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and primary mapping. v5 removes v4 extra descending far arm and clarifies receiving arm: front arm descends to one bell handle in leg gap, opposite upper arm reaches backwards beside hip and naturally occludes behind thigh, receiving forearm/hand emerges from rear into gap touching same loop. Mirrored oblique views expose reciprocal sides, not two arms parallel in front. Wide planted feet, bent knees, hip hinge/flat back; one complete bell per figure, two arms with partial natural occlusion and pure oval heads. Abdominal rectus/oblique tissue alone amber. W route represented by opposite-side exchanges rather than arrows; precise continuous trajectory, digit/laterality/occluded elbow geometry illustrative. App verification follows.",
+        "notes": "Separated the passing arm from the shorts and showed the receiving hand behind each knee. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "1905d1db7a5245e7f8c336101cbc9109e8050bf46a4f88b5dc521acb2dc1fc41",
+            "captureSha256": "713dfb31ca64cbf4747da2d7d80098a6961d26fc6a726d23993ddfaa408b5a7b",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "e5e963e76a4e7a3474d247907ba500effba456929c705683fe02dcaeb4580f0d",
+            "captureSha256": "faa443c72e0b0e2ed66f3dc84be901a9618be3d43e8d81fed584d7ac260b1994",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -7835,15 +7835,15 @@
     },
     {
       "id": "lunge-pass-through",
-      "candidateId": "lunge-pass-through-v2",
+      "candidateId": "lunge-pass-through-v3",
       "asset": "assets/lunge-pass-through.webp",
-      "outputSha256": "7c06dcc17c9ca6b9a325abb482b3ec703312c3ff259764d0c7212c1f2cb55fe1",
-      "sourcePngSha256": "6d39f0fa1e6f197b5b2c2075e729c8377a209a65a716708735e6509df1fc821c",
+      "outputSha256": "c105ba9f7691f6109af66a404663ed1b2798ab7cf45598fca0ae3a837b7d7034",
+      "sourcePngSha256": "573609a1bd5e335f879cfdd619906f8d8d2598cefdbbd495d6887afca6fcef26",
       "specificationSha256": "e9734c9a414f47b706fa20f5f37752118aa8ff169462494133c8a7f2d14d619b",
       "muscleMappingSha256": "55ecf6422c382399a49ab7b24891405bbc1f0f060948d6d4e459780fa38088b0",
       "tool": "built-in image_gen",
-      "prompt": "Use case: precise-object-edit. Edit only our own lunge-pass-through-v1 to make HAMSTRINGS and the under-thigh exchange anatomically clear. Re-render BOTH poses with the SAME rear-left three-quarter camera, athletes facing RIGHT so posterior thigh tissue is visible. Keep approved warm-stone matte gray 3D finish, charcoal shorts, all gray secondary tissue, blank PURE smooth oval heads with no ears/face/hair. LEFT upright standing start: ONE kettlebell in RIGHT hand beside right hip, left hand empty, planted feet. RIGHT deep lunge: LEFT foot forward flat, LEFT thigh almost horizontal, RIGHT rear knee just above floor/toes grounded, upright torso. Both real hands share the SAME kettlebell handle UNDER the LEFT front thigh and BEHIND the knee during right-to-left hand exchange; visible bell hangs in free space under thigh, never in front of shin. Keep BOTH hand contacts readable. Highlight ONLY true posterior hamstring long muscle bundles on backs of thighs between shorts and knees, including underside of lead thigh, not front medial adductor wedges or quadriceps. Full weights, grips, shoes and heads with margins. No text/arrows/UI.",
-      "promptSha256": "20d1cd65ea909af3bbaed7d3c49ed5938c6a3c4d14561a02b4413bfee5581f79",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Correct missing visible receiving arm and incorrect lead leg. Redraw Lunge Pass Through as two side-by-side poses from a front three-quarter view facing camera slightly toward the viewer's RIGHT. Both arms and both hands need to be clearly visible in both poses. Left frame, standing holding a single black kettlebell at his anatomical RIGHT side (left of picture). Right frame, his LEFT foot (viewer right) steps forward in a deep lunge with left thigh horizontal, rear knee close to ground. He is passing a single black kettlebell under the leading thigh from the right hand to the left, both hands on the same handle, elbows and wrists clearly visible on either side of thigh, bell below it. Subtle amber anatomical overlay on hamstrings along back of thigh, no other highlights.",
+      "promptSha256": "e98e8d744285c04a58c9d283059eade9965fa8f33f3f72af54bc15f89cd49925",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -7859,20 +7859,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and primary mapping. v2 uses consistent rear three-quarter view to expose actual posterior hamstring bundles, replacing v1's unclear frontal inner-thigh patch. Upright one-bell standing start to deep forward lunge with flat lead foot and raised rear heel/toes grounded; rear knee above floor, lead thigh near horizontal. Both real hands share one handle below/behind lead thigh during exchange, bell suspended under thigh. Bilateral posterior hamstrings alone amber, quadriceps/glutes/calves gray. Full shoes/grips/bells/pure oval heads framed. Canonical permits alternating legs; precise laterality, depth, angles and contact projection illustrative. App verification follows.",
+        "notes": "Aligned the lead leg and visible receiving hand with the pass under the thigh. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "7ce8a795dd06a659903e19f3a14399d937c4ce0e70568509f98912dfa4a14df4",
+            "captureSha256": "86ea3220da0589fd1f351782dd4dac361f96df8a1cbccffe5388cae2ac38b6d1",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "5c3d023939dad10a1a99eb3e727dd2b133473b59d7a4d751f0ce4d7e57eecab6",
+            "captureSha256": "6b1819f75fa0eda0447ce95efb946c273b8486a42ca2031020aec85f485a8872",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -8265,15 +8265,15 @@
     },
     {
       "id": "lying-one-arm-lateral-raise",
-      "candidateId": "lying-one-arm-lateral-raise-v1",
+      "candidateId": "lying-one-arm-lateral-raise-v2",
       "asset": "assets/lying-one-arm-lateral-raise.webp",
-      "outputSha256": "15ef5cd4607360a1cbda17cbdb45ebd7c39462e33be35102e819ccc4a334b916",
-      "sourcePngSha256": "633ed5dcaf15ac77c2ed74a976efb1358d2bfd691f384bd662172734ebc3a82e",
+      "outputSha256": "4f6f98db4c74894188be082f7f6ca6bd0882bc56de586fabbd1fb76b61945ecd",
+      "sourcePngSha256": "c9cfd62202c5b22e2b5b1235bf495d4defd06976475f2415b929b7e9f9036406",
       "specificationSha256": "d2aedd6798c10c06ece8b24e40a54d3623d3b8ef7bda01a4c45ef19fdab07f61",
       "muscleMappingSha256": "6ed9f8c7bb4726f35978fe038b4e8dae7795f593368b6b6c25158c23cc3a2c69",
       "tool": "built-in image_gen",
-      "prompt": "Create ONE landscape1536x1024 exercise illustration, two equal side-by-side scenes LEFT start RIGHT finish, thin vertical neutral divider. Approved style: premium matte 3D instructional render on warm light-stone seamless studio background; SAME BALD HAIRLESS neutral-gray anatomical training mannequin in both panels, gray skin on head/hands/legs, charcoal fitted sleeveless shirt and shorts, gray shoes, no natural human hair or tan skin. Sculpted gray muscles with subtle translucent xray-style cutaway confined to named PRIMARY muscle: muted amber/orange muscle fibers beneath gray surface, modest cyan joint details only. All secondary muscles remain GRAY. Soft studio lighting, realistic human proportions, precisely two arms/two legs/two hands, five fingers each. Entire person and entire apparatus, every hand/foot/bench leg/machine top/base/weight must fit inside its own scene with at least6percent clean margin to ALL edges. No crop. No text, labels, arrows, numbering, logos, watermark or other people. This is a standalone fresh image, no reference photographs supplied.\nExercise: lying one-arm lateral raise, follow THIS exact catalog definition. Athlete lies PRONE chest DOWN face DOWN along a completely FLAT bench, legs straight behind on pad. One dumbbell in camera-near working hand. Free hand holds bench LEG/frame to stabilize. LEFT start: working arm hangs downward from shoulder, nearly straight with a slight elbow bend, dumbbell below shoulder. RIGHT finish: same prone torso, working arm raised SIDEWAYS away from body until elbow at shoulder HEIGHT; arm parallel FLOOR and perpendicular body long axis. Preserve slight elbow bend, do not bend into a row, do not stand or lie sideways. Use front three-quarter elevated view to show lateral movement sideways and elbow reaching shoulder level. Highlight only camera-near working DELTOID shoulder cap in amber; other shoulder and all biceps/triceps gray.",
-      "promptSha256": "1b598c3db1c4b91674310fccab9b37721d6afa190fc993ee49463675270b3c38",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Both panels show the SAME prone one-arm lateral raise from the SAME angle. Repair the switched arms. Use elevated front three-quarter angle from above his head, head close to viewer and feet pointing away in both panels. Two exact duplicates of a male in black sleeveless top and shorts lying face down chest on a black horizontal flat bench. In BOTH frames the shoulder on the VIEWER'S RIGHT is highlighted amber and this arm holds one small black dumbbell. Left panel, dumbbell arm hangs down to floor from that shoulder. Right panel, the arm extends out to VIEWER'S RIGHT at shoulder height with slight elbow bend, holding dumbbell in its hand, at 90 degrees to his body. On VIEWER'S LEFT the other hand holds the front bench leg for stability in BOTH panels unchanged. Keep chest and hips flat on the bench. One complete figure per panel, no overlap. Show continuous limbs and distinct grip.",
+      "promptSha256": "99931a0f1747612f4966943a53e937ba141d56be9ccd65532c95721af4e96c83",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -8289,20 +8289,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and primary mapping. Pinned photos show side-lying raise; explicit canonical says chest-down prone flat bench and lateral raise to shoulder-height elbow. Follow written definition and record source pose deviation; do not copy photographed side-lying pose. Working deltoid/biceps/triceps localized; machine upper-arm pads retained and finish directed down-away. Actual contact/lever routing illustrative, feet and apparatus fully included. App verification follows.",
+        "notes": "Kept the same hand on the bench support and the other hand on the weight in both views. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "bb9135f62821d12380e6973f9ec06bd9a0413bafe8e0446d97d43a6d24387e82",
+            "captureSha256": "2568dbaa0f4b9b95dc239a6f31ac9495d4f9979484fc5329424493f80c827b30",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "00944033516f4af60946ee2081b690fbe97ba77f60652760b115f2a7dfc954fb",
+            "captureSha256": "bfe414948db38e9f03672b4f9267c26f7bde8f3f9e0d918d856f259af5b655ff",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -8953,15 +8953,15 @@
     },
     {
       "id": "one-arm-dumbbell-row",
-      "candidateId": "one-arm-dumbbell-row-v1",
+      "candidateId": "one-arm-dumbbell-row-v2",
       "asset": "assets/one-arm-dumbbell-row.webp",
-      "outputSha256": "9be8ce4bfefd80fdd83424a196b8d337014ebe4bd7a5bcd3d6de19ac4f7af916",
-      "sourcePngSha256": "d81374dc5147f2025cb7c880096ed4a9773bc5a92b028552309060fb0c125d95",
+      "outputSha256": "429723f575811ff627aadca7f8b5beec88a0a2d4aff73e86714ca7b7eaa45cd2",
+      "sourcePngSha256": "794101ca09b706ae9aac88ce01e0d41d3e3809a6efede4201553f856a5d08fc8",
       "specificationSha256": "c6045fda7b1776d859a8c49b35c6161d4b843a9dc2323d33d5c00a349f44ee55",
       "muscleMappingSha256": "8b0d2b13bbd5a0f7d1b7ef37bb4583a121583a5252f3c6af8bef48a18c9b7c23",
       "tool": "built-in image_gen",
-      "prompt": "Create a NEW ORIGINAL landscape 1536x1024 exercise illustration. Attached image is ONLY the approved matte 3D STYLE reference, not a pose to copy. Neutral athletic mannequin, fitted plain charcoal shirt/shorts, warm stone background, soft light/contact shadows. Complete heads, shoes, equipment and grips with generous margins; same camera/identity/scale in every phase. No brand, labels, text, arrows, numbers or glow. Localized amber PRIMARY muscle tissue with quiet cyan adjacent bones/joints; all secondary muscles and unrelated body regions remain gray. ONE-ARM DUMBBELL ROW on flat bench, TWO full-body phases. Camera on athlete LEFT side slightly rear so LEFT working arm is near and fully visible, torso nearly floor parallel. SAME anatomical RIGHT knee/shin rests on bench rear end and SAME RIGHT palm supports body on bench front end; left foot planted beside bench. LEFT hand grips ONE dumbbell, palm inward toward torso. LEFT phase working LEFT arm hangs straight down with dumbbell below shoulder, clear of floor. RIGHT phase SAME LEFT elbow pulls back alongside torso, raising SAME dumbbell to side of lower chest, support right palm/knee stay fixed. No switched arms or knees. Exactly one moving dumbbell per athlete; one unused spare dumbbell may sit on far-side floor per setup, clearly distinct and never held by support hand. Complete flat bench and feet/weights, fixed near-horizontal back and no extra arms. Highlight ONLY local rhomboid/middle-back tissue between thoracic spine and medial scapular margins on upper back, quiet cyan scapulae/thoracic spine; lats, lower back, trapezius shoulders and biceps stay gray.",
-      "promptSha256": "6bd9007b523176229a956a45010fad60cc9c47ed41637979dfcefd964f35ebf0",
+      "prompt": "Create an anatomically precise fitness illustration of a One Arm Dumbbell Row. Wide 3:2 canvas. TWO separate matched repetitions SIDE BY SIDE viewed from EXACTLY the SAME elevated side profile from the athlete's left, facing left. Camera sees the TOP of the back. Matte 3D gray muscular bald mannequin, fitted charcoal gym shorts, dark sneakers and fitted black sleeveless tank. Tiny anatomical cutaway with amber middle trapezius muscle fibers and muted blue-gray scapulae between shoulder blades. Warm ivory seamless background. Full bodies. Flat black narrow padded gym bench. In BOTH views the FAR hand with black wristband is planted flat on left end of bench, FAR knee kneels on right end of bench, NEAR leg stands on floor, trunk horizontal and still. The near bare arm holds ONE dumbbell, the entire arm from shoulder to fingers clearly IN FRONT OF THE TORSO, fully hiding part of shirt. Left pose: near arm straight down. Right pose: near arm pulls the dumbbell straight up close to waist. The elbow is HIGHER than his back and the upper arm crosses visibly OVER the middle of the tank top, with the shoulder closest to camera. The dumbbell and wrist sit just below this high elbow. His support arm is BEHIND the near arm in both images, leaning forward to the bench. Only the near arm moves. No labels or lines.",
+      "promptSha256": "55db921806d715a3a9e29ce55dd688aefb9aa9b553b0cd8bb3bc46a4d2627115",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -8977,20 +8977,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Full native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and canonical primary mapping. Same right knee and right palm support on full flat bench; left foot stays planted. Near left hand owns moving dumbbell from hanging arm to lower chest, inward grip; one distinct spare weight rests far floor. Fixed almost-horizontal torso, medial scapular amber tissue and gray arms/lats. Anatomical illustration agreement; app verification follows.",
+        "notes": "Kept the bracing arm on the bench throughout the row. A wristband marks the support side. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "5da093058ca029fca6ed8659d96a17523dac845ddaff386c0f93fd34b217e005",
+            "captureSha256": "4c0fbbfe9bd972cff60e4d3db89007cf14dd74e156bdef06f8f80ab79303126d",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "0013b8fdbf6f63a85a550258f4323a8115d3bac6771fffbe95a8fd4fbad222f7",
+            "captureSha256": "b37d4902a8c393e90ec34a0b1020e52bbcf18337dcb8fb4d12611f83aaf9f8dd",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -9555,15 +9555,15 @@
     },
     {
       "id": "one-arm-pronated-dumbbell-triceps-extension",
-      "candidateId": "one-arm-pronated-dumbbell-triceps-extension-v1",
+      "candidateId": "one-arm-pronated-dumbbell-triceps-extension-v2",
       "asset": "assets/one-arm-pronated-dumbbell-triceps-extension.webp",
-      "outputSha256": "f5605d6ec0c879b5dd1e043e0d6d5c4a1f8f4652323a09e3afb475b022f33df0",
-      "sourcePngSha256": "71432afb4953ec5d2af9c1ca03bc3b50fd5deeefca86d5e333c167093610a952",
+      "outputSha256": "7aa83145fd049ecdd3b9154582f8158c2574dea92ec77f63e1fbb3f99011f364",
+      "sourcePngSha256": "fc76e9fb499a0e5609f921e06671461c93b9429b596a2bad0e5923b5c3fb840b",
       "specificationSha256": "81ae863f87e38c7d74ffb4b137f1f0f796d1e07ae2d7f61908dc747858c160c1",
       "muscleMappingSha256": "3f59e6420af0db4746060b36cf628ab9564c15575894804217f9073cf3f201a5",
       "tool": "built-in image_gen",
-      "prompt": "Use case: scientific-educational. Asset: exercise catalog illustration. Landscape 1536x1024, exactly TWO separate complete exercise phases side by side on warm pale stone studio background, soft shadows, no text/arrows/borders/logos. Same athletic gray MATTE 3D mannequin in both phases, gray shorts/shoes. Every head is a SMALL smooth geometric OVAL EGG ELLIPSOID with uninterrupted outline, NO face, eyes, brows, nose, mouth, lips, ears, hair, cheeks or human skull silhouette. Primary anatomical muscle tissue alone amber translucent cutaway with subtle fiber detail; all secondary tissue, clothing and equipment gray. Exactly two arms/two real hands each figure, no extra limbs or floating parts. Show COMPLETE figures, heads, feet, equipment and weights with generous margins readable at 390px. Exercise ONE-ARM PRONATED DUMBBELL TRICEPS EXTENSION. Side-front three-quarter view, athlete HEAD RIGHT/FEET LEFT in BOTH panels, lying SUPINE flat on complete HORIZONTAL bench supporting back/head/pelvis; bent knees/two shoes planted floor. Exactly ONE dumbbell in working RIGHT hand, PRONATED grip: starting open-palmar side faces FEET/LEFT, hand dorsum toward HEAD/RIGHT; not reversed underhand grip. FREE LEFT hand rests on FRONT BICEPS of the working RIGHT upper arm for support, never holds weight. LEFT phase RIGHT upper arm/elbow point straight VERTICAL above shoulder/chest and forearm fully extended upward in line, full weight overhead. RIGHT phase same vertical upper arm/elbow stationary, forearm folds DOWN at elbow toward head until gripped dumbbell is near front/top of oval head with clearance, NO chest press or upper-arm swing, same pronated forearm rotation. Exactly two continuous shoulder-elbow-hand chains. Only working RIGHT POSTERIOR UPPER ARM TRICEPS tissue amber; front biceps/chest/shoulders/free arm gray. Clear free-hand bicep contact and real dumbbell shaft grip/full end plates in both panels; whole bench/feet/head/weights framed.",
-      "promptSha256": "48bb403464b09b3e4c53038db8f1bf37218ef9cd828be2cf4f31e47376c876cd",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Correct this pronated single arm extension. In right image the dumbbell contacts the face and the hand disappears. Keep both panels but change to a higher 3/4 camera to show the hand. Use modest small dumbbell. In right image stop the bend EARLIER so there is clearly at least a whole hands width of empty cream space between dumbbell and head. The same near upper arm is vertical and orange triceps on its back. Nonlifting hand supports near biceps in both images. Athlete lies on back on flat bench. Lifting palm faces towards the feet (pronated), thumb inward. Natural closed grip wrapping the handle, straight wrist, the two matching round dark dumbbell ends visible in both panels.",
+      "promptSha256": "9aa7cbe08d6d5ef23d08ec692ee703c23fe9448f2f1562dede6322f801989f6e",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -9579,20 +9579,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and primary mapping. v1 shows supine flat bench supporting back/pelvis/head, bent knees/two floor shoes and one real right dumbbell shaft grip. Straight vertical right upper arm stays fixed while forearm changes full extension to deep fold near head; free left hand supports biceps side of working upper arm. Starting dorsal hand view establishes pronated palm-to-feet orientation relative reversed variant. Right posterior triceps alone amber; front biceps/chest/shoulders/free arm gray. Full figures/bench/weights, very narrow complete left shoe margin. Fine forearm/hand projection illustrative. App verification follows.",
+        "notes": "Left a clear gap between the lowered dumbbell and the head and kept the support hand on the upper arm. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "73577343cacfe090e62ff6e3d967df26d80de1d4987f34c5175db5caba7a6c7b",
+            "captureSha256": "39dc4dcc2311f737077d24cc6a8b362b2139be57ddf992596b15d44d7a836168",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "101dc2ff3d0d264a57193976f0383d368ca1d706ad2ee281c42d89e2ed9222c5",
+            "captureSha256": "8aac50cfcfd61d2288d93fb3171ddf45a9d065c8c6629a54429f85141c9e01d4",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -9684,15 +9684,15 @@
     },
     {
       "id": "one-arm-supinated-dumbbell-triceps-extension",
-      "candidateId": "one-arm-supinated-dumbbell-triceps-extension-v2",
+      "candidateId": "one-arm-supinated-dumbbell-triceps-extension-v3",
       "asset": "assets/one-arm-supinated-dumbbell-triceps-extension.webp",
-      "outputSha256": "b4d6b4bbaf6e98248b7537ceb8ee03eec3e3d49e6efc40c20e0779cc44c0c31b",
-      "sourcePngSha256": "15ca34ba368116c03c5b168699e7da5b4688a3d4794723f0341176e51d0341e4",
+      "outputSha256": "0c738d475b0e41daadd572d97419c6278839184197051a8387e9e515a5c1c300",
+      "sourcePngSha256": "efad58b57e4cd266eb17f169f773fbb689113b83bfb846bf3dfdfa831fe9a77b",
       "specificationSha256": "a476ce2763e1c2dd7b05b378e3cb7fe077467d052434e2b7165ce0e8b04999ea",
       "muscleMappingSha256": "3f59e6420af0db4746060b36cf628ab9564c15575894804217f9073cf3f201a5",
       "tool": "built-in image_gen",
-      "prompt": "Use case: precise-object-edit. Edit my OWN SUPINATED triceps extension draft. Change ONLY working RIGHT forearm/HAND rotation in BOTH phases, and necessary dumbbell shaft orientation, to unmistakable UNDERHAND/SUPINATED grip. LEFT starting palm faces HEAD/RIGHT, not feet; show visible OPEN PALMAR heel/thenar pad and crease at base of fingers toward head-side camera, with thumb on opposite side of shaft from existing dorsum-facing fist. Rotate forearm about its long axis 180 degrees, retain real fingers wrapping dumbbell shaft with full loaded disks. RIGHT lowering phase keeps same SUPINATED reverse rotation as elbow folds, show palmar surface/thumb pad and real shaft grip. Do not render hand dorsum knuckles as main visible surface again. Preserve fixed VERTICAL working upper arm/elbow, LEFT fully straight start/RIGHT deeply folded forearm near head, free LEFT palm support FRONT BICEP of right arm with no extra limb, headRIGHT/feetLEFT supine flat bench, two floor shoes. Posterior working TRICEPS alone amber, biceps/delts/chest/free arm gray. Keep all frames/weights/benches/full athletes and blank smooth oval heads NO face or ears.",
-      "promptSha256": "58ba336a8c41319c15462dc854d2641bb3826b0e5f76c3f6429b490c0001a1ff",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Correct this supinated single arm extension. Keep both panels and reversed grip (palm towards face, thumb outward). In right image the weight appears to rest ON the head. Use a small dumbbell and end the bend EARLIER with the wrist higher in the right panel. Need a full hand width of ivory space between dumbbell and head with a straight natural wrist in the lowered pose. Fully visible closed hand gripping handle. The same upper arm stays vertical with triceps highlighted at back. Nonlifting hand supports biceps throughout. Same bench as shown.",
+      "promptSha256": "c8770aeed101401435a4426bf2d55f9e62afcb90ae0b2a10e2ab4f80b0ad2b09",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -9708,20 +9708,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and primary mapping. v2 visibly reverses right forearm/hand grip from dorsum-led v1 to palmar heel/thenar pad toward head-side viewer in straight start, with reverse grip retained in folded finish. Same supine flat bench/full supported body/head/two floor shoes, stationary vertical right upper arm/elbow, free left hand supporting biceps side, one real complete dumbbell near head then overhead. Right posterior triceps alone amber; other tissues gray. Smooth blank heads. Detailed digit/forearm rotation and contact illustrative; distinct from pronated variant. App verification follows.",
+        "notes": "Separated the lowered weight from the head and showed the bent elbow and supporting hand. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "01aa2dfd234d45de3eec52892451680b435191b194d1e5d04ef5502551e0437c",
+            "captureSha256": "9f3317bcdb5b545a719d5e6ac20c0fc1896dc9063d7a03f40bc9c7a457ad6541",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "75a8de73c76dedbd6269a3130cc5d5a99895c9872bea642ddefd8a6d25484804",
+            "captureSha256": "a1a4fc1895d457fcf6eaccd06bbd98a7a1012b4ed3a1b4196fc3da91dfc83950",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -10888,15 +10888,15 @@
     },
     {
       "id": "seated-bent-over-one-arm-dumbbell-triceps-extension",
-      "candidateId": "seated-bent-over-one-arm-dumbbell-triceps-extension-v4",
+      "candidateId": "seated-bent-over-one-arm-dumbbell-triceps-extension-v5",
       "asset": "assets/seated-bent-over-one-arm-dumbbell-triceps-extension.webp",
-      "outputSha256": "9fccf522ae449dd71f804d37079b8b6e56f5ade7f92c98a04e45258b0535bf08",
-      "sourcePngSha256": "91018d87f2728093693ffc68aa5b21393bc91559ba6f748d9592439f1dd17cfe",
+      "outputSha256": "b9b69f26339a7da49a66294ed35b2e52dfdacc430b3c024922d4964c97b28aa5",
+      "sourcePngSha256": "d3a0f871cd8129f2758bbfa92d8349742172ab1a15b4d8e2f327c1c1a58ed4e2",
       "specificationSha256": "57c0ba0c4c8eb6cb70c674e3a78e29f39b5915023f1ef9d49b1bad2b0df81d5e",
       "muscleMappingSha256": "3f59e6420af0db4746060b36cf628ab9564c15575894804217f9073cf3f201a5",
       "tool": "built-in image_gen",
-      "prompt": "Edit FIRST supplied image (seated ONE-ARM kickback) using SECOND image ONLY for warm-stone background and gray matte/charcoal materials and crisp amber muscle FIBER appearance. Keep FIRST image bench/supports/feet/camera and SAME near working hand. Make torso substantially LOWER: FOLD CHEST DOWN CLOSE OVER THIGHS; LOW shoulder position just15–20cm ABOVE knees, shoulder joint ALMOST LEVEL with HIP joint. Whole straight back almost parallel FLOOR, not current diagonal torso. Neck extends/head up but head center must lower to near hip height, look screen LEFT. Change BOTH poses identically. Keep fixed NEAR shoulder-to-elbow upper arm HORIZONTAL at new lowered hip height in both. LEFT elbow bent90 forearm DOWN outside thigh, RIGHT forearm extends BACK horizontal straight behind hip. FAR EMPTY hand still on far knee. Replace blurry amber glow with SMALL anatomically shaped crisp amber longitudinal TRICEPS MUSCLE FIBERS ONLY on NEAR posterior upper arm, no biceps/forearm highlighting. TWO bench posts and TWO floor feet fully visible, body/weights fit ownhalf with margin. Do not borrow standing curl pose/equipment from second image, no text.",
-      "promptSha256": "63e2b1c8fcd7c2f180deb678d98b104ca8e0f7452c9900ec415a5b8f228b0aba",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Faithfully recreate this exact two-panel seated one-arm triceps kickback. In the right panel only, the hand has melted into one disc. The dumbbell in this extended arm should be oriented VERTICALLY, with a round black plate above the hand, a gripped handle and another round black plate below the hand. Fingers around handle with a straight wrist. Preserve all other details, including both feet on floor, free hand supporting on knee, and triceps highlight.",
+      "promptSha256": "f19c1d3fa355af33187b894f75d2ff67dea6611baa49f9cdd07d95945efd1dea",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -10912,20 +10912,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and primary mapping. Chest lowered over thighs so trunk nearly horizontal, seated at end full two-support bench, grounded feet. Same near upper arm fixed horizontal beside ribs; bent elbow/forearm down then forearm extends straight back. Far empty hand on far knee. Crisp primary posterior near triceps fibers amber, secondary gray. Source/depth/limb continuity matched; contact/angles illustrative. App verification follows.",
+        "notes": "Separated the extended fist from the dumbbell plates and showed a continuous working arm. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "5d20dd6666326ab4199a6bd49253ea5987a668b69282f92b6f9de567f67ffadd",
+            "captureSha256": "0795b7236ba4c627ee83e21e53852c063fdecb2b2c321f1be8ae16efff4d7e85",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "cbc1b97ce0c9eb9a42533ad6a0c613d2aca3586bf646f39fce022cc2dc1b6f2e",
+            "captureSha256": "b81c7ad29c89991ffcc8c85bfcd08bec62cd679be71f2ef5a42eac6e001524bf",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },
@@ -10974,15 +10974,15 @@
     },
     {
       "id": "seated-bent-over-two-arm-dumbbell-triceps-extension",
-      "candidateId": "seated-bent-over-two-arm-dumbbell-triceps-extension-v8",
+      "candidateId": "seated-bent-over-two-arm-dumbbell-triceps-extension-v9",
       "asset": "assets/seated-bent-over-two-arm-dumbbell-triceps-extension.webp",
-      "outputSha256": "962ded7f01501da399450898b3316223b123f5f25945451a8bff936c1fd18f18",
-      "sourcePngSha256": "a00c74fdd01177f7ca89402e1f69c6ab2cb6f7feda391070c441380bebb8ab75",
+      "outputSha256": "9adb0fc90b7cc608e77232169904b36e20c939815576843c680a87ebbfc3e985",
+      "sourcePngSha256": "5167284b1ad1443e5d35d4f4ba8f15c79acff194f689e2e323a1dd67c6c1bfa8",
       "specificationSha256": "cb351cfe96cf3afb08e99c59e0304f7adfdde009fac75ab24ed709adf9ebb50f",
       "muscleMappingSha256": "3f59e6420af0db4746060b36cf628ab9564c15575894804217f9073cf3f201a5",
       "tool": "built-in image_gen",
-      "prompt": "Edit BENCH SUPPORTS ONLY in supplied two-panel bilateral seated kickback artwork. Preserve ALL mannequin anatomy/pose/angle, BOTH separate LEFT hands/dumbbells, RIGHT two extended arms/weights, amber posterior triceps, lightwarmstone/gray/charcoal exactly. Current bench clearly has rear support at screen x=650y=625, but FRONT support under seated hips is not visible. ADD a complete gray FRONT vertical bench support post under pad beneath hips, around screen x=450 y=540 to y=790 in LEFT half, with T-shaped FLOOR FOOT visible at x=420..520 y=800, behind and SCREEN RIGHT of mannequin shoes so it is not hidden by calves. Repeat identical front post and foot in RIGHT half at translated x+768. Retain existing rear post/foot unchanged. Bench now clearly supported by TWO posts/T floor feet in BOTH halves, front under seat and rear at tail. Posts attached under same existing pad, no change to pad height/length or athlete/arms. All complete equipment fits ownhalf. No text/arrows.",
-      "promptSha256": "9c3e7999046c42b1a5854ebc6a09695c56283697cfe2f5952418819217683a96",
+      "prompt": "Edit the referenced exercise catalog artwork. Keep the same tasteful matte gray athletic mannequin rendering, warm ivory empty backdrop, dark clothing and equipment, original muted orange anatomical muscle highlight style. Full body and equipment visible within each panel. Landscape 3:2. No text or arrows. Recreate these two seated bent over tricep kickback poses with anatomically clear hand grips. In the extended position the weight plates have fused into his wrists: fix this by showing the two forearms straight out backwards gripping two separate VERTICAL dumbbells with one black plate ABOVE and one BELOW each closed hand. Use slightly elevated 3/4 view so both arms and weights are clearly visible in each phase. Keep both upper arms horizontal and close to torso with orange highlight on triceps only. Feet flat, body bent forward, ONE weight per hand.",
+      "promptSha256": "b41db4b37824cd34e19ca6682bc25edf9dca3238dd4a8cd82ca7636ebffe5987",
       "exportSettings": {
         "width": 768,
         "quality": 90,
@@ -10998,20 +10998,20 @@
         "primaryMuscleLocalization": true,
         "anatomyMapping": true,
         "appVerified": true,
-        "notes": "Native PNG, 768 px WebP and 390 px preview manually inspected against current mechanics and primary mapping. Front-three-quarter view keeps two distinct bent-start hands/dumbbells; torso folded low nearly horizontal, upper arms beside ribs; elbow flexion to both straight arms/weights backward. Far upper-arm tissue partly occluded by trunk/near arm; visible posterior triceps stays local amber. Contact/elbow angles foreshortened/illustrative. Full front/rear supports and floor feet restored without changing hand presentation. No overhead extension. App verification follows.",
+        "notes": "Separated the grips from the weights and showed both arms extending behind the torso. Inspected 768 px WebP and both 390 px exercise detail previews.",
         "browsers": [
           {
             "browser": "chromium",
-            "captureSha256": "1b8978d8612f4f12cc757a58cc02654cc05b23aafc225fdebed5048dc3057ebf",
+            "captureSha256": "a1edc6f5ff4f11ec39a1d1926415b172bea4e28855958ed30555db590bde58fd",
             "inspected": true
           },
           {
             "browser": "mobile-webkit",
-            "captureSha256": "b257ea842e73378d9d561a530fc626f08e3201dd16ea91c9011e747e42405b78",
+            "captureSha256": "cb2a50a35970da851c95092e7f080070090db424a1bd272b93f0a0553765ba5f",
             "inspected": true
           }
         ],
-        "chromiumOffline": "PASS",
+        "chromiumOffline": "NOT VERIFIED",
         "windowsWebKitOffline": "NOT VERIFIED"
       }
     },

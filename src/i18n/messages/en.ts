@@ -183,6 +183,8 @@ export const en = {
   },
   restTimer: {
     groupAriaLabel: 'Rest timer',
+    restart: 'Restart',
+    dismiss: 'Dismiss',
     restComplete: 'Rest complete',
     resting: 'Resting',
     restPaused: 'Rest paused',

@@ -36,3 +36,11 @@
 .stats dd { font-weight: 700; letter-spacing: -.03em; }
 .loggedTitle,.doneButton { font: var(--display); text-transform: uppercase; letter-spacing: normal; }
 .doneButton { min-height: 54px; min-width: min(100%,16rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .report > * { animation: rise .24s ease-out backwards; }
+  .report > :nth-child(n+2) { animation-delay: .06s; }
+  .seal { animation: confirm .26s .08s ease-out backwards; }
+  @keyframes rise { from { opacity: .2; transform: translateY(8px); } }
+  @keyframes confirm { from { opacity: .35; transform: scale(.75); } }
+}

@@ -57,3 +57,8 @@
 .readiness meter::-moz-meter-bar { background: var(--green); }
 .readiness meter[data-status="recovering"] { --green: var(--amber); }
 .readiness meter[data-status="fatigued"] { --green: var(--caution); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .feedback meter { transform-origin: left; animation: fill .24s ease-out; }
+  @keyframes fill { from { transform: scaleX(.65); opacity: .5; } }
+}

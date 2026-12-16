@@ -36,6 +36,18 @@ async function fill(selector, value) {
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value)
   input.dispatchEvent(new Event('input', { bubbles: true }))
 }
+function checkControls(screen) {
+  const controls = [first(load), first(reps), ...all('[data-focus="true"] button:not([id$="-delete"])')]
+  for (const el of controls) {
+    if (!el) throw Error('Missing workout input')
+    const box = el.getBoundingClientRect()
+    const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+    if (box.top < 0 || box.bottom > first('nav').getBoundingClientRect().top + 1 || !el.contains(hit)) {
+      errors.push('Obstructed ' + (el.getAttribute('aria-label') || el.id) + ' on ' + screen + ' at y=' + Math.round(box.bottom))
+    }
+  }
+}
+
 async function shot(screen) {
   document.activeElement?.blur()
   await document.fonts.ready
@@ -43,6 +55,7 @@ async function shot(screen) {
   button('Later')?.click()
   window.scrollTo(0, 0)
   await sleep(650)
+  if (screen === '04-workout' || screen === '06-reloaded') checkControls(screen)
   const width = document.documentElement.clientWidth
   const overflow = document.documentElement.scrollWidth - width
   const tabs = all('nav a').map(el => Math.round(el.getBoundingClientRect().height))
@@ -79,15 +92,41 @@ async function test() {
     await press('+ Add Set')
     await fill(load, '60')
     await fill(reps, '7')
+    document.activeElement?.blur()
+    window.scrollTo(0, 0)
+    await send({ video: 'start' })
+    let frames = 0, previous = 0, maxGapMs = 0, request
+    function measure(time) {
+      if (previous) maxGapMs = Math.max(maxGapMs, time - previous)
+      previous = time
+      frames++
+      request = requestAnimationFrame(measure)
+    }
+    request = requestAnimationFrame(measure)
+    await sleep(900)
     await press('Increase Load (kg)')
+    await sleep(550)
     await press('Increase Reps')
     await waitFor(() => first(load)?.value === '62.5' && first(reps)?.value === '8', 'increments')
     await press('+ Add Set')
+    await sleep(500)
     await waitFor(() => all('input[id$="-load"]').length === 2, 'second set')
     await press('+ Add Set')
     await waitFor(() => all('input[id$="-load"]').length === 3, 'three sets')
+    await sleep(650)
+    await press('Set 2')
+    await sleep(650)
+    await press('Set 1')
+    await sleep(650)
     await press('Mark complete')
     await waitFor(() => first('[aria-label="Rest timer"]'), 'rest timer')
+    await sleep(850)
+    await press('Pause')
+    await sleep(500)
+    await press('Resume')
+    await sleep(950)
+    cancelAnimationFrame(request)
+    await send({ video: 'stop', animation: { frames, maxGapMs: Math.round(maxGapMs) } })
     await shot('04-workout')
     await visit('today')
     await waitFor(() => button('Resume workout'), 'active workout')

@@ -6,3 +6,15 @@
 .controls button:disabled { opacity: .55; }
 @media (max-width: 540px) { .bar { position: static; } }
 .time { font-weight: 740; color: var(--accent); letter-spacing: -.015em; }
+
+@media (max-width: 540px) {
+  .bar { gap: .2rem; padding: .2rem; }
+  .controls { gap: .1rem; }
+  .controls button { padding: .2rem .32rem; font-size: .77rem; }
+  .label { font-size: .69rem; max-width: 6rem; }
+  .time { font-size: 1.18rem; margin: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar { animation: rest .22s ease-out; }
+  @keyframes rest { from { transform: translateY(-6px); opacity: .4; } }
+}

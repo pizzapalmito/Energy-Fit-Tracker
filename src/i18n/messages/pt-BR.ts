@@ -180,6 +180,8 @@ export const ptBR: Messages = {
   },
   restTimer: {
     groupAriaLabel: 'Cronômetro de descanso',
+    restart: 'Reiniciar',
+    dismiss: 'Fechar',
     restComplete: 'Descanso concluído',
     resting: 'Descansando',
     restPaused: 'Descanso pausado',

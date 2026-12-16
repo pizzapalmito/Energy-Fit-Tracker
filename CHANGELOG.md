@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1-beta.7 — 2026-12-16
+
+- Keep load, reps and the log button together on compact phones. Add reduced-motion-aware feedback for set changes, exercise details, readiness and workout summaries.
+- Replace expired rest controls with extension, restart and dismissal.
+- Correct the misplaced arm in Alternating Floor Press and redraw 13 more exercise illustrations after [reviewing the other 373](docs/catalog/muscle-images/review-beta7.md). Keep the same exercise IDs and workout records.
+- Record the synthetic logging sequence on both iOS Simulator profiles.
+
 ## 0.1.1-beta.6 — 2026-12-15
 
 - Apply Velocity across Today, workout logging, exercise browsing, progress, settings, dialogs and summaries in both appearances. Bundle Mona Sans and the interactive plate artwork for offline use.

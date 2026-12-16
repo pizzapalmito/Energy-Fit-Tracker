@@ -86,6 +86,24 @@ describe('useRestTimer', () => {
     expect(persisted).toBeUndefined()
   })
 
+  it('expires after backgrounding and adds time from zero, including paused timers', async () => {
+    const { result } = renderHook(() => useRestTimer(db))
+    await waitFor(() => expect(result.current.loaded).toBe(true))
+    act(() => result.current.start('we-1', 60))
+    advance(90_000)
+    act(() => { document.dispatchEvent(new Event('visibilitychange')) })
+    expect(result.current.running).toBe(false)
+    expect(result.current.remainingSeconds).toBe(0)
+    act(() => result.current.adjust(15))
+    expect(result.current.remainingSeconds).toBe(15)
+    expect(result.current.running).toBe(true)
+    act(() => result.current.pause())
+    act(() => result.current.adjust(-15))
+    act(() => result.current.adjust(15))
+    expect(result.current.running).toBe(true)
+    expect(result.current.totalSeconds).toBe(60)
+  })
+
   it('restores a running timer after remount, recomputed from elapsed real time', async () => {
     const first = renderHook(() => useRestTimer(db))
     await waitFor(() => expect(first.result.current.loaded).toBe(true))

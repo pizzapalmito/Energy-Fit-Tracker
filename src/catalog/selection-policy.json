@@ -37,8 +37,8 @@
     },
     {
       "id": "alternating-floor-press",
-      "candidateId": "alternating-floor-press-v2",
-      "outputSha256": "04475254825c3d83bec93e229fccc0282c8a7c2e7b7b518b78b8a3350606e18f",
+      "candidateId": "alternating-floor-press-v3",
+      "outputSha256": "f5a7f75720810c7f31c47c51977ee184c371df7458adda80b5a664b16b7ac2f6",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -217,8 +217,8 @@
     },
     {
       "id": "bent-arm-dumbbell-pullover",
-      "candidateId": "bent-arm-dumbbell-pullover-v3",
-      "outputSha256": "55c56f36cd31d05acbb07dfe4dae3c6e4ce86b5d8aa4763809d448650178d186",
+      "candidateId": "bent-arm-dumbbell-pullover-v4",
+      "outputSha256": "c23cd99d6f612acd61acabd6ef6764f46e8aae2622b2f17f02bf15ccd8b0150c",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -463,8 +463,8 @@
     },
     {
       "id": "close-grip-ez-bar-press",
-      "candidateId": "close-grip-ez-bar-press-v2",
-      "outputSha256": "3033fcf91f10094f8e1dba5d2ce0c0d8dd0cde614deeee2f2b93e09155e1e438",
+      "candidateId": "close-grip-ez-bar-press-v3",
+      "outputSha256": "e720fc4cbd94d737a164fd3586ee3fd13b6d4c5af04e59f0390b37e8c7e595fc",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -613,8 +613,8 @@
     },
     {
       "id": "dumbbell-lying-pronation",
-      "candidateId": "dumbbell-lying-pronation-v2",
-      "outputSha256": "4535bc139a8cc4947366e5ed1fce96a65df0bbe853ebc3c96e0c54889bf384ab",
+      "candidateId": "dumbbell-lying-pronation-v3",
+      "outputSha256": "edfe50170538f78ed6b5264db7a5a4557b5eeffe59af34ef4bee5b901fe9718f",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -625,8 +625,8 @@
     },
     {
       "id": "dumbbell-lying-supination",
-      "candidateId": "dumbbell-lying-supination-v5",
-      "outputSha256": "f147aed2636d9cfc0e416a62b868919ada095bd9415ed6d5264553e2cba0eece",
+      "candidateId": "dumbbell-lying-supination-v6",
+      "outputSha256": "1c5aa2b59c1677f10d98adb7254a4be67614aad463c1c5c013c987ae85363807",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -919,8 +919,8 @@
     },
     {
       "id": "jm-press",
-      "candidateId": "jm-press-v5",
-      "outputSha256": "5ac3483d231a81ce0b396e6703eff0bffa5159958157549c4eee9b650869ed75",
+      "candidateId": "jm-press-v6",
+      "outputSha256": "29a49fdeaccd4a5a34a3df4d0ff610c0a36b77f9f71ec5ee2214f84dbba3a5d5",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -955,8 +955,8 @@
     },
     {
       "id": "kettlebell-pass-between-the-legs",
-      "candidateId": "kettlebell-pass-between-the-legs-v5",
-      "outputSha256": "72342c79c08bb43592aa8ee96551939005c0085520863cea94232bfb3ba65289",
+      "candidateId": "kettlebell-pass-between-the-legs-v6",
+      "outputSha256": "0222f0b2ae6d96faa723548f351c90d363e2f03c1fdb52e7ce9f06db2a3b1909",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -1099,8 +1099,8 @@
     },
     {
       "id": "lunge-pass-through",
-      "candidateId": "lunge-pass-through-v2",
-      "outputSha256": "7c06dcc17c9ca6b9a325abb482b3ec703312c3ff259764d0c7212c1f2cb55fe1",
+      "candidateId": "lunge-pass-through-v3",
+      "outputSha256": "c105ba9f7691f6109af66a404663ed1b2798ab7cf45598fca0ae3a837b7d7034",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -1159,8 +1159,8 @@
     },
     {
       "id": "lying-one-arm-lateral-raise",
-      "candidateId": "lying-one-arm-lateral-raise-v1",
-      "outputSha256": "15ef5cd4607360a1cbda17cbdb45ebd7c39462e33be35102e819ccc4a334b916",
+      "candidateId": "lying-one-arm-lateral-raise-v2",
+      "outputSha256": "4f6f98db4c74894188be082f7f6ca6bd0882bc56de586fabbd1fb76b61945ecd",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -1255,8 +1255,8 @@
     },
     {
       "id": "one-arm-dumbbell-row",
-      "candidateId": "one-arm-dumbbell-row-v1",
-      "outputSha256": "9be8ce4bfefd80fdd83424a196b8d337014ebe4bd7a5bcd3d6de19ac4f7af916",
+      "candidateId": "one-arm-dumbbell-row-v2",
+      "outputSha256": "429723f575811ff627aadca7f8b5beec88a0a2d4aff73e86714ca7b7eaa45cd2",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -1339,8 +1339,8 @@
     },
     {
       "id": "one-arm-pronated-dumbbell-triceps-extension",
-      "candidateId": "one-arm-pronated-dumbbell-triceps-extension-v1",
-      "outputSha256": "f5605d6ec0c879b5dd1e043e0d6d5c4a1f8f4652323a09e3afb475b022f33df0",
+      "candidateId": "one-arm-pronated-dumbbell-triceps-extension-v2",
+      "outputSha256": "7aa83145fd049ecdd3b9154582f8158c2574dea92ec77f63e1fbb3f99011f364",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -1357,8 +1357,8 @@
     },
     {
       "id": "one-arm-supinated-dumbbell-triceps-extension",
-      "candidateId": "one-arm-supinated-dumbbell-triceps-extension-v2",
-      "outputSha256": "b4d6b4bbaf6e98248b7537ceb8ee03eec3e3d49e6efc40c20e0779cc44c0c31b",
+      "candidateId": "one-arm-supinated-dumbbell-triceps-extension-v3",
+      "outputSha256": "0c738d475b0e41daadd572d97419c6278839184197051a8387e9e515a5c1c300",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -1525,8 +1525,8 @@
     },
     {
       "id": "seated-bent-over-one-arm-dumbbell-triceps-extension",
-      "candidateId": "seated-bent-over-one-arm-dumbbell-triceps-extension-v4",
-      "outputSha256": "9fccf522ae449dd71f804d37079b8b6e56f5ade7f92c98a04e45258b0535bf08",
+      "candidateId": "seated-bent-over-one-arm-dumbbell-triceps-extension-v5",
+      "outputSha256": "b9b69f26339a7da49a66294ed35b2e52dfdacc430b3c024922d4964c97b28aa5",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {
@@ -1537,8 +1537,8 @@
     },
     {
       "id": "seated-bent-over-two-arm-dumbbell-triceps-extension",
-      "candidateId": "seated-bent-over-two-arm-dumbbell-triceps-extension-v8",
-      "outputSha256": "962ded7f01501da399450898b3316223b123f5f25945451a8bff936c1fd18f18",
+      "candidateId": "seated-bent-over-two-arm-dumbbell-triceps-extension-v9",
+      "outputSha256": "9adb0fc90b7cc608e77232169904b36e20c939815576843c680a87ebbfc3e985",
       "cohort": "muscle-rollout-2026-10-02-to-05"
     },
     {

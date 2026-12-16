@@ -10,34 +10,38 @@ function formatClock(totalSeconds: number): string {
 
 export function RestTimerBar({ timer }: { timer: RestTimerControls }) {
   const { t } = useI18n()
-  if (!timer.workoutExerciseId) return null
+  const id = timer.workoutExerciseId
+  if (!id) return null
+  const expired = timer.remainingSeconds === 0
 
   return (
     <div className={styles.bar} role="group" aria-label={t('restTimer.groupAriaLabel')}>
       <div>
-        <div className={styles.label}>{timer.remainingSeconds === 0 ? t('restTimer.restComplete') : timer.running ? t('restTimer.resting') : t('restTimer.restPaused')}</div>
-        <div className={styles.time} aria-live="off">
+        <div className={styles.label} role="status">{expired ? t('restTimer.restComplete') : timer.running ? t('restTimer.resting') : t('restTimer.restPaused')}</div>
+        {!expired && <div className={styles.time} aria-live="off">
           {formatClock(timer.remainingSeconds)}
-        </div>
+        </div>}
       </div>
       <div className={styles.controls}>
-        <button type="button" onClick={() => timer.adjust(-15)} aria-label={t('restTimer.subtract15')}>
+        {!expired && <button type="button" onClick={() => timer.adjust(-15)} aria-label={t('restTimer.subtract15')}>
           {t('restTimer.subtract15Label')}
-        </button>
+        </button>}
         <button type="button" onClick={() => timer.adjust(15)} aria-label={t('restTimer.add15')}>
           {t('restTimer.add15Label')}
         </button>
-        {timer.running ? (
+        {expired ? (
+          <button type="button" onClick={() => timer.start(id, timer.totalSeconds)}>{t('restTimer.restart')}</button>
+        ) : timer.running ? (
           <button type="button" onClick={timer.pause}>
             {t('restTimer.pause')}
           </button>
         ) : (
-          <button type="button" onClick={timer.resume} disabled={timer.remainingSeconds === 0}>
+          <button type="button" onClick={timer.resume}>
             {t('restTimer.resume')}
           </button>
         )}
         <button type="button" onClick={timer.skip}>
-          {t('restTimer.skip')}
+          {expired ? t('restTimer.dismiss') : t('restTimer.skip')}
         </button>
       </div>
     </div>

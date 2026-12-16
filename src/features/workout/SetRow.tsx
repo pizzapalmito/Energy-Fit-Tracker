@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { animate } from 'motion/react'
 import { MorphIcon } from 'morphicons/react'
 import { Plus, Minus, Check } from 'lucide'
 import type { WorkoutSet } from '../../domain/models'
@@ -42,6 +43,7 @@ function NumberField({ increment, id, draftKey, label, value, error, min, max, i
   const { t } = useI18n()
   const [text, setText] = useState(() => readDraft(draftKey) ?? (value === undefined ? '' : String(value)))
   const focused = useRef(false)
+  const input = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (!focused.current && readDraft(draftKey) === undefined) setText(value === undefined ? '' : String(value))
@@ -76,12 +78,16 @@ function NumberField({ increment, id, draftKey, label, value, error, min, max, i
   function stepBy(delta: number) {
     const next = Math.max(min ?? 0, Number(text || 0) + delta)
     change(String(Math.round(next * 100) / 100))
+    if (input.current && window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches) {
+      animate(input.current, { transform: ['translateY(' + (delta > 0 ? 4 : -4) + 'px)', 'translateY(0)'] }, { duration: 0.14, ease: 'easeOut' })
+    }
   }
 
   return (
     <div className={styles.field}>
       <label htmlFor={id}>{label}</label>
       <input
+        ref={input}
         id={id}
         type="number"
         inputMode={inputMode}
@@ -140,6 +146,7 @@ export function SetRow({ focusedSet, total, set, index, unit, previous, onCommit
   const deleteRef = useRef<HTMLButtonElement>(null)
   const optionsRef = useRef<HTMLButtonElement>(null)
   const [deleting, setDeleting] = useState(false)
+  const toggling = useRef(false)
   const pendingWrites = useRef(new Set<Promise<boolean>>())
   const fieldWrites = useRef<Partial<Record<keyof SetFieldInput, { value: number | undefined; promise: Promise<boolean>; settled: boolean }>>>({})
   const pointerStart = useRef<{ x: number; y: number } | undefined>(undefined)
@@ -174,12 +181,16 @@ export function SetRow({ focusedSet, total, set, index, unit, previous, onCommit
   }
 
   async function toggleComplete() {
-    const writesSucceeded = await Promise.all([...pendingWrites.current])
-    if (writesSucceeded.some((succeeded) => !succeeded) || saveError || Object.values(errors).some(Boolean)) return
+    if (toggling.current) return
+    toggling.current = true
     try {
+      const writesSucceeded = await Promise.all([...pendingWrites.current])
+      if (writesSucceeded.includes(false) || saveError || Object.values(errors).some(Boolean)) return
       await onToggleComplete()
     } catch {
       setSaveError(t('setRow.updateError'))
+    } finally {
+      toggling.current = false
     }
   }
 
