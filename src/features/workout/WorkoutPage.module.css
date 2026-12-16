@@ -76,6 +76,12 @@
   .addExerciseButton { font-size: .9rem; }
   .numbers dd { font-size: 1rem; }
 }
+/* Safari can move the viewport under the camera cutout after editing a set. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 54.99rem) and (min-height: 43rem) and (display-mode: browser) {
+    .page[data-session] { padding-top: 1.125rem; }
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .session, .exerciseList > li { animation: arrive .21s ease-out; }
   @keyframes arrive { from { opacity: .45; transform: translateY(6px); } }
