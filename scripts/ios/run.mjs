@@ -16,7 +16,8 @@ const index = await readFile('dist/index.html', 'utf8')
 const driver = await readFile(new URL('safari.js', import.meta.url), 'utf8')
 const report = { version, sha: GITHUB_SHA, device: local ? 'Playwright WebKit' : SIM_LABEL, screens: [] }
 const run = promisify(execFile)
-const sim = (...args) => run('xcrun', ['simctl', ...args], { timeout: 120000 })
+// A cold Simulator can spend more than two minutes launching Safari.
+const sim = (...args) => run('xcrun', ['simctl', ...args], { timeout: args[0] === 'launch' ? 300000 : 120000 })
 let page, browser, finish, timer, recorder
 const movie = join(out, 'workout.mp4')
 
