@@ -1,6 +1,6 @@
 import { CatalogImage } from '../../catalog/CatalogImage'
 import { ImageDevelopmentNotice } from '../../catalog/ImageDevelopmentNotice'
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import type { Exercise } from '../../domain/models'
 import type { Muscle } from '../../data/types'
 import { db as appDb } from '../../data/appDatabase'
@@ -21,13 +21,22 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
   const [selectedExerciseId, setSelectedExerciseId] = useState<string | undefined>()
 
   const searchId = useId()
+  const searchRef = useRef<HTMLInputElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
   const muscleId = useId()
   const equipmentId = useId()
   const difficultyId = useId()
   const movementId = useId()
   const moreFiltersId = useId()
   const [moreFiltersOpen, setMoreFiltersOpen] = useState(false)
-  const secondaryFilterCount = (filters.muscleId !== 'all' ? 1 : 0) + (filters.equipment !== 'all' ? 1 : 0) + (filters.difficulty !== 'all' ? 1 : 0) + (filters.movementPattern !== 'all' ? 1 : 0)
+  const activeFilters = (['muscleId', 'equipment', 'difficulty', 'movementPattern'] as const)
+    .filter(key => filters[key] !== 'all')
+    .map(key => ({
+      key,
+      label: key === 'muscleId' ? muscleLabel(t, filters[key])
+        : key === 'equipment' ? equipmentLabel(t, filters[key])
+          : key === 'difficulty' ? difficultyLabel(t, filters[key]) : movementPatternLabel(t, filters[key]),
+    }))
 
   const exercises = catalog.status === 'ready' ? catalog.exercises : []
   const muscles: Muscle[] = catalog.status === 'ready' ? catalog.muscles : []
@@ -69,6 +78,7 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
               <div className={styles.searchBox}>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
               <input
+                ref={searchRef}
                 id={searchId}
                 type="search"
                 placeholder={t('exercises.searchPlaceholder')}
@@ -102,10 +112,10 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
               </select>
             </div>
 
-            <button type="button" className={styles.moreToggle} aria-expanded={moreFiltersOpen} aria-controls={moreFiltersId} onClick={() => setMoreFiltersOpen((open) => !open)}>
+            <button type="button" ref={toggleRef} className={styles.moreToggle} aria-expanded={moreFiltersOpen} aria-controls={moreFiltersId} onClick={() => setMoreFiltersOpen((open) => !open)}>
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
               <span>{t('exercises.moreFilters')}</span>{' '}
-              {secondaryFilterCount > 0 && <span className={styles.moreCount}>{secondaryFilterCount}</span>}
+              {activeFilters.length > 0 && <span className={styles.moreCount}>{activeFilters.length}</span>}
             </button>
 
             <div id={moreFiltersId} className={styles.moreFilters} data-open={moreFiltersOpen}>
@@ -132,19 +142,34 @@ export function ExercisesPage({ db = appDb }: { db?: RepwiseDatabase }) {
               </div>
             </div>
 
+          </div>
+
+          {!moreFiltersOpen && activeFilters.length > 0 && (
+            <div className={styles.filters}>
+              {activeFilters.map(({ key, label }) => (
+                <button type="button" key={key} aria-label={t('exercises.removeFilter', { label })}
+                  onClick={() => { update(key, 'all'); toggleRef.current?.focus({ preventScroll: true }) }}>
+                  {label}<span aria-hidden="true">×</span>
+                </button>
+              ))}
+            </div>
+          )}
+          <div className={styles.artNotice}><ImageDevelopmentNotice /></div>
+          <div className={styles.resultsBar}>
+            <p role="status" aria-live="polite" className={styles.resultCount}>
+              {t('exercises.resultCount', { shown: results.length, total: exercises.length })}
+            </p>
             {hasActiveFilters(filters) && (
-              <button type="button" className={styles.clearButton} onClick={() => setFilters(DEFAULT_FILTERS)}>
+              <button type="button" className={styles.clearButton} onClick={() => {
+                setFilters(DEFAULT_FILTERS)
+                searchRef.current?.focus()
+              }}>
                 {t('exercises.clearFilters')}
               </button>
             )}
-          </div>
-
-          <div className={styles.artNotice}><ImageDevelopmentNotice /></div>
-          <div className={styles.resultsBar}>
-          <p role="status" aria-live="polite" className={styles.resultCount}>
-            {t('exercises.resultCount', { shown: results.length, total: exercises.length })}
-          </p>
-          <button type="button" className={styles.clearButton} aria-pressed={descending} onClick={() => setDescending((value) => !value)}>{descending ? 'Z–A ↓' : 'A–Z ↑'}</button>
+            <button type="button" className={styles.sortButton} aria-pressed={descending} onClick={() => setDescending((value) => !value)}>
+              {descending ? 'Z–A ↓' : 'A–Z ↑'}
+            </button>
           </div>
 
           {results.length === 0 ? (

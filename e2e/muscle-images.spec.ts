@@ -54,6 +54,7 @@ test(`shows the ${target.exercises.length} approved composites without cropping 
     await page.getByLabel('Search', { exact: true }).fill(exercise.name)
     await page.getByRole('button').filter({ has: page.getByText(exercise.name, { exact: true }) }).click()
     const dialog = page.getByRole('dialog', { name: exercise.name, exact: true })
+    await dialog.getByRole('button', { name: 'Illustration', exact: true }).click()
     await expect(dialog.getByText('Images under development. Use with caution.', { exact: true })).toBeVisible()
     const image = dialog.getByRole('img', { name: exercise.name, exact: true })
     await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth === 768)).toBe(true)
@@ -131,7 +132,9 @@ if (selected.some((entry) => entry.id === 'kettlebell-halo-with-overhead-extensi
     const name = catalog.exercises.find((entry) => entry.id === 'kettlebell-halo-with-overhead-extension')!.name
     await page.getByLabel('Search', { exact: true }).fill(name)
     await page.getByRole('button').filter({ has: page.getByText(name, { exact: true }) }).click()
-    const image = page.getByRole('dialog', { name, exact: true }).getByRole('img', { name, exact: true })
+    const dialog = page.getByRole('dialog', { name, exact: true })
+    await dialog.getByRole('button', { name: 'Illustration', exact: true }).click()
+    const image = dialog.getByRole('img', { name, exact: true })
     await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth === 768)).toBe(true)
   })
 }

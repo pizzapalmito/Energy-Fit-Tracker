@@ -35,6 +35,9 @@
   --font-mono: var(--font-sans);
   --display: 780 condensed 1.375rem/1.08 var(--font-display);
   --button: 760 condensed 1.28rem/1.15 var(--font-display);
+  --ease-out: cubic-bezier(.2, .78, .22, 1);
+  --enter: eft-enter 240ms var(--ease-out) backwards;
+  --fade: eft-fade 160ms ease-out backwards;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }

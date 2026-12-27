@@ -1,0 +1,63 @@
+.map {
+  --fiber-light: #c6fff5;
+  --tissue: #c0e2ee;
+  --bone: #c1f4ff;
+}
+
+.map .light { stop-color: color-mix(in srgb, var(--muscle-color) 87%, #dcfffb); }
+.map .mid { stop-color: color-mix(in srgb, var(--muscle-color) 67%, #033349); }
+.map .edge { stop-color: color-mix(in srgb, var(--muscle-color) 27%, #041928); }
+.map .bodyLight { stop-color: #76919d; }
+.map .bodyMid { stop-color: #364c5c; }
+.map .bodyDark { stop-color: #142533; }
+
+.fibers, .details, .skeleton {
+  pointer-events: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.fibers {
+  fill: none;
+  stroke: var(--fiber-light);
+  stroke-width: .32;
+  opacity: .28;
+}
+
+.fiberShadow { stroke: #041925; stroke-width: .4; }
+
+.details {
+  fill: none;
+  stroke: var(--tissue);
+  stroke-width: .41;
+  opacity: .49;
+}
+
+.plane { fill: #d7fdff; fill-opacity: .14; stroke: none; }
+.shade { fill: #041521; fill-opacity: .67; stroke: none; }
+
+.skeleton {
+  fill: var(--bone);
+  fill-opacity: .3;
+  stroke: #d3f9ff;
+  stroke-width: .49;
+  stroke-opacity: .82;
+  opacity: .61;
+}
+
+.skull { fill-opacity: .1; }
+
+.ribs, .digits {
+  stroke: var(--bone);
+  stroke-width: 1.1;
+  opacity: .68;
+  fill: none;
+}
+
+.digits { stroke-width: .79; opacity: .85; }
+
+.map[data-filtered="true"] .skeleton { opacity: .34; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton { animation: var(--fade); }
+}

@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.1.1-beta.11 — 2026-12-27
+
+- Explore all 374 selectable catalog exercises in 3D. Rotate the demonstration, change anatomy, toggle X-ray, and see primary and secondary muscles.
+- Pause, scrub, replay or slow a repetition to half speed. Reduced motion starts paused. The original illustrations remain available offline and when 3D is unavailable.
+
+
+## 0.1.1-beta.10 — 2026-12-27
+
+- Inspect muscle fibers, tendons and skeletal landmarks on the updated male and female figures. Switch the X-ray overlay on or off in 2D and 3D.
+- Select a muscle in 3D and use the magnifier to zoom in and rotate the close-up. Return to the full figure without losing the selection.
+
+## 0.1.1-beta.9 — 2026-12-27
+
+- Choose a complete male or female anatomy in Progress. Keep the selected muscle when switching between the 2D map and the interactive 3D figure.
+- Rotate the model by dragging, using the arrow keys or choosing Front or Back. Rendering pauses when idle and the 2D map remains available if WebGL 2 fails.
+- Select a muscle to see recent training from up to three completed sessions alongside its recovery estimate.
+
+## 0.1.1-beta.8 — 2026-12-27
+
+- Select a recorded day on Today to see every session from that day. Weekly totals include minutes and follow the local calendar used when logging workouts.
+- See which sets are complete, how much rest remains and which exercise to resume. Failed edits stay visible and failed completions can be retried.
+- Expand workout history in Progress and review volume and records in the selected weight unit. Select a highlighted muscle again to return to the full map.
+- Remove an individual exercise filter while keeping the search text and other filters.
+- Add motion to navigation, the interactive weight plates, settings, dialogs, training plans, readiness and summaries. Respect the system's reduced motion preference.
+
 ## 0.1.1-beta.7 — 2026-12-16
 
 - Keep load, reps and the log button together on compact phones. Add reduced-motion-aware feedback for set changes, exercise details, readiness and workout summaries.

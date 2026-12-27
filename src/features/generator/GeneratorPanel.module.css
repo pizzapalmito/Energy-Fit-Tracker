@@ -54,3 +54,15 @@
 .panel { background: transparent; border: 0; padding: 1.35rem 0; border-block: 1px solid var(--rule); border-radius: 0; }
 .heading h2,.resultHeader h3 { font: var(--display); text-transform: uppercase; letter-spacing: normal; }
 .panel .resultHeader button,.controls button[type="submit"] { font: var(--button); text-transform: uppercase; }
+
+.readiness[open] > div, .customTargets, .resultHeader { animation: var(--enter); }
+.result li:nth-child(-n+8) { animation: var(--enter); animation-delay: 45ms; }
+.result li:nth-child(n+3) { animation-delay: 90ms; }
+.result li:nth-child(n+5) { animation-delay: 135ms; }
+.result li:nth-child(n+7) { animation-delay: 180ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .controls button svg { transition: translate .18s var(--ease-out); }
+  .controls button:is(:hover, :focus-visible):enabled svg { translate: 3px 0; }
+  .readiness summary::before { transition: transform .22s var(--ease-out); }
+  .readiness[open] summary::before { transform: rotate(180deg); }
+}

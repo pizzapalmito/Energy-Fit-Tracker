@@ -1,5 +1,33 @@
 import { expect, test } from '@playwright/test'
 
+test('keeps mobile filtering usable with full and reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('./#/exercises')
+  const search = page.getByRole('searchbox', { name: 'Search' })
+  const toggle = page.getByRole('button', { name: /^More filters/ })
+  await expect(page.getByText('374 of 374 exercises')).toBeVisible({ timeout: 30_000 })
+  await search.fill('press')
+  await toggle.click()
+  const difficulty = page.getByLabel('Difficulty', { exact: true })
+  await expect(difficulty).toBeVisible()
+  const panel = page.locator('[data-open=true]').filter({ has: difficulty })
+  await expect(panel).not.toHaveCSS('animation-name', 'none')
+  await difficulty.selectOption('beginner')
+  await toggle.click()
+  await expect(difficulty).toBeHidden()
+  await page.getByRole('button', { name: 'Remove Beginner filter' }).click()
+  await expect(search).toHaveValue('press')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await toggle.click()
+  await expect(panel).toHaveCSS('animation-name', 'none')
+  await expect(difficulty).toHaveValue('all')
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(search).toBeFocused()
+  await expect(page.getByText('374 of 374 exercises')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
 test('keeps the next set accessible after expiry on a compact phone', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 549 })
   await page.emulateMedia({ reducedMotion: 'reduce' })

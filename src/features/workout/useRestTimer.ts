@@ -8,6 +8,7 @@ import {
   computeRemainingSeconds,
   pauseRestTimer,
   parseRestTimerState,
+  remainingRestFraction,
   resumeRestTimer,
   serializeRestTimerState,
   startRestTimer,
@@ -20,6 +21,7 @@ export interface RestTimerControls {
   workoutExerciseId: EntityId | undefined
   totalSeconds: number
   remainingSeconds: number
+  remainingFraction: number
   start: (workoutExerciseId: EntityId, totalSeconds: number) => void
   pause: () => void
   resume: () => void
@@ -65,7 +67,8 @@ export function useRestTimer(db: RepwiseDatabase): RestTimerControls {
     return () => document.removeEventListener('visibilitychange', recompute)
   }, [])
 
-  const remainingSeconds = state ? computeRemainingSeconds(state, Date.now()) : 0
+  const now = Date.now()
+  const remainingSeconds = state ? computeRemainingSeconds(state, now) : 0
   const running = Boolean(state?.running && remainingSeconds > 0)
   useEffect(() => {
     if (!running) return
@@ -106,6 +109,7 @@ export function useRestTimer(db: RepwiseDatabase): RestTimerControls {
     workoutExerciseId: state?.workoutExerciseId,
     totalSeconds: state?.totalSeconds ?? 0,
     remainingSeconds,
+    remainingFraction: state ? remainingRestFraction(state, now) : 0,
     start,
     pause,
     resume,

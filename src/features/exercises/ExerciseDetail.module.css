@@ -5,6 +5,7 @@
 .closeButton { display:grid; flex:none; place-items:center; width:44px; height:44px; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--text); font-size:1.45rem; cursor:pointer; }
 .detailGrid { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); align-items:start; gap:1.5rem; padding:1.35rem; }
 .media { margin:0; min-width:0; }
+@media (min-width:651px) and (min-height:820px) { .detailGrid > :first-child { position: sticky; top: 6.25rem; } }
 .media img, .mediaFallback { display:block; width:100%; aspect-ratio:1; object-fit:contain; border-radius:8px; background:#eeefed; }
 .mediaFallback { display:grid; place-items:center; color:#384138; }
 .imageNotice { margin-top:.55rem; font-size:.8rem; color:var(--muted); line-height:1.45; }

@@ -34,6 +34,32 @@ describe('useRestTimer', () => {
     await waitFor(() => expect(result.current.loaded).toBe(true))
     expect(result.current.workoutExerciseId).toBeUndefined()
     expect(result.current.running).toBe(false)
+    expect(result.current.remainingFraction).toBe(0)
+  })
+
+  it('tracks fractional progress during a tick, an extension, pause, and expiration', async () => {
+    const { result } = renderHook(() => useRestTimer(db))
+    await waitFor(() => expect(result.current.loaded).toBe(true))
+
+    act(() => result.current.start('we-1', 60))
+    act(() => result.current.adjust(15))
+    expect(result.current.remainingFraction).toBe(1)
+    advance(25_250)
+    act(() => { document.dispatchEvent(new Event('visibilitychange')) })
+    expect(result.current.remainingSeconds).toBe(50)
+    expect(result.current.remainingFraction).toBeCloseTo(49.75 / 60)
+
+    act(() => result.current.pause())
+    const paused = result.current.remainingFraction
+    expect(paused).toBeCloseTo(50 / 60)
+    advance(20_000)
+    act(() => { document.dispatchEvent(new Event('visibilitychange')) })
+    expect(result.current.remainingFraction).toBe(paused)
+    act(() => result.current.resume())
+    expect(result.current.remainingFraction).toBe(paused)
+    advance(50_000)
+    act(() => { document.dispatchEvent(new Event('visibilitychange')) })
+    expect(result.current.remainingFraction).toBe(0)
   })
 
   it('start/pause/resume/+15/-15/skip all work and persist immediately', async () => {
@@ -117,6 +143,7 @@ describe('useRestTimer', () => {
     expect(second.result.current.running).toBe(true)
     expect(second.result.current.workoutExerciseId).toBe('we-1')
     expect(second.result.current.remainingSeconds).toBe(70)
+    expect(second.result.current.remainingFraction).toBeCloseTo(70 / 120)
   })
 
   it('recomputes remaining time on tab visibility change rather than trusting a stale value', async () => {

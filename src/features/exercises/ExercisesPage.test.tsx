@@ -108,7 +108,10 @@ describe('ExercisesPage', () => {
 
   it('exposes lower-priority filters through a labelled disclosure that reports active filters', async () => {
     await new DexieMuscleRepository(db).bulkUpsert(musclesFixture)
-    await new DexieExerciseRepository(db).bulkUpsert([exercise(), exercise({ id: 'push-up', name: 'Push-Up', difficulty: 'beginner' })])
+    await new DexieExerciseRepository(db).bulkUpsert([
+      exercise(),
+      exercise({ id: 'push-up', name: 'Push-Up', difficulty: 'beginner', instructions: ['Start in a plank.'] }),
+    ])
     const user = userEvent.setup()
     render(<ExercisesPage db={db} />)
     await screen.findByText('Bench Press')
@@ -117,7 +120,16 @@ describe('ExercisesPage', () => {
     await user.click(toggle)
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
     await user.selectOptions(screen.getByLabelText('Difficulty'), 'beginner')
-    expect(screen.getByRole('button', { name: 'More filters 1' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'More filters 1' }))
+    await user.type(screen.getByLabelText('Search'), 'Bench')
+    expect(screen.getByText('0 of 2 exercises')).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Remove Beginner filter' }))
+    expect(toggle).toHaveFocus()
+    expect(screen.getByLabelText('Search')).toHaveValue('Bench')
+    expect(screen.getByText('1 of 2 exercises')).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Clear filters' }))
+    expect(screen.getByLabelText('Search')).toHaveFocus()
+    expect(screen.getByText('2 of 2 exercises')).toBeVisible()
   })
 
   it('opens an exercise detail view with instructions and one image', async () => {

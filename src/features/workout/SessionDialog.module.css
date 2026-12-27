@@ -5,3 +5,14 @@
 .close { flex: none; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 50%; background: var(--surface-raised); color: var(--text); font: 450 1.4rem/1 var(--font-sans); cursor: pointer; }
 @media (min-width: 640px) { .backdrop { align-items: center; padding: 1.25rem; } .panel { max-height: min(48rem, 88dvh); border-radius: 14px; padding-bottom: 1.5rem; } }
 .title { font: var(--display); text-transform: uppercase; letter-spacing: normal; }
+
+.backdrop { animation: var(--fade); }
+.panel { box-shadow: 0 1rem 4rem #0004; }
+@media (prefers-reduced-motion: no-preference) {
+  .panel { animation: sheet .27s var(--ease-out); }
+  @keyframes sheet { from { translate: 0 min(10%, 3rem); } }
+}
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .panel { animation: dialog .22s var(--ease-out); }
+  @keyframes dialog { from { scale: .965; translate: 0 6px; } }
+}

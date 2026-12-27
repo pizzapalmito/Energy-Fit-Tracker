@@ -1,20 +1,37 @@
-.bar { position: sticky; z-index: 3; top: var(--session-sticky-top, .5rem); display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; padding: .65rem .85rem; background: var(--surface-raised); border: 1px solid var(--rule); border-inline-start: 3px solid var(--amber); border-radius: 8px; }
-.time { margin-top: .15rem; color: var(--text); font: 550 1.55rem/1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.05em; }
+.bar {
+  --timer-color: var(--accent);
+  position: sticky; z-index: 3; top: var(--session-sticky-top, .5rem);
+  display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem;
+  padding: .65rem .85rem; background: var(--surface-raised); border: 1px solid var(--rule); border-radius: 8px;
+}
+.bar[data-state=paused] { --timer-color: var(--muted); }
+.bar[data-state=complete] { --timer-color: var(--success); background: color-mix(in srgb, var(--success) 8%, var(--surface)); }
+.bar[data-state=complete] .label { color: var(--success); font-weight: 750; }
+.readout { display: flex; align-items: center; gap: .65rem; flex: 1 1 4.5rem; container-type: inline-size; }
+.symbol { display: grid; place-items: center; color: var(--timer-color); }
+.time { margin-top: .15rem; color: var(--timer-color); font: 740 1.55rem/1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.015em; }
 .label { color: var(--muted); font-size: .75rem; font-weight: 650; }
+.track { position: absolute; inset: auto .45rem -1px; height: 3px; background: color-mix(in srgb, var(--line) 40%, var(--surface-raised)); border-radius: 2px; overflow: hidden; }
+.fill { display: block; height: 100%; transform-origin: left; background: var(--timer-color); }
+.bar[data-state=complete] .track { background: var(--success); }
 .controls { display: flex; flex-wrap: wrap; gap: .2rem; margin-inline-start: auto; }
 .controls button { min-width: 44px; min-height: 44px; padding: .4rem .52rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--text); font: 600 .8rem/1.15 var(--font-sans); }
-.controls button:disabled { opacity: .55; }
-@media (max-width: 540px) { .bar { position: static; } }
-.time { font-weight: 740; color: var(--accent); letter-spacing: -.015em; }
 
+/* Keep all adjustments on one line when a translation needs more space. */
+@container (max-width: 8rem) {
+  .symbol { display: none; }
+}
 @media (max-width: 540px) {
-  .bar { gap: .2rem; padding: .2rem; }
+  .bar { position: relative; top: auto; gap: .2rem; padding: .2rem .2rem .2rem .55rem; }
+  .readout { gap: .45rem; }
   .controls { gap: .1rem; }
   .controls button { padding: .2rem .32rem; font-size: .77rem; }
-  .label { font-size: .69rem; max-width: 6rem; }
+  .label { font-size: .69rem; overflow-wrap: anywhere; }
   .time { font-size: 1.18rem; margin: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bar { animation: rest .22s ease-out; }
+  .bar { animation: rest .22s var(--ease-out); transition: background-color .2s ease-out; }
+  .bar[data-state=running] .fill { transition: transform .25s linear; }
+  .bar[data-state=complete] .label { animation: var(--enter); }
   @keyframes rest { from { transform: translateY(-6px); opacity: .4; } }
 }

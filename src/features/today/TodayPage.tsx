@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ScreenTitle } from '../../app/shell/ScreenTitle'
 import { isBundledProgramSelectable } from '../../catalog/selectionPolicy'
@@ -10,6 +10,7 @@ import type { WorkoutTemplate } from '../../data/types'
 import { useI18n } from '../../i18n/I18nContext'
 import { formatProgramFocus, formatProgramTemplateName } from '../../i18n/builtInProgramPresentation'
 import { GeneratorPanel } from '../generator/GeneratorPanel'
+import { workoutDurationMinutes } from '../progress/progressMetrics'
 import { startWorkout, startWorkoutTemplate } from '../workout/workoutActions'
 import { BUILT_IN_PROGRAM } from './builtInProgram'
 import { journalCopy } from './journalCopy'
@@ -40,6 +41,14 @@ function Arrow() {
 
 function Activity({ data }: { data: TodayData }) {
   const { t, locale, formatDate, formatNumber } = useI18n()
+  const [selectedDate, setSelectedDate] = useState<string>()
+  const sessions = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (selectedDate) sessions.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [selectedDate])
+  const selected = data.weekWorkouts.filter(workout => workout.date === selectedDate)
+  const workouts = selected.length ? selected : data.lastCompletedWorkout ? [data.lastCompletedWorkout] : []
+  const minutes = data.weekWorkouts.reduce((total, workout) => total + workoutDurationMinutes(workout), 0)
   return (
     <section className={styles.week} aria-labelledby="week-heading">
       <div className={styles.weekHeading}>
@@ -50,38 +59,54 @@ function Activity({ data }: { data: TodayData }) {
       </div>
       <dl className={styles.metrics}>
         <div>
-          <dt>{t(data.weekCompletedWorkoutCount === 1 ? 'today.singleWorkout' : 'progress.workoutsMetric')}</dt>
-          <dd>{formatNumber(data.weekCompletedWorkoutCount)}</dd>
+          <dt>{t(data.weekWorkouts.length === 1 ? 'today.singleWorkout' : 'progress.workoutsMetric')}</dt>
+          <dd>{formatNumber(data.weekWorkouts.length)}</dd>
         </div>
         <div>
           <dt>{t(data.weekCompletedWorkingSetCount === 1 ? 'today.singleWorkingSet' : 'progress.workingSetsMetric')}</dt>
           <dd>{formatNumber(data.weekCompletedWorkingSetCount)}</dd>
         </div>
+        <div>
+          <dt>{t('generator.minutesLabel')}</dt>
+          <dd>{Number.isFinite(minutes) ? formatNumber(minutes) : '—'}</dd>
+        </div>
       </dl>
       <ol className={styles.days}>
-        {data.days.map(({ date, completed }) => (
-          <li key={date} data-today={date === data.today} data-completed={completed}>
-            <time
-              dateTime={date}
-              aria-current={date === data.today ? 'date' : undefined}
-              aria-label={`${formatDate(date, { weekday: 'long', month: 'short', day: 'numeric' })}${completed ? `, ${journalCopy[locale].completed}` : ''}`}
-            >
+        {data.days.map(({ date, completed }) => {
+          const label = formatDate(date, { weekday: 'long', month: 'short', day: 'numeric' })
+          const day = (
+            <time dateTime={date} aria-current={date === data.today ? 'date' : undefined} aria-label={completed ? undefined : label}>
               <span aria-hidden="true">{formatDate(date, { weekday: 'narrow' })}</span>
               <b aria-hidden="true">{formatDate(date, { day: 'numeric' })}</b>
             </time>
-          </li>
-        ))}
+          )
+          return (
+            <li key={date} data-today={date === data.today}>
+              {completed ? (
+                <button
+                  type="button"
+                  aria-label={`${label}, ${journalCopy[locale].completed}`}
+                  aria-pressed={date === selectedDate}
+                  aria-controls="day-sessions"
+                  onClick={() => setSelectedDate(date === selectedDate ? undefined : date)}
+                >
+                  {day}
+                </button>
+              ) : day}
+            </li>
+          )
+        })}
       </ol>
-      <div className={styles.latest}>
-        <span>{t('today.lastWorkout')}</span>
-        {data.lastCompletedWorkout ? (
-          <Link to={`/workout/summary/${data.lastCompletedWorkout.id}`}>
-            <strong>{data.lastCompletedWorkout.name}</strong>
-            <small>{formatDate(data.lastCompletedWorkout.date)}</small>
+      <div id="day-sessions" ref={sessions} aria-live="polite" className={styles.latest}>
+        <span>{selected.length && selectedDate ? formatDate(selectedDate) : t('today.lastWorkout')}</span>
+        {workouts.map(workout => (
+          <Link key={workout.id} to={`/workout/summary/${workout.id}`}>
+            <strong>{workout.name}</strong>
+            <small>{selected.length ? formatDate(workout.startTime, { timeStyle: 'short' }) : formatDate(workout.date)}</small>
+            <Arrow />
           </Link>
-        ) : (
-          <p>{t('today.noCompletedWorkouts')}</p>
-        )}
+        ))}
+        {!workouts.length && <p>{t('today.noCompletedWorkouts')}</p>}
       </div>
     </section>
   )
@@ -142,7 +167,7 @@ function Program({ starting, onStart }: { starting?: string; onStart: (template:
             </article>
           ))}
         </div>
-        <div className={styles.programDetail}>
+        <div className={styles.programDetail} key={selected.id}>
           <p className={styles.kicker}>
             {t('today.contextSelected')} · {t('today.dayLabel', { letter: String.fromCharCode(65 + day) })}
           </p>
@@ -196,6 +221,9 @@ export function TodayPage({ db = appDb }: { db?: RepwiseDatabase }) {
   }
 
   const active = data.status === 'ready' ? data.value.activeWorkout : undefined
+  const session = data.status === 'ready' ? data.value.session : []
+  const totalSets = session.reduce((n, entry) => n + entry.sets, 0)
+  const completedSets = session.reduce((n, entry) => n + entry.completed, 0)
   const title = active?.name ?? copy.manualTitle
   const longest = Math.max(...title.split(/\s+/).map((word) => word.length))
   const titleSize = longest > 8 || title.length > 18 ? 'small' : longest > 6 ? 'medium' : 'large'
@@ -229,18 +257,19 @@ export function TodayPage({ db = appDb }: { db?: RepwiseDatabase }) {
                     {title}
                   </h2>
                 </div>
-                {active && data.value.session.length ? (
+                {active && session.length ? (
                   <div className={styles.sessionStats}>
                     <span>
-                      <b>{data.value.session.length}</b> {t(data.value.session.length === 1 ? 'today.singleExercise' : 'today.exerciseCountLabel')}
+                      <b>{session.length}</b> {t(session.length === 1 ? 'today.singleExercise' : 'today.exerciseCountLabel')}
                     </span>
                     <span>
-                      <b>
-                        {data.value.session.reduce((n, e) => n + e.completed, 0)} /{' '}
-                        {data.value.session.reduce((n, e) => n + e.sets, 0)}
-                      </b>{' '}
-                      {t('workoutSummary.setsLabel')}
+                      <b>{totalSets ? `${completedSets} / ${totalSets}` : 0}</b> {t('workoutSummary.setsLabel')}
                     </span>
+                    {totalSets > 0 && (
+                      <div className={styles.track} aria-hidden="true">
+                        <div style={{ transform: `scaleX(${completedSets / totalSets})` }} />
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <p className={styles.coverDescription}>{active ? copy.resumeDescription : copy.manualDescription}</p>
@@ -273,11 +302,11 @@ export function TodayPage({ db = appDb }: { db?: RepwiseDatabase }) {
                 </div>
               </div>
             </section>
-            {active && data.value.session.length > 0 && (
+            {active && session.length > 0 && (
               <section className={styles.queue}>
                 <h2>{t('today.exerciseCountLabel')}</h2>
-                {data.value.session.map((item) => (
-                  <Link key={item.id} to="/workout" state={{ exerciseId: item.id }}>
+                {session.map((item) => (
+                  <Link key={item.id} to="/workout" state={{ exerciseId: item.id }} data-done={item.sets > 0 && item.completed === item.sets}>
                     <CatalogImage relativePath={item.image} alt="" />
                     <strong>{item.name}</strong>
                     <span>
