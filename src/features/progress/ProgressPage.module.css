@@ -85,6 +85,10 @@ article.historyRow,.historyRow summary { padding:.7rem .25rem; }
   font-size: .86rem;
   font-weight: 600;
 }
+@media (max-width: 24rem) {
+  .readiness > h2, .readiness > select { grid-column: 1 / -1; }
+  .readiness > select { width: 100%; margin-top: .6rem; }
+}
 .metrics strong { font-size: 1.6rem; font-weight: 735; }
 .metricLead strong { font-size: clamp(2rem,4vw,3.1rem); color: var(--accent); }
 .readinessSummary strong { font-weight: 750; }

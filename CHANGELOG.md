@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1-beta.12 — 2026-12-27
+
+- New Home Screen shortcuts use the gold Velocity E. The Safari touch icon, browser tab and installable app now share the same artwork.
+- On narrow phones, the Progress muscle picker sits below its heading so longer translations fit.
+
 ## 0.1.1-beta.11 — 2026-12-27
 
 - Explore all 374 selectable catalog exercises in 3D. Rotate the demonstration, change anatomy, toggle X-ray, and see primary and secondary muscles.
