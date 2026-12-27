@@ -1,17 +1,15 @@
 import sharp from 'sharp'
 import { resolve } from 'node:path'
 
-const source = resolve('assets/branding/eft-logo-source.png')
+const source = resolve('assets/branding/velocity-e.png')
 
-for (const size of [180, 192, 512]) {
-  await sharp(source).resize(size, size).png().toFile(resolve(`public/icons/icon-${size}.png`))
+for (const size of [32, 180, 192, 512]) {
+  await sharp(source).resize(size, size).png().toFile(resolve(`public/icons/velocity-${size}.png`))
 }
 
-await sharp(source).resize(32, 32).png().toFile(resolve('public/icons/favicon-32.png'))
-
-await sharp({ create: { width: 512, height: 512, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 1 } } })
-  .composite([{ input: await sharp(source).resize(384, 384, { fit: 'contain' }).png().toBuffer(), left: 64, top: 64 }])
+// Keep the lightning tips inside the 80% safe circle of a maskable icon.
+await sharp(source)
+  .resize(480, 480)
+  .extend({ top: 16, bottom: 16, left: 16, right: 16, extendWith: 'copy' })
   .png()
-  .toFile(resolve('public/icons/icon-maskable-512.png'))
-
-console.log('Generated Energy Fit Tracker icons: favicon-32, icon-180, icon-192, icon-512, icon-maskable-512')
+  .toFile(resolve('public/icons/velocity-maskable-512.png'))

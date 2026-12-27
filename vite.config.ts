@@ -11,7 +11,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['icons/*.{svg,png}'],
+      includeAssets: ['icons/*.svg', 'icons/velocity-*.png'],
       manifest: {
         name: 'Energy Fit Tracker',
         short_name: 'Energy Fit',
@@ -22,14 +22,16 @@ export default defineConfig({
         background_color: '#100f0f',
         theme_color: '#100f0f',
         icons: [
-          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          { src: 'icons/velocity-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/velocity-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icons/velocity-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },
       workbox: {
         navigateFallback: 'index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,webp,json,ttf,woff2,txt}'],
+        // Leave the old crest URLs available to older builds without caching them in new installs.
+        globIgnores: ['icons/icon-*.png', 'icons/favicon-32.png'],
         maximumFileSizeToCacheInBytes: MAX_ASSET_BYTES,
         cleanupOutdatedCaches: true
       }
