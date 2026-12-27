@@ -129,7 +129,7 @@ try {
   }
   const outcome = await result
   Object.assign(report, outcome)
-  if (!outcome.done || outcome.error || report.screens.length !== 9 || (!local && !report.video)) {
+  if (!outcome.done || outcome.error || report.screens.length !== 10 || (!local && !report.video)) {
     await capture('failure')
     throw Error(outcome.error || 'Missing screenshots')
   }
