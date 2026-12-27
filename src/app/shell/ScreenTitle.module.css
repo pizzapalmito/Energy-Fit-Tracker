@@ -5,4 +5,5 @@
   letter-spacing: .005em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
+  animation: var(--enter);
 }

@@ -4,7 +4,13 @@ Energy Fit Tracker is a private, offline-first workout tracker built as an insta
 
 ## Preview Velocity
 
-Velocity builds on beta.6. This folder supports a local preview of `0.1.1-beta.7`. Double-click **Preview redesign.cmd** on Windows to open the production build. The launcher uses localhost port 4187 and the dependencies already available in this workspace. Close its terminal window to stop serving. The first visit needs the local server running to cache the app.
+This folder supports a local preview of Velocity `0.1.1-beta.11`. Double-click **Preview redesign.cmd** on Windows to open the production build. The launcher uses localhost port 4187 and the dependencies already available in this workspace. Close its terminal window to stop serving. The first visit needs the local server running to cache the app.
+
+In **Progress → Muscle readiness**, choose Male or Female and switch between 2D and 3D. Use **X-ray** to show or hide the underlying skeleton. Drag horizontally or use the arrow keys to rotate the 3D figure. Tap a region or choose a muscle from the menu to review its estimated readiness and recent training. In 3D, select the magnifier to inspect that muscle up close. The figures are illustrations and share the same workout data. The app remembers your display choices for the current tab and falls back to 2D if WebGL 2 is unavailable.
+
+Open any of the 374 catalog exercises in **Exercises** to see its **3D demo**. Drag horizontally or use the arrow keys to rotate. Pause, scrub through the repetition, replay, or tap **1×** for half speed. Male and Female follow the body choice in Progress. Turn on **X-ray** to see joint positions. Red highlights the primary muscles and orange shows the secondary muscles from the catalog. The color changes are illustrative and do not measure muscle activation.
+
+The movements are procedural illustrations. The Iron Cross and One-Arm Kettlebell Swings demonstrations follow the approved artwork because their catalog entries have no written steps. **Illustration** opens the original artwork for comparison. Reduced motion starts playback paused. The viewer releases its WebGL resources when you close the exercise or switch to the illustration.
 
 Browser storage belongs to each origin. This preview has its own workout history, separate from GitHub Pages. Opening it does not import, replace, or delete a workout on Pages.
 

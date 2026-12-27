@@ -9,8 +9,8 @@
 .completeEyebrow { margin: 0 0 .5rem; color: var(--accent); font-size: .85rem; font-weight: 650; }
 .completeCard h2 { margin: 0; color: var(--text); font-size: clamp(1.8rem, 4vw, 2.65rem); font-weight: 680; line-height: 1.06; letter-spacing: -.05em; overflow-wrap: anywhere; }
 .completeDate { margin: .65rem 0 0; color: var(--muted); font-size: .9rem; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); gap: 1rem .7rem; margin: 0; padding: 1.2rem clamp(1.15rem, 3vw, 2rem); border-top: 1px solid var(--rule); background: var(--surface-raised); }
-.stats div { min-width: 0; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .5rem; margin: 0; padding: 1.2rem clamp(.9rem, 3vw, 2rem); border-top: 1px solid var(--rule); background: var(--surface-raised); overflow-wrap: anywhere; }
+.stats div { min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 2; }
 .stats dt { color: var(--muted); font-weight: 550; font-size: .77rem; }
 .stats dd { margin: .4rem 0 0; color: var(--text); font: 550 clamp(1.35rem, 2.5vw, 1.85rem)/1.2 var(--font-mono); letter-spacing: -.065em; overflow-wrap: anywhere; }
 .logged { min-width: 0; }
@@ -34,6 +34,7 @@
 .completeCard h2 { font: 765 condensed clamp(2rem,6vw,3.9rem)/.98 var(--font-display); text-transform: uppercase; transform: skewX(-6deg); letter-spacing: normal; }
 .seal { border-radius: .4rem; background: var(--action); color: var(--on-action); }
 .stats dd { font-weight: 700; letter-spacing: -.03em; }
+@media (max-width: 380px) { .stats dd { font-size: 1.15rem; font-stretch: 85%; } }
 .loggedTitle,.doneButton { font: var(--display); text-transform: uppercase; letter-spacing: normal; }
 .doneButton { min-height: 54px; min-width: min(100%,16rem); }
 
@@ -41,6 +42,14 @@
   .report > * { animation: rise .24s ease-out backwards; }
   .report > :nth-child(n+2) { animation-delay: .06s; }
   .seal { animation: confirm .26s .08s ease-out backwards; }
+  .seal path { stroke-dasharray: 24; animation: check .32s .18s var(--ease-out) backwards; }
+  .stats div { animation: var(--enter); animation-delay: 90ms; }
+  .stats div:nth-child(2) { animation-delay: 130ms; }
+  .stats div:nth-child(3) { animation-delay: 170ms; }
+  .loggedList li:nth-child(-n+6) { animation: var(--enter); animation-delay: 100ms; }
+  .loggedList li:nth-child(n+3) { animation-delay: 155ms; }
+  .loggedList li:nth-child(n+5) { animation-delay: 210ms; }
+  @keyframes check { from { stroke-dashoffset: 24; } }
   @keyframes rise { from { opacity: .2; transform: translateY(8px); } }
   @keyframes confirm { from { opacity: .35; transform: scale(.75); } }
 }

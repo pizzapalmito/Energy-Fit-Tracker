@@ -141,20 +141,14 @@ export function SetRow({ focusedSet, total, set, index, unit, previous, onCommit
   const { t } = useI18n()
   const baseId = useId()
   const [errors, setErrors] = useState<SetFieldErrors>({})
-  const [saveError, setSaveError] = useState<string>()
+  const [actionError, setActionError] = useState<string>()
   const [deleteRevealed, setDeleteRevealed] = useState(false)
   const deleteRef = useRef<HTMLButtonElement>(null)
   const optionsRef = useRef<HTMLButtonElement>(null)
   const [deleting, setDeleting] = useState(false)
-  const toggling = useRef(false)
-  const pendingWrites = useRef(new Set<Promise<boolean>>())
+  const [toggling, setToggling] = useState(false)
   const fieldWrites = useRef<Partial<Record<keyof SetFieldInput, { value: number | undefined; promise: Promise<boolean>; settled: boolean }>>>({})
   const pointerStart = useRef<{ x: number; y: number } | undefined>(undefined)
-
-  function trackWrite(write: Promise<boolean>) {
-    pendingWrites.current.add(write)
-    void write.finally(() => pendingWrites.current.delete(write))
-  }
 
   /**
    * Skips re-requesting a value that's already in flight for the same field (e.g. an immediate on-change
@@ -164,44 +158,46 @@ export function SetRow({ focusedSet, total, set, index, unit, previous, onCommit
   function commitAndTrack(field: keyof SetFieldInput, value: number | undefined): Promise<boolean> {
     const existing = fieldWrites.current[field]
     if (existing && !existing.settled && existing.value === value) return existing.promise
-    setSaveError(undefined)
+    setActionError(undefined)
     const runWrite = (): Promise<boolean> => onCommitField(field, value).then((fieldErrors) => {
       setErrors((prev) => ({ ...prev, [field]: fieldErrors[field] }))
       return !fieldErrors[field]
     }).catch(() => {
-      setSaveError(t('setRow.saveError'))
+      // A successful edit in the other field must not clear a failed draft.
+      setErrors((prev) => ({ ...prev, [field]: t('setRow.saveError') }))
       return false
     })
     const write = existing && !existing.settled ? existing.promise.then(runWrite) : runWrite()
     const state = { value, promise: write, settled: false }
     fieldWrites.current[field] = state
-    trackWrite(write)
     void write.finally(() => { state.settled = true })
     return write
   }
 
   async function toggleComplete() {
-    if (toggling.current) return
-    toggling.current = true
+    if (toggling || deleting) return
+    setToggling(true)
+    setActionError(undefined)
     try {
-      const writesSucceeded = await Promise.all([...pendingWrites.current])
-      if (writesSucceeded.includes(false) || saveError || Object.values(errors).some(Boolean)) return
+      // Each field's last write waits for its predecessors, including an immediate blur commit.
+      const writesSucceeded = await Promise.all(Object.values(fieldWrites.current).map((write) => write.promise))
+      if (writesSucceeded.includes(false)) return
       await onToggleComplete()
     } catch {
-      setSaveError(t('setRow.updateError'))
+      setActionError(t('setRow.updateError'))
     } finally {
-      toggling.current = false
+      setToggling(false)
     }
   }
 
   async function deleteSet() {
     setDeleting(true)
-    setSaveError(undefined)
+    setActionError(undefined)
     try {
       await onDelete()
     } catch {
       setDeleting(false)
-      setSaveError(t('setRow.deleteError'))
+      setActionError(t('setRow.deleteError'))
     }
   }
 
@@ -235,7 +231,7 @@ export function SetRow({ focusedSet, total, set, index, unit, previous, onCommit
         id={`${baseId}-delete`}
         className={styles.deleteButton}
         aria-label={t('setRow.deleteAriaLabel', { index: index + 1 })}
-        disabled={deleting}
+        disabled={deleting || toggling}
         onFocus={() => setDeleteRevealed(true)}
         onClick={() => void deleteSet()}
       >
@@ -259,7 +255,17 @@ export function SetRow({ focusedSet, total, set, index, unit, previous, onCommit
         <div className={styles.repsField}>
           <NumberField increment={focusedSet ? 1 : undefined} id={`${baseId}-reps`} draftKey={`${set.id}:reps`} label={t('setRow.repsLabel')} value={set.reps} error={errors.reps} min={0} inputMode="numeric" onCommit={(value) => commitAndTrack('reps', value)} />
         </div>
-        <button type="button" className={styles.completeButton} aria-label={set.completed ? t('setRow.completed') : t('setRow.markComplete')} aria-pressed={set.completed} onClick={() => void toggleComplete()}>{focusedSet && t('setRow.logSet', { index: index + 1 })}
+        <button
+          type="button"
+          className={styles.completeButton}
+          aria-label={set.completed ? t('setRow.completed') : t('setRow.markComplete')}
+          aria-description={t('setRow.setAriaLabel', { index: index + 1 })}
+          aria-pressed={set.completed}
+          aria-busy={toggling}
+          aria-disabled={toggling || deleting}
+          onClick={() => void toggleComplete()}
+        >
+          {focusedSet && t('setRow.logSet', { index: index + 1 })}
           <MorphIcon icon={focusedSet || set.completed ? Check : Plus} size={19} reducedMotion="user" />
         </button>
         <button type="button" ref={optionsRef} className={styles.rowOptions}
@@ -269,7 +275,7 @@ export function SetRow({ focusedSet, total, set, index, unit, previous, onCommit
             setDeleteRevealed(!deleteRevealed)
             if (!deleteRevealed) deleteRef.current?.focus()
           }}>···</button>
-        {saveError && <p className={styles.fieldError} role="alert">{saveError}</p>}
+        {actionError && <p className={styles.fieldError} role="alert">{actionError}</p>}
       </div>
     </li>
   )

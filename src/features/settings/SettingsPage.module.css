@@ -12,8 +12,7 @@
 .page input[aria-invalid="true"] { border-color:var(--caution); }
 .page .fieldError { color:var(--caution); }
 .card .fieldHint,.card .fieldError { font-size:.79rem; margin:-.3rem 0 .8rem; }
-.segment { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3rem; padding:.3rem; border-radius:8px; background:var(--bg); }
-.page .segment button { background:transparent; border:1px solid transparent; line-height:1.25; }
+.segment { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.25rem; padding:.25rem; border-radius:var(--radius-card); background:var(--surface); }
 .page button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
 .page .saveButton { color:var(--on-action); background:var(--action); border-color:var(--action); }
 .page button:disabled { background:var(--surface-raised); color:var(--muted); cursor:default; opacity:.72; }
@@ -38,8 +37,12 @@
 
 .stack { padding: 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: transparent; }
 .card h2,.privacy h2 { font: var(--display); text-transform: uppercase; letter-spacing: normal; }
-.segment { padding: 0; gap: .4rem; }
-.page .segment button { border-radius: .35rem; background: var(--surface-raised); }
-.page .segment button[aria-pressed="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); font-weight: 710; }
+.page .segment button { position: relative; background: transparent; border: 0; color: var(--muted); line-height: 1.25; overflow-wrap: anywhere; }
+.page .segment button:hover { color: var(--text); }
+.page .segment button[aria-pressed="true"] { color: var(--accent); font-weight: 730; }
+.choiceLabel { position: relative; z-index: 1; }
+.selection { position: absolute; inset: 0; border-radius: .35rem; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); pointer-events: none; }
+.stack, .card [role=status], .card [role=alert] { animation: var(--enter); }
+.stack + .stack { animation-delay: 45ms; }
 .page .saveButton { font: var(--button); text-transform: uppercase; }
 @media (min-width:800px) { .columns { gap: 2rem; } }

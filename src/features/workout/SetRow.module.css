@@ -1,9 +1,8 @@
 .swipeContainer { position: relative; overflow: hidden; min-width: 0; background: var(--danger); touch-action: pan-y; }
-.row { position: relative; z-index: 1; display: grid; grid-template-columns: var(--columns); align-items: center; gap: var(--column-gap); min-width: 0; padding: .42rem 0; border-bottom: 1px solid var(--rule); background: var(--surface); transition: transform 140ms ease-out; }
+.row { position: relative; z-index: 1; display: grid; grid-template-columns: var(--columns); align-items: center; gap: var(--column-gap); min-width: 0; padding: .42rem 0; border-bottom: 1px solid var(--rule); background: var(--bg); }
 .swipeContainer[data-revealed="true"] .row { transform: translateX(-5.25rem); }
 .deleteButton { position: absolute; inset: 0 0 0 auto; width: 5.25rem; min-height: 100%; padding: 0 .4rem; border: 0; background: var(--danger); color: var(--on-danger); font-size: .83rem; font-weight: 650; }
 .deleteButton:focus-visible { z-index: 2; }
-.row[data-completed="true"] { background: color-mix(in srgb, var(--success) 6%, var(--surface)); }
 .setNumber, .previous { min-width: 0; color: var(--muted); font: 500 .77rem/1.3 var(--font-mono); font-variant-numeric: tabular-nums; }
 .setNumber { text-align: center; }
 .previous { overflow-wrap: anywhere; }
@@ -16,15 +15,14 @@
 .field input[aria-invalid="true"] { border-color: var(--caution); }
 .completeButton { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 1.12rem; font-weight: 650; cursor: pointer; }
 .completeButton[aria-pressed="true"] { border-color: var(--success); background: var(--success); color: var(--bg); }
+button.completeButton[aria-busy=true] { cursor: progress; opacity: .72; }
 .fieldError { grid-column: 1 / -1; margin: 0; color: var(--caution); font-size: .78rem; overflow-wrap: anywhere; }
 .rowOptions { display: none; }
 @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
   .rowOptions { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 6px; color: var(--muted); background: transparent; font: 700 1.2rem/1 var(--font-sans); }
   .rowOptions:hover { background: var(--surface-raised); color: var(--text); }
 }
-@media (prefers-reduced-motion: reduce) { .row { transition: none; } }
 
-.row { background: var(--bg); }
 .row[data-completed=true] { background: var(--surface); }
 .adjust { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
 .adjust button { display: grid; place-items: center; height: 48px; color: var(--text); background: var(--surface-raised); border: none; border-radius: .32rem; }
@@ -70,7 +68,11 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-focus=true] .setNumber, [data-focus=true] .field, .swipeContainer { animation: arrive .19s ease-out; }
-  .adjust button, .completeButton { transition: transform .12s ease-out; }
+  .row { transition: transform .14s var(--ease-out), background-color .24s ease-out; }
+  .completeButton { transition: transform .12s var(--ease-out), background-color .18s, color .18s, border-color .18s, opacity .12s; }
+  /* Only surface a busy state when a write takes longer than a typical tap. */
+  .completeButton[aria-busy=true] { transition-delay: 0s, 0s, 0s, 0s, .18s; }
+  .fieldError { animation: arrive .16s ease-out; }
   .adjust button:active, .completeButton:active { transform: scale(.965); }
   @keyframes arrive { from { transform: translateY(5px); opacity: .6; } }
 }

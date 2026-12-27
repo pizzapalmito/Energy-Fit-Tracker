@@ -41,9 +41,21 @@ export function parseRestTimerState(raw: string | undefined): RestTimerState | u
   }
 }
 
-export function computeRemainingSeconds(state: RestTimerState, now: number): number {
+function preciseSecondsLeft(state: RestTimerState, now: number): number {
   if (!state.running || state.endsAt === null) return Math.max(0, state.remainingSeconds)
-  return Math.max(0, Math.ceil((state.endsAt - now) / 1000))
+  return Math.max(0, (state.endsAt - now) / 1000)
+}
+
+export function computeRemainingSeconds(state: RestTimerState, now: number): number {
+  const seconds = preciseSecondsLeft(state, now)
+  return state.running && state.endsAt !== null ? Math.ceil(seconds) : seconds
+}
+
+/** The bar uses the same deadline as the clock, including fractions between displayed seconds. */
+export function remainingRestFraction(state: RestTimerState, now: number): number {
+  // Keep the scale fixed across pause/resume. Extra time beyond the prescribed interval fills the track.
+  const span = state.totalSeconds || state.remainingSeconds
+  return span > 0 ? Math.min(1, preciseSecondsLeft(state, now) / span) : 0
 }
 
 export function startRestTimer(workoutExerciseId: EntityId, totalSeconds: number, now: number): RestTimerState {

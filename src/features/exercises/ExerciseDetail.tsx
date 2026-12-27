@@ -8,6 +8,7 @@ import { useLiveQuery } from '../../data/useLiveQuery'
 import { DexieWorkoutExerciseRepository } from '../../data/repositories/workoutExerciseRepository'
 import { DexieWorkoutRepository } from '../../data/repositories/workoutRepository'
 import { CatalogImage } from '../../catalog/CatalogImage'
+import { ExerciseDemo } from './demo/ExerciseDemo'
 import { ImageDevelopmentNotice } from '../../catalog/ImageDevelopmentNotice'
 import { PRIMARY_WEIGHT_THRESHOLD } from '../../engines/shared/muscleContribution'
 import { useI18n } from '../../i18n/I18nContext'
@@ -148,10 +149,12 @@ export function ExerciseDetail({ db = appDb, exercise, onClose }: { db?: Repwise
         </div>
 
         <div className={styles.detailGrid}>
-          <figure className={styles.media}>
-            <CatalogImage relativePath={exercise.media[0]} alt={exercise.name} fallbackClassName={styles.mediaFallback} />
-            <figcaption className={styles.imageNotice}><ImageDevelopmentNotice /></figcaption>
-          </figure>
+          <ExerciseDemo key={exercise.id} exercise={exercise}>
+            <figure className={styles.media}>
+              <CatalogImage relativePath={exercise.media[0]} alt={exercise.name} fallbackClassName={styles.mediaFallback} />
+              <figcaption className={styles.imageNotice}><ImageDevelopmentNotice /></figcaption>
+            </figure>
+          </ExerciseDemo>
 
           <div className={styles.detailBody}>
         <div className={styles.addSection}>

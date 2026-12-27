@@ -147,33 +147,73 @@ export function mountPlate(c: HTMLCanvasElement) {
   map.colorSpace = T.SRGBColorSpace
   map.anisotropy = 4
   mesh(new T.PlaneGeometry(4, 4), new T.MeshBasicMaterial({ map, transparent: true, depthWrite: false }), 0.548)
-  const draw = () => r.render(scene, cam)
+  // A short, frame-rate independent coast for entry and flicks. Never keep
+  // the GPU awake when the plate is stationary or the page is in the background.
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
+  let frame = 0
+  function stop() {
+    cancelAnimationFrame(frame)
+    frame = 0
+  }
+  function draw() {
+    r.render(scene, cam)
+  }
+  function coast(distance: number) {
+    if (!motion.matches || document.hidden || Math.abs(distance) < .01) return
+    const angle = wheel.rotation.z
+    const start = performance.now()
+    const duration = 260 + Math.min(Math.abs(distance), 1) * 430
+    function tick(now: number) {
+      const t = T.MathUtils.clamp((now - start) / duration, 0, 1)
+      wheel.rotation.z = angle + distance * (1 - (1 - t) ** 3)
+      draw()
+      frame = t < 1 ? requestAnimationFrame(tick) : 0
+    }
+    frame = requestAnimationFrame(tick)
+  }
+  if (motion.matches && !document.hidden) wheel.rotation.z -= .68
   draw()
+  coast(.68)
   c.style.background = 'none'
   const showFallback = () => {
+    stop()
     c.style.background = ''
   }
   c.addEventListener('webglcontextlost', showFallback)
-  let start: [number, number] | null = null
+  document.addEventListener('visibilitychange', stop)
+  motion.addEventListener('change', stop)
+  let drag: { pointer: number; x: number; time: number; speed: number } | undefined
   function begin(e: PointerEvent) {
-    start = [e.clientX, wheel.rotation.z]
+    if (!e.isPrimary || e.button !== 0) return
+    stop()
+    drag = { pointer: e.pointerId, x: e.clientX, time: e.timeStamp, speed: 0 }
     c.setPointerCapture(e.pointerId)
   }
   function move(e: PointerEvent) {
-    if (start) {
-      wheel.rotation.z = start[1] + (e.clientX - start[0]) * 0.011
-      draw()
-    }
+    if (drag?.pointer !== e.pointerId) return
+    const delta = (e.clientX - drag.x) * .011
+    drag.speed = delta / Math.max(8, e.timeStamp - drag.time)
+    drag.x = e.clientX
+    drag.time = e.timeStamp
+    wheel.rotation.z += delta
+    draw()
   }
-  function end() {
-    start = null
+  function end(e: PointerEvent) {
+    if (drag?.pointer !== e.pointerId) return
+    if (e.type === 'pointerup' && e.timeStamp - drag.time < 80) {
+      coast(T.MathUtils.clamp(drag.speed * 160, -1.25, 1.25))
+    }
+    drag = undefined
   }
   c.onpointerdown = begin
   c.onpointermove = move
-  c.onlostpointercapture = end
+  c.onpointerup = c.onlostpointercapture = end
   return () => {
-    c.onpointerdown = c.onpointermove = c.onlostpointercapture = null
+    stop()
+    c.onpointerdown = c.onpointermove = c.onpointerup = c.onlostpointercapture = null
     c.removeEventListener('webglcontextlost', showFallback)
+    document.removeEventListener('visibilitychange', stop)
+    motion.removeEventListener('change', stop)
     c.style.background = ''
     resources.forEach((item) => item.dispose())
     map.dispose()

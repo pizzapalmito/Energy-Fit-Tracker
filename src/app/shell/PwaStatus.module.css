@@ -5,4 +5,5 @@
 .notice button { min-height: 44px; min-width: 44px; padding: .35rem .55rem; border: 0; border-radius: .25rem; background: transparent; color: var(--accent); font-weight: 600; font-size: .8rem; }
 .notice button:disabled { opacity: .55; }
 .notice .dismiss { color: var(--muted); }
+.notice { animation: var(--enter); }
 @media (hover: hover) { .notice button:hover:not(:disabled) { background: var(--surface-raised); } }

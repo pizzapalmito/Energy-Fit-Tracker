@@ -9,7 +9,13 @@ import { DeterministicRecoveryEngine } from '../../engines/recovery/recoveryEngi
 import { useI18n } from '../../i18n/I18nContext'
 import { muscleLabel, readinessLabel, subjectiveStateLabel } from '../../i18n/enumLabels'
 import { ExerciseDetail } from '../exercises/ExerciseDetail'
+import { kgToDisplayWeight, type WeightUnit } from '../workout/units'
+import { useUnit } from '../workout/useUnit'
+import { buildWorkoutSummary } from '../workout/workoutSummary'
+import { HistoryEntry } from './HistoryEntry'
 import { MuscleMap } from './MuscleMap'
+import { muscleIds } from './muscleMapData'
+import { summarizeWorkingSets } from './muscleTraining'
 import { readinessStatus } from './readinessPresentation'
 import { buildExerciseProgress, trainingConsistency, workoutDurationMinutes } from './progressMetrics'
 import { ScreenTitle } from '../../app/shell/ScreenTitle'
@@ -20,6 +26,22 @@ const CHART_MUTED = 'var(--muted)'
 const CHART_RULE = 'var(--rule)'
 const CHART_CURSOR = 'var(--surface-raised)'
 const CHART_PAPER = 'var(--surface)'
+const CHART_TICK = { fontSize: 11, fontFamily: 'var(--font-mono)' }
+
+function groupById<T>(items: T[], key: (item: T) => string) {
+  const groups = new Map<string, T[]>()
+  for (const item of items) {
+    const id = key(item)
+    const group = groups.get(id)
+    if (group) group.push(item)
+    else groups.set(id, [item])
+  }
+  return groups
+}
+
+function volumeForDisplay(kg: number, unit: WeightUnit) {
+  return Math.round(kgToDisplayWeight(kg, unit))
+}
 
 async function readProgress(db: RepwiseDatabase) {
   const workouts = await db.workouts.toArray()
@@ -27,15 +49,12 @@ async function readProgress(db: RepwiseDatabase) {
   const sets = await db.sets.toArray()
   const feedback = await new DexieRecoveryFeedbackRepository(db).listAll()
   const completed = workouts.filter((workout) => workout.status === 'completed').sort((a, b) => b.startTime.localeCompare(a.startTime))
-  const entries = completed.map((workout) => {
-    const workoutExercises = exercises.filter((exercise) => exercise.workoutId === workout.id)
-    const ids = new Set(workoutExercises.map((exercise) => exercise.id))
-    const workoutSets = sets.filter((set) => ids.has(set.workoutExerciseId) && set.completed)
-    const volumeKg = workoutSets.reduce((sum, set) => sum + (set.loadKg ?? 0) * (set.reps ?? 0), 0)
-    return { workout, exercises: workoutExercises, sets: workoutSets, volumeKg }
-  })
+  const exercisesByWorkout = groupById(exercises, (exercise) => exercise.workoutId)
+  const setsByExercise = groupById(sets, (set) => set.workoutExerciseId)
+  const entries = completed.map((workout) => buildWorkoutSummary(workout, exercisesByWorkout.get(workout.id) ?? [], setsByExercise))
+  const { workingSets, recentByMuscle } = summarizeWorkingSets(completed, exercisesByWorkout, setsByExercise)
   const recovery = new DeterministicRecoveryEngine().calculate(new Date().toISOString(), workouts, exercises, sets, feedback)
-  return { entries, recovery, exercises, sets, workouts, feedback }
+  return { entries, recovery, exercises, sets, workouts, feedback, workingSets, recentByMuscle }
 }
 
 function localDate() {
@@ -47,6 +66,7 @@ function localDate() {
 
 export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
   const { t, tn, formatNumber, formatDate } = useI18n()
+  const unit = useUnit(db)
   const data = useLiveQuery(() => readProgress(db), [db])
   const [selectedMuscle, setSelectedMuscle] = useState<string>()
   const [selectedRecordExerciseId, setSelectedRecordExerciseId] = useState<string>()
@@ -55,11 +75,14 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
     [db, selectedRecordExerciseId],
   )
   const selectedRecovery = data.status === 'ready' ? data.value.recovery.find((entry) => entry.muscleId === selectedMuscle) : undefined
+  const muscleSessions = data.status === 'ready' && selectedMuscle ? data.value.recentByMuscle.get(selectedMuscle) : undefined
+  const readiness = selectedRecovery?.recommendationReadiness ?? 100
+  const status = readinessStatus(readiness)
   const todayFeedback = data.status === 'ready' ? data.value.feedback.find((entry) => entry.date === localDate() && entry.muscleId === selectedMuscle) : undefined
   const chartData = useMemo(() => {
     if (data.status !== 'ready') return []
-    return data.value.entries.slice(0, 10).reverse().map((entry) => ({ date: entry.workout.date, volume: Math.round(entry.volumeKg) }))
-  }, [data])
+    return data.value.entries.slice(0, 10).reverse().map((entry) => ({ date: entry.workout.date, volume: volumeForDisplay(entry.volumeKg, unit) }))
+  }, [data, unit])
   const chartDateLabel = (value: string) => formatDate(value, { month: 'short', day: 'numeric' })
   const exerciseProgress = useMemo(() => data.status === 'ready' ? buildExerciseProgress(data.value.exercises, data.value.sets, data.value.workouts) : [], [data])
 
@@ -79,6 +102,11 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
           <div className={styles.columns}>
             <section className={styles.readiness}>
               <h2>{t('progress.muscleReadiness')}</h2>
+              <select aria-label={t('exercises.muscleLabel')} value={selectedMuscle ?? ''}
+                onChange={(event) => setSelectedMuscle(event.currentTarget.value || undefined)}>
+                <option value="">{t('exercises.allMuscles')}</option>
+                {muscleIds.map((id) => <option key={id} value={id}>{muscleLabel(t, id)}</option>)}
+              </select>
               <MuscleMap recovery={data.value.recovery} selected={selectedMuscle} onSelect={setSelectedMuscle} />
               {!selectedMuscle && data.value.recovery.length > 0 && (
                 <div className={styles.ranges}>
@@ -93,19 +121,41 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
               )}
               {selectedMuscle && (
                 <div className={styles.feedback}>
-                  <h3>{muscleLabel(t, selectedMuscle)}</h3>
-                  <meter key={selectedMuscle} min={0} max={100} value={Math.round(selectedRecovery?.recommendationReadiness ?? 100)} data-status={readinessStatus(selectedRecovery?.recommendationReadiness ?? 100)} aria-label={t('progress.muscleReadiness') + ' · ' + muscleLabel(t, selectedMuscle)} />
-                  <p className={styles.readinessSummary}><strong>{Math.round(selectedRecovery?.recommendationReadiness ?? 100)}%</strong> {t('progress.readinessDetail', { status: readinessLabel(t, readinessStatus(selectedRecovery?.recommendationReadiness ?? 100)) })}</p>
-                  {selectedRecovery && selectedRecovery.recommendationReadiness !== selectedRecovery.calculatedRecovery && <p>{t('progress.recoveryBeforeFeedback', { percent: Math.round(selectedRecovery.calculatedRecovery) })}</p>}
-                  <div>{(['very_sore', 'sore', 'normal', 'fresh'] as const).map((state) => <button key={state} type="button" aria-pressed={todayFeedback?.subjectiveState === state} onClick={() => void saveFeedback(state)}>{subjectiveStateLabel(t, state)}</button>)}</div>
+                  <h3 key={selectedMuscle}>{muscleLabel(t, selectedMuscle)}</h3>
+                  <meter min={0} max={100} value={Math.round(readiness)} data-status={status} aria-label={t('progress.muscleReadiness') + ' · ' + muscleLabel(t, selectedMuscle)} />
+                  <p className={styles.readinessSummary} role="status">
+                    <strong key={Math.round(readiness)}>{Math.round(readiness)}%</strong> {t('progress.readinessDetail', { status: readinessLabel(t, status) })}
+                  </p>
+                  <div role="group" aria-label={muscleLabel(t, selectedMuscle)}>
+                    {(['very_sore', 'sore', 'normal', 'fresh'] as const).map((state) => (
+                      <button key={state} type="button" aria-pressed={todayFeedback?.subjectiveState === state} onClick={() => void saveFeedback(state)}>
+                        {subjectiveStateLabel(t, state)}
+                      </button>
+                    ))}
+                  </div>
+                  {selectedRecovery && readiness !== selectedRecovery.calculatedRecovery && <p>{t('progress.recoveryBeforeFeedback', { percent: Math.round(selectedRecovery.calculatedRecovery) })}</p>}
+                  <section key={`history-${selectedMuscle}`} className={styles.muscleHistory} aria-labelledby="muscle-history-title">
+                    <h4 id="muscle-history-title">{t('progress.recentTraining')}</h4>
+                    {muscleSessions ? (
+                      <ol>
+                        {muscleSessions.map(({ workout, workingSets, exerciseNames }) => (
+                          <li key={workout.id}>
+                            <strong>{workout.name}</strong>
+                            <time dateTime={workout.date}>{formatDate(workout.date)}</time>
+                            <span>{tn('progress.muscleWorkingSets', workingSets)} · {[...exerciseNames].join(', ')}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    ) : <p>{t('progress.noMuscleHistory')}</p>}
+                  </section>
                 </div>
               )}
             </section>
           <div className={styles.overview}>
           <div className={styles.metrics}>
             <article className={styles.metricLead}><strong>{formatNumber(data.value.entries.length)}</strong><span>{t('progress.workoutsMetric')}</span></article>
-            <article className={styles.metricLead}><strong>{formatNumber(Math.round(data.value.entries.reduce((sum, entry) => sum + entry.volumeKg, 0)))}</strong><span>{t('progress.volumeMetric')}</span></article>
-            <article><strong>{formatNumber(data.value.entries.reduce((count, entry) => count + entry.sets.filter((set) => set.type === 'working').length, 0))}</strong><span>{t('progress.workingSetsMetric')}</span></article>
+            <article className={styles.metricLead}><strong>{formatNumber(volumeForDisplay(data.value.entries.reduce((sum, entry) => sum + entry.volumeKg, 0), unit))}</strong><span>{t('progress.volumeMetric', { unit })}</span></article>
+            <article><strong>{formatNumber(data.value.workingSets)}</strong><span>{t('progress.workingSetsMetric')}</span></article>
             <article><strong>{trainingConsistency(data.value.entries.map((entry) => entry.workout))}%</strong><span>{t('progress.consistencyMetric')}</span></article>
             <article><strong>{data.value.entries.length === 0 ? 0 : Math.round(data.value.entries.reduce((sum, entry) => sum + workoutDurationMinutes(entry.workout), 0) / data.value.entries.length)}</strong><span>{t('progress.avgMinutesMetric')}</span></article>
             <article><strong>{formatNumber(exerciseProgress.length)}</strong><span>{t('progress.trackedExercisesMetric')}</span></article>
@@ -114,13 +164,25 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
             <h2>{t('progress.volumeTrend')}</h2>
             {chartData.length === 0 ? <div className={styles.emptyChart}><span aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M5 4v23h23M11 22v-7m6 7V7m6 15V11"/></svg></span><p>{t('progress.noCompletedWorkouts')}</p></div> : chartData.length === 1 ? (
               <div className={styles.singlePoint}>
-                <p className={styles.singleValue}><strong>{formatNumber(chartData[0]!.volume)}</strong><span>{t('progress.volumeSeriesLabel')} · {chartDateLabel(chartData[0]!.date)}</span></p>
+                <p className={styles.singleValue}><strong>{formatNumber(chartData[0]!.volume)}</strong><span>{t('progress.volumeSeriesLabel', { unit })} · {chartDateLabel(chartData[0]!.date)}</span></p>
                 <p className={styles.sparseNote}>{t('progress.sparseTrend')}</p>
               </div>
             ) : (
-              <div className={styles.chart} aria-label={t('progress.volumeChartAriaLabel')}>
+              <div className={styles.chart} role="group" aria-label={t('progress.volumeChartAriaLabel')}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={chartData} margin={{ top: 8, right: 4, bottom: 0, left: -12 }}><CartesianGrid stroke={CHART_RULE} vertical={false} /><XAxis dataKey="date" stroke={CHART_MUTED} tick={{ fontSize: 10, fontFamily: 'IBM Plex Mono, monospace' }} tickLine={false} tickFormatter={chartDateLabel} /><YAxis stroke={CHART_MUTED} tick={{ fontSize: 10, fontFamily: 'IBM Plex Mono, monospace' }} tickLine={false} axisLine={false} /><Tooltip cursor={{ fill: CHART_CURSOR }} contentStyle={{ border: `1px solid ${CHART_INK}`, borderRadius: 0, background: CHART_PAPER }} labelFormatter={(label) => typeof label === 'string' || typeof label === 'number' ? chartDateLabel(String(label)) : ''} /><Bar isAnimationActive={false} dataKey="volume" name={t('progress.volumeSeriesLabel')} fill={CHART_INK} maxBarSize={28} /></BarChart>
+                  <BarChart data={chartData} margin={{ top: 8, right: 4, bottom: 0, left: -8 }}>
+                    <CartesianGrid stroke={CHART_RULE} vertical={false} />
+                    <XAxis dataKey="date" stroke={CHART_MUTED} tick={CHART_TICK} tickLine={false} tickFormatter={chartDateLabel} />
+                    <YAxis stroke={CHART_MUTED} tick={CHART_TICK} tickLine={false} axisLine={false} tickFormatter={(value: number) => formatNumber(value, { notation: 'compact' })} />
+                    <Tooltip
+                      cursor={{ fill: CHART_CURSOR }}
+                      animationDuration={120}
+                      contentStyle={{ border: `1px solid ${CHART_RULE}`, borderRadius: 'var(--radius-media)', background: CHART_PAPER }}
+                      labelFormatter={(label) => typeof label === 'string' || typeof label === 'number' ? chartDateLabel(String(label)) : ''}
+                      formatter={(value) => typeof value === 'number' ? formatNumber(value) : value}
+                    />
+                    <Bar isAnimationActive="auto" animationDuration={420} animationEasing="ease-out" dataKey="volume" name={t('progress.volumeSeriesLabel', { unit })} fill={CHART_INK} radius={[3, 3, 0, 0]} maxBarSize={28} />
+                  </BarChart>
                 </ResponsiveContainer>
               </div>
             )}
@@ -131,7 +193,11 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
             {exerciseProgress.length === 0 ? <p>{t('progress.noRecords')}</p> : <div className={styles.records}>{exerciseProgress.slice(0, 8).map((metric) => (
               <button type="button" key={metric.exerciseId} className={styles.recordButton} onClick={() => setSelectedRecordExerciseId(metric.exerciseId)}>
                 <div><strong>{metric.name}</strong><span>{tn('progress.sessionsCount', metric.sessions)}</span></div>
-                <p>{t('progress.recordSummary', { best: formatNumber(metric.bestLoadKg), oneRepMax: formatNumber(metric.estimatedOneRepMaxKg), volume: formatNumber(Math.round(metric.totalVolumeKg)) })}</p>
+                <p>{t('progress.recordSummary', {
+                  best: formatNumber(kgToDisplayWeight(metric.bestLoadKg, unit)),
+                  oneRepMax: formatNumber(kgToDisplayWeight(metric.estimatedOneRepMaxKg, unit)),
+                  volume: formatNumber(volumeForDisplay(metric.totalVolumeKg, unit)), unit,
+                })}</p>
               </button>
             ))}</div>}
             {selectedRecordExerciseId && selectedRecordExercise.status === 'loading' && (
@@ -150,7 +216,7 @@ export function ProgressPage({ db = appDb }: { db?: RepwiseDatabase }) {
             <section className={styles.history}>
               <h2>{t('progress.history')}</h2>
               {data.value.entries.length === 0 ? <p>{t('progress.noHistory')}</p> : data.value.entries.map((entry) => (
-                <article key={entry.workout.id}><div><strong>{entry.workout.name}</strong><span>{formatDate(entry.workout.date)}</span></div><p>{t('progress.historySummary', { exerciseCount: entry.exercises.length, setCount: entry.sets.length, volume: formatNumber(Math.round(entry.volumeKg)) })}</p></article>
+                <HistoryEntry key={entry.workout.id} entry={entry} unit={unit} />
               ))}
             </section>
           </div>

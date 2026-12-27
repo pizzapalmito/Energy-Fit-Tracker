@@ -1,6 +1,8 @@
 # Versioning — Energy Fit Tracker
 
-The current source version is **0.1.1-beta.7**. Authority: `package.json::version`; root package-lock entries mirror it and Settings derives it. Pages reports the version of the deployed build. Mac integration has its own build identity.
+The current source version is **0.1.1-beta.11**. Settings and the root lockfile entries use the version in `package.json`. Pages reports the version of the deployed build. Mac integration has its own build identity.
+
+Beta.8 builds on beta.7 at `377b10f`. The interaction and training journal changes keep the database, backup format, catalog and engine versions unchanged.
 
 Beta.7 builds on beta.6 at `782851e`. The exercise artwork revision leaves selection, storage, engine and backup versions unchanged.
 

@@ -186,7 +186,7 @@ export function WorkoutExerciseCard({
               )}
             </span>
           </span>
-          <span className={styles.setsProgress}>
+          <span className={styles.setsProgress} data-complete={sets.length > 0 && completedSetCount === sets.length}>
             {t('workoutExerciseCard.setsProgress', { completed: completedSetCount, total: sets.length })}
           </span>
           <svg
@@ -210,6 +210,7 @@ export function WorkoutExerciseCard({
                 key={set.id}
                 type="button"
                 aria-label={t('setRow.setAriaLabel', { index: index + 1 })}
+                aria-description={set.completed ? t('setRow.completed') : undefined}
                 aria-current={current === set ? 'step' : undefined}
                 disabled={set.completed}
                 onClick={() => setSelectedSetId(set.id)}

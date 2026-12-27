@@ -1,3 +1,5 @@
+import { Check, Hourglass, Pause } from 'lucide'
+import { MorphIcon } from 'morphicons/react'
 import { useI18n } from '../../i18n/I18nContext'
 import type { RestTimerControls } from './useRestTimer'
 import styles from './RestTimerBar.module.css'
@@ -13,14 +15,20 @@ export function RestTimerBar({ timer }: { timer: RestTimerControls }) {
   const id = timer.workoutExerciseId
   if (!id) return null
   const expired = timer.remainingSeconds === 0
+  const state = expired ? 'complete' : timer.running ? 'running' : 'paused'
 
   return (
-    <div className={styles.bar} role="group" aria-label={t('restTimer.groupAriaLabel')}>
-      <div>
-        <div className={styles.label} role="status">{expired ? t('restTimer.restComplete') : timer.running ? t('restTimer.resting') : t('restTimer.restPaused')}</div>
-        {!expired && <div className={styles.time} aria-live="off">
-          {formatClock(timer.remainingSeconds)}
-        </div>}
+    <div className={styles.bar} data-state={state} role="group" aria-label={t('restTimer.groupAriaLabel')}>
+      <div className={styles.readout}>
+        <span className={styles.symbol} aria-hidden="true">
+          <MorphIcon icon={expired ? Check : timer.running ? Hourglass : Pause} size={19} reducedMotion="user" />
+        </span>
+        <div>
+          <div className={styles.label} role="status">{expired ? t('restTimer.restComplete') : timer.running ? t('restTimer.resting') : t('restTimer.restPaused')}</div>
+          {!expired && <div className={styles.time} role="timer" aria-live="off">
+            {formatClock(timer.remainingSeconds)}
+          </div>}
+        </div>
       </div>
       <div className={styles.controls}>
         {!expired && <button type="button" onClick={() => timer.adjust(-15)} aria-label={t('restTimer.subtract15')}>
@@ -44,6 +52,9 @@ export function RestTimerBar({ timer }: { timer: RestTimerControls }) {
           {expired ? t('restTimer.dismiss') : t('restTimer.skip')}
         </button>
       </div>
+      <span className={styles.track} aria-hidden="true">
+        <span className={styles.fill} style={{ transform: `scaleX(${timer.remainingFraction})` }} />
+      </span>
     </div>
   )
 }

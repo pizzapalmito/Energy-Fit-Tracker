@@ -1,5 +1,6 @@
 import { version as appVersion } from '../../../package.json'
 import { useEffect, useRef, useState } from 'react'
+import { m } from 'motion/react'
 import type { WorkoutSplit } from '../../domain/contracts'
 import type { TrainingGoal } from '../../domain/models'
 import { db as appDb } from '../../data/appDatabase'
@@ -26,6 +27,29 @@ function download(blob: Blob, filename: string) {
 }
 
 function dateStamp() { return new Date().toISOString().slice(0, 10) }
+
+function ChoiceGroup<T extends string>({ id, title, choices, selected, onSelect, disabled }: {
+  id: string
+  title: string
+  choices: readonly { value: T; label: string }[]
+  selected: T
+  onSelect: (value: T) => void
+  disabled?: boolean
+}) {
+  return (
+    <>
+      <h2>{title}</h2>
+      <div className={styles.segment} role="group" aria-label={title}>
+        {choices.map(({ value, label }) => (
+          <button key={value} type="button" disabled={disabled} aria-pressed={selected === value} onClick={() => onSelect(value)}>
+            {selected === value && <m.span layoutId={id} aria-hidden="true" className={styles.selection} />}
+            <span className={styles.choiceLabel}>{label}</span>
+          </button>
+        ))}
+      </div>
+    </>
+  )
+}
 
 export function SettingsPage({ db = appDb }: { db?: RepwiseDatabase }) {
   const { t, tn, locale, setLocale } = useI18n()
@@ -124,9 +148,22 @@ export function SettingsPage({ db = appDb }: { db?: RepwiseDatabase }) {
       <div className={styles.columns}>
       <div className={styles.stack}>
 
-      <section className={styles.card}><h2>{t('settings.appearanceTitle')}</h2><div className={styles.segment} role="group" aria-label={t('settings.appearanceTitle')}><button type="button" disabled={!themeReady} aria-pressed={theme === 'dark'} onClick={() => void changeTheme('dark')}>{t('settings.darkTheme')}</button><button type="button" disabled={!themeReady} aria-pressed={theme === 'light'} onClick={() => void changeTheme('light')}>{t('settings.lightTheme')}</button></div>{themeError && <p role="alert">{t('settings.themeSaveError')}</p>}</section>
-      <section className={styles.card}><h2>{t('settings.unitsTitle')}</h2><div className={styles.segment} role="group" aria-label={t('settings.unitsTitle')}><button aria-pressed={(current?.unit ?? 'kg') === 'kg'} onClick={() => void setUnit('kg')}>{t('settings.kilograms')}</button><button aria-pressed={current?.unit === 'lb'} onClick={() => void setUnit('lb')}>{t('settings.pounds')}</button></div></section>
-      <section className={styles.card}><h2>{t('settings.languageTitle')}</h2><div className={styles.segment} role="group" aria-label={t('settings.languageTitle')}>{SUPPORTED_LOCALES.map((code) => <button key={code} type="button" aria-pressed={locale === code} onClick={() => setLocale(code)}>{LOCALE_NATIVE_NAMES[code]}</button>)}</div></section>
+        <section className={styles.card}>
+          <ChoiceGroup id="appearance" title={t('settings.appearanceTitle')} selected={theme} disabled={!themeReady}
+            choices={[{ value: 'dark', label: t('settings.darkTheme') }, { value: 'light', label: t('settings.lightTheme') }]}
+            onSelect={next => void changeTheme(next)} />
+          {themeError && <p role="alert">{t('settings.themeSaveError')}</p>}
+        </section>
+        <section className={styles.card}>
+          <ChoiceGroup id="units" title={t('settings.unitsTitle')} selected={current?.unit ?? 'kg'}
+            choices={[{ value: 'kg', label: t('settings.kilograms') }, { value: 'lb', label: t('settings.pounds') }]}
+            onSelect={next => void setUnit(next)} />
+        </section>
+        <section className={styles.card}>
+          <ChoiceGroup id="language" title={t('settings.languageTitle')} selected={locale}
+            choices={SUPPORTED_LOCALES.map(value => ({ value, label: LOCALE_NATIVE_NAMES[value] }))}
+            onSelect={setLocale} />
+        </section>
       </div>
       <div className={styles.stack}>
       <section className={`${styles.card} ${styles.preferences}`}>
